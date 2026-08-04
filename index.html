@@ -483,6 +483,81 @@ body{
   .fab:hover .fab-label{opacity:1;transform:translateY(-50%) translateX(-4px)}
 }
 
+/* DASHBOARD SPEED-DIAL FAB — tombol tambah cepat khusus halaman Dashboard.
+   Struktur: .dfab-wrap (fixed, di pojok kanan bawah) berisi tombol utama
+   (.dfab-main, selalu ada di alur normal) + 5 .dfab-item (posisi absolute,
+   terkumpul di belakang tombol utama saat tertutup, lalu "mekar" ke atas
+   secara berurutan/staggered saat dibuka). .dfab-backdrop meredupkan
+   halaman di belakangnya supaya fokus ke menu & bisa tap-to-close. */
+.dfab-backdrop{
+  position:fixed;inset:0;z-index:94;
+  background:rgba(0,0,0,0);opacity:0;pointer-events:none;
+  transition:opacity .3s ease,background .3s ease;
+}
+.dfab-backdrop.show{opacity:1;pointer-events:auto;background:rgba(0,0,0,.32);backdrop-filter:blur(2px)}
+.dfab-wrap{
+  position:fixed;right:24px;bottom:24px;z-index:95;
+  display:flex;flex-direction:column;align-items:flex-end;
+}
+@supports(bottom:env(safe-area-inset-bottom)){
+  .dfab-wrap{bottom:calc(24px + env(safe-area-inset-bottom));}
+}
+.dfab-main{
+  position:relative;z-index:2;
+  width:56px;height:56px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--blue),#4a90d9);
+  color:#fff;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 20px rgba(0,71,171,.35),0 2px 6px rgba(0,0,0,.15);
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease,background .3s ease;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+.dfab-main svg{width:24px;height:24px;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.dfab-main:active{transform:scale(.9)}
+.dfab-wrap.open .dfab-main{
+  transform:rotate(135deg);
+  background:linear-gradient(135deg,#ff3b30,#ff6b6b);
+  box-shadow:0 6px 20px rgba(255,59,48,.35),0 2px 6px rgba(0,0,0,.15);
+}
+.dfab-wrap.open .dfab-main:active{transform:rotate(135deg) scale(.9)}
+@media(hover:hover){
+  .dfab-main:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,71,171,.4),0 3px 8px rgba(0,0,0,.18)}
+  .dfab-wrap.open .dfab-main:hover{transform:rotate(135deg) translateY(-2px)}
+}
+.dfab-item{
+  position:absolute;right:0;bottom:0;z-index:1;
+  display:flex;align-items:center;gap:10px;
+  opacity:0;pointer-events:none;
+  transform:translateY(0) scale(.4);
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .2s ease;
+}
+.dfab-wrap.open .dfab-item{
+  opacity:1;pointer-events:auto;
+  transform:translateY(calc((var(--i) + 1) * -64px)) scale(1);
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .25s ease;
+  transition-delay:calc(var(--i) * .045s);
+}
+.dfab-btn{
+  width:46px;height:46px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.22);
+}
+.dfab-btn svg{width:20px;height:20px}
+.dfab-item:active .dfab-btn{transform:scale(.9)}
+.dfab-label{
+  order:-1;background:var(--ink);color:var(--bg2);
+  font-size:12px;font-weight:700;white-space:nowrap;
+  padding:7px 12px;border-radius:8px;
+  box-shadow:0 4px 12px rgba(0,0,0,.2);
+  opacity:0;transform:translateX(8px);
+  transition:opacity .2s ease,transform .2s ease;
+}
+.dfab-wrap.open .dfab-item .dfab-label{
+  opacity:1;transform:translateX(0);
+  transition-delay:calc(var(--i) * .045s + .12s);
+}
+
 /* CARD ICON BADGE — gradient mini-icon in chart card headers */
 .card-icon-badge{
   display:inline-flex;align-items:center;justify-content:center;
@@ -759,7 +834,7 @@ input[type=password].fc { text-transform:none }
 /* VITAL BAR CHART — grouped vertical bars, interaktif */
 .vital-chart{
   display:flex;align-items:flex-end;gap:4px;
-  padding:24px 8px 0;
+  padding:24px 8px 0 34px;
   height:188px;
   position:relative;overflow-x:auto;overflow-y:visible;
   -webkit-overflow-scrolling:touch;
@@ -788,7 +863,7 @@ input[type=password].fc { text-transform:none }
 }
 /* Y-axis grid lines rendered as pseudo-elements via JS */
 .vital-grid-wrap{
-  position:absolute;inset:24px 0 28px 28px;
+  position:absolute;inset:24px 0 28px 34px;
   pointer-events:none;
   display:flex;flex-direction:column;justify-content:space-between;
 }
@@ -797,8 +872,9 @@ input[type=password].fc { text-transform:none }
 }
 .vital-grid-line::before{
   content:attr(data-v);
-  position:absolute;right:calc(100% + 4px);top:-7px;
-  font-size:8px;font-weight:700;color:var(--text3);white-space:nowrap;
+  position:absolute;right:calc(100% + 6px);top:-7px;
+  width:28px;text-align:right;
+  font-size:9px;font-weight:800;color:var(--text3);white-space:nowrap;
 }
 /* Tooltip */
 .vital-col:hover .vital-tip{opacity:1;transform:translateX(-50%) translateY(-2px)}
@@ -1077,6 +1153,15 @@ input[type=password].fc { text-transform:none }
   }
   .fab svg{width:22px;height:22px}
   .fab-label{display:none} /* tooltip hover tidak relevan di touch device */
+  .dfab-wrap{
+    right:18px;
+    bottom:calc(64px + 16px + env(safe-area-inset-bottom));
+  }
+  .dfab-main{width:52px;height:52px}
+  .dfab-main svg{width:22px;height:22px}
+  .dfab-item{transform:translateY(0) scale(.4)}
+  .dfab-wrap.open .dfab-item{transform:translateY(calc((var(--i) + 1) * -60px)) scale(1)}
+  .dfab-btn{width:44px;height:44px}
   /* Larger touch targets in tables */
   tbody td{padding:12px 10px}
   thead th{padding:10px}
@@ -1610,6 +1695,44 @@ input[type=password].fc { text-transform:none }
           </div>
         </div>
 
+        <!-- FAB SPEED-DIAL — akses cepat tambah/catat dari Dashboard -->
+        <div class="dfab-backdrop" id="dfab-backdrop" onclick="closeDashFab()"></div>
+        <div class="dfab-wrap" id="dfab-wrap">
+          <div class="dfab-item" style="--i:0" onclick="dashFabGo('kk')">
+            <span class="dfab-label">Kartu Keluarga</span>
+            <span class="dfab-btn" style="--c1:#5856d6;--c2:#af52de">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+            </span>
+          </div>
+          <div class="dfab-item" style="--i:1" onclick="dashFabGo('pddk')">
+            <span class="dfab-label">Data Penduduk</span>
+            <span class="dfab-btn" style="--c1:#007aff;--c2:#5ac8fa">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            </span>
+          </div>
+          <div class="dfab-item" style="--i:2" onclick="dashFabGo('sem')">
+            <span class="dfab-label">Penduduk Sementara</span>
+            <span class="dfab-btn" style="--c1:#ff9500;--c2:#ffcc00">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 19v-1a4 4 0 00-4-4H6a4 4 0 00-4 4v1"/><circle cx="8" cy="7" r="4"/><circle cx="18" cy="18" r="4"/><path d="M18 16v2l1.2 1.2"/></svg>
+            </span>
+          </div>
+          <div class="dfab-item" style="--i:3" onclick="dashFabGo('lahir')">
+            <span class="dfab-label">Kelahiran</span>
+            <span class="dfab-btn" style="--c1:#34c759;--c2:#30d158">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6"/><path d="M9 16h6"/><path d="M8 7a4 4 0 018 0"/><circle cx="12" cy="11" r="7"/><path d="M9 19v2"/><path d="M15 19v2"/><path d="M9 4.5C9.5 3 11 2 12.5 2"/></svg>
+            </span>
+          </div>
+          <div class="dfab-item" style="--i:4" onclick="dashFabGo('mati')">
+            <span class="dfab-label">Kematian</span>
+            <span class="dfab-btn" style="--c1:#636366;--c2:#48484a">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21h16"/><path d="M7 21V8a5 5 0 0110 0v13"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
+            </span>
+          </div>
+          <button type="button" class="dfab-main" id="dfab-main" onclick="toggleDashFab()" aria-label="Tambah / Catat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </div>
+
       </div>
 
       <!-- KK -->
@@ -1701,6 +1824,15 @@ input[type=password].fc { text-transform:none }
                   <option value="">Semua</option>
                   <option value="L">Laki-laki</option>
                   <option value="P">Perempuan</option>
+                </select>
+              </div>
+              <div>
+                <div class="fl">Status Penduduk</div>
+                <select class="fc" id="pddk-f-sts" onchange="runPddkFilter()">
+                  <option value="aktif">Aktif</option>
+                  <option value="meninggal">Meninggal</option>
+                  <option value="pindah">Pindah</option>
+                  <option value="semua">Semua (termasuk arsip)</option>
                 </select>
               </div>
               <div>
@@ -2107,8 +2239,8 @@ input[type=password].fc { text-transform:none }
       <div id="pddk-mob-box" class="infobox" style="display:none">Data dari catatan pindah masuk. Lengkapi kolom di bawah.</div>
       <div class="fr"><div class="fg"><label class="fl">No. KK *</label><input class="fc" id="pddk-nokk" placeholder="No. KK" oninput="syncPddkByKK()"/></div><div class="fg"><label class="fl">Hubungan KK</label><select class="fc" id="pddk-hubkk" onchange="autoJkByHub()"></select></div></div>
       <div class="fr"><div class="fg"><label class="fl">NIK *</label><input class="fc" id="pddk-nik" placeholder="16 digit" maxlength="16"/></div><div class="fg"><label class="fl">Nama Lengkap *</label><input class="fc" id="pddk-nama" placeholder="Sesuai KTP"/></div></div>
-      <div class="fr"><div class="fg"><label class="fl">RT (otomatis dari KK)</label><input class="fc" id="pddk-rt" maxlength="3" placeholder="Terisi otomatis" readonly style="background:var(--bg3)"/></div><div class="fg"><label class="fl">RW (otomatis dari KK)</label><input class="fc" id="pddk-rw" maxlength="3" placeholder="Terisi otomatis" readonly style="background:var(--bg3)"/></div></div>
-      <div class="fr"><div class="fg"><label class="fl">Alamat Lengkap (otomatis dari KK)</label><input class="fc" id="pddk-alamat" placeholder="Terisi otomatis dari Kartu Keluarga" readonly style="background:var(--bg3)"/></div></div>
+      <div class="fr"><div class="fg"><label class="fl">RT</label><input class="fc" id="pddk-rt" maxlength="3" placeholder="Terisi otomatis" readonly style="background:var(--bg3)"/></div><div class="fg"><label class="fl">RW</label><input class="fc" id="pddk-rw" maxlength="3" placeholder="Terisi otomatis" readonly style="background:var(--bg3)"/></div></div>
+      <div class="fr"><div class="fg"><label class="fl">Alamat Lengkap</label><input class="fc" id="pddk-alamat" placeholder="Terisi otomatis dari Kartu Keluarga" readonly style="background:var(--bg3)"/></div></div>
       <div class="fr"><div class="fg"><label class="fl">Jenis Kelamin *</label><select class="fc" id="pddk-jk2"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div><div class="fg"><label class="fl">Tempat Lahir *</label><input class="fc" id="pddk-tmplahir" placeholder="Kota/Kabupaten"/></div></div>
       <div class="fr"><div class="fg"><label class="fl">Tanggal Lahir *</label><input class="fc" type="date" id="pddk-tgllahir" onchange="autoSetPendidikanByUsia()"/></div><div class="fg"><label class="fl">Agama *</label><select class="fc" id="pddk-agama"><option value="Islam">Islam</option><option value="Kristen">Kristen</option><option value="Katolik">Katolik</option><option value="Hindu">Hindu</option><option value="Buddha">Buddha</option><option value="Konghucu">Konghucu</option></select></div></div>
       <div class="fr"><div class="fg"><label class="fl">Status Perkawinan</label><select class="fc" id="pddk-kawin"><option value="Belum Kawin">Belum Kawin</option><option value="Kawin">Kawin</option><option value="Cerai Hidup">Cerai Hidup</option><option value="Cerai Mati">Cerai Mati</option></select></div><div class="fg"><label class="fl">Pendidikan Terakhir</label><select class="fc" id="pddk-pendidikan"><option value="Tidak/Belum Sekolah">Tidak/Belum Sekolah</option><option value="Belum Tamat SD/Sederajat">Belum Tamat SD/Sederajat</option><option value="Tamat SD/Sederajat">Tamat SD/Sederajat</option><option value="SLTP/Sederajat">SLTP/Sederajat</option><option value="SLTA/Sederajat">SLTA/Sederajat</option><option value="Diploma I/II">Diploma I/II</option><option value="Akademi/Diploma III/S. Muda">Akademi/Diploma III/S. Muda</option><option value="Diploma IV/Strata I">Diploma IV/Strata I</option><option value="Strata II">Strata II</option><option value="Strata III">Strata III</option></select></div></div>
@@ -2458,6 +2590,7 @@ window.goPage = name => {
     return;
   }
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  if(typeof closeDashFab === 'function') closeDashFab();
   // Cancel any running canvas animations to prevent bleed onto other pages
   document.querySelectorAll('canvas').forEach(c => {
     if(c._lcRafId) { cancelAnimationFrame(c._lcRafId); c._lcRafId = null; }
@@ -3244,6 +3377,7 @@ window.PP = 1;
 const PDDK_F = {
   q: '',
   jk: '',
+  sts: 'aktif', // 'aktif' = default, tidak dianggap "filter aktif" secara tampilan
   kawin: '',
   agama: '',
   pendidikan: '',
@@ -3326,6 +3460,12 @@ function matchesPddkFilter(p, f) {
   }
   // Dropdown filters — early exit pattern (paling cepat)
   if(f.jk        && p.jenisKelamin  !== f.jk)        return false;
+  // Status Penduduk — default 'aktif' menyembunyikan arsip (Meninggal/Pindah)
+  // tanpa perlu tab/label terpisah; hanya jadi filter biasa yang tidak
+  // dihitung sebagai "filter aktif" saat masih di nilai default.
+  if(f.sts === 'aktif' && !isPddkAktif(p)) return false;
+  if(f.sts === 'meninggal' && p.statusPenduduk !== 'Meninggal') return false;
+  if(f.sts === 'pindah' && p.statusPenduduk !== 'Pindah') return false;
   if(f.kawin     && p.statusKawin   !== f.kawin)     return false;
   if(f.sdhk      && p.hubKK         !== f.sdhk)      return false;
   if(f.agama     && p.agama         !== f.agama)     return false;
@@ -3353,6 +3493,7 @@ function countActiveFilters() {
   let n = 0;
   if(PDDK_F.q)          n++;
   if(PDDK_F.jk)         n++;
+  if(PDDK_F.sts && PDDK_F.sts !== 'aktif') n++;
   if(PDDK_F.kawin)      n++;
   if(PDDK_F.sdhk)       n++;
   if(PDDK_F.agama)      n++;
@@ -3369,6 +3510,7 @@ function countActiveFilters() {
 function syncPddkFilterState() {
   PDDK_F.q          = (document.getElementById('pddk-q')?.value?.trim() || '');
   PDDK_F.jk         = gv('pddk-f-jk');
+  PDDK_F.sts        = gv('pddk-f-sts') || 'aktif';
   PDDK_F.kawin      = gv('pddk-f-kawin');
   PDDK_F.sdhk       = gv('pddk-f-sdhk');
   PDDK_F.agama      = gv('pddk-f-agama');
@@ -3438,6 +3580,10 @@ function renderFilterTags() {
   const tags = [];
   if(PDDK_F.q)          tags.push({key:'q',        label:`"${PDDK_F.q}"`});
   if(PDDK_F.jk)         tags.push({key:'jk',       label:`JK: ${PDDK_F.jk==='L'?'Laki-laki':'Perempuan'}`});
+  if(PDDK_F.sts && PDDK_F.sts !== 'aktif') {
+    const stsLabel = {meninggal:'Meninggal', pindah:'Pindah', semua:'Semua (termasuk arsip)'}[PDDK_F.sts] || PDDK_F.sts;
+    tags.push({key:'sts', label:`Status: ${stsLabel}`});
+  }
   if(PDDK_F.kawin)      tags.push({key:'kawin',    label:`Kawin: ${PDDK_F.kawin}`});
   if(PDDK_F.sdhk)       tags.push({key:'sdhk',     label:`SDHK: ${PDDK_F.sdhk}`});
   if(PDDK_F.agama)      tags.push({key:'agama',    label:`Agama: ${PDDK_F.agama}`});
@@ -3472,9 +3618,10 @@ window.renderPddk = () => {
   const sub = document.getElementById('pddk-result-sub');
   if(sub) {
     const n = countActiveFilters();
+    const totalAktif = S.penduduk.filter(isPddkAktif).length;
     sub.textContent = n > 0
       ? `${filtered.length} dari ${S.penduduk.length} penduduk (${n} filter aktif)`
-      : `${S.penduduk.length} penduduk terdaftar`;
+      : `${totalAktif} penduduk terdaftar`;
   }
 
   const pages = Math.ceil(filtered.length / PP_PER);
@@ -3517,7 +3664,9 @@ window.renderPddk = () => {
           <td style="font-size:12px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${escapeHtml(p.pekerjaan||'-')}">${p.pekerjaan||'-'}</td>
           <td><div style="display:flex;gap:3px">
             <button type="button" class="btn btn-sm btn-secondary" onclick='detailPddk(${JSON.stringify(p.id)})'>Lihat</button>
-            <button type="button" class="btn btn-sm btn-secondary" onclick='editPddk(${JSON.stringify(p.id)})'>Edit</button>
+            ${isPddkAktif(p)
+              ? `<button type="button" class="btn btn-sm btn-secondary" onclick='editPddk(${JSON.stringify(p.id)})'>Edit</button>`
+              : `<button type="button" class="btn btn-sm btn-secondary" disabled title="Data arsip (${p.statusPenduduk}) tidak bisa diedit langsung dari sini" style="opacity:.45;cursor:not-allowed">Edit</button>`}
             <button type="button" class="btn btn-sm btn-danger" onclick='confirmDel("penduduk", ${JSON.stringify(p.id)}, ${JSON.stringify(p.namaLengkap)})'>Hapus</button>
           </div></td>
         </tr>`;
@@ -3540,7 +3689,7 @@ window.runPddkFilter = () => { PP = window.PP = 1; renderPddk(); };
 /* ── Reset semua filter sekaligus ───────────────── */
 window.resetPddkFilters = () => {
   ['pddk-q','pddk-f-pekerjaan','pddk-f-rt','pddk-f-rw'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
-  ['pddk-f-jk','pddk-f-kawin','pddk-f-sdhk','pddk-f-agama','pddk-f-pendidikan','pddk-f-goldar'].forEach(id => {
+  ['pddk-f-jk','pddk-f-sts','pddk-f-kawin','pddk-f-sdhk','pddk-f-agama','pddk-f-pendidikan','pddk-f-goldar'].forEach(id => {
     const el=document.getElementById(id); if(el) el.selectedIndex=0;
   });
   ['pddk-f-usia-min','pddk-f-usia-max'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
@@ -3560,7 +3709,7 @@ window.clearPddkField = (id) => {
 window.clearPddkFilterKey = (key) => {
   const map = {
     q: 'pddk-q', pekerjaan: 'pddk-f-pekerjaan',
-    jk: 'pddk-f-jk', kawin: 'pddk-f-kawin',
+    jk: 'pddk-f-jk', sts: 'pddk-f-sts', kawin: 'pddk-f-kawin',
     agama: 'pddk-f-agama', pendidikan: 'pddk-f-pendidikan', goldar: 'pddk-f-goldar',
     rt: 'pddk-f-rt', rw: 'pddk-f-rw',
   };
@@ -3629,8 +3778,21 @@ window.savePddk = async () => {
   const id = gv('pddk-id');
   const data = {nik:gv('pddk-nik'),namaLengkap:gvUp('pddk-nama'),noKK:gv('pddk-nokk'),rt:gv('pddk-rt'),rw:gv('pddk-rw'),alamat:gvUp('pddk-alamat'),hubKK:gv('pddk-hubkk'),jenisKelamin:gv('pddk-jk2'),tempatLahir:gvUp('pddk-tmplahir'),tanggalLahir:gv('pddk-tgllahir'),agama:gv('pddk-agama'),statusKawin:gv('pddk-kawin'),pendidikan:gv('pddk-pendidikan'),pekerjaan:gv('pddk-pekerjaan'),golonganDarah:gv('pddk-goldar'),statusPenduduk:gv('pddk-sts'),asalDaerah:gvUp('pddk-asal'),namaAyah:gvUp('pddk-ayah'),namaIbu:gvUp('pddk-ibu')};
   if(!data.nik || !data.namaLengkap || !data.noKK) { toast('NIK, Nama, dan No. KK wajib diisi','warn'); return; }
-  const kkRef = S.kk.find(k => k.noKK === data.noKK);
-  if(!kkRef) { toast('No. KK belum terdaftar di halaman Kartu Keluarga','warn'); return; }
+  let kkRef = S.kk.find(k => k.noKK === data.noKK);
+  let kkBaruDibuat = false;
+  if(!kkRef) {
+    if(data.hubKK !== 'Kepala Keluarga') {
+      toast('No. KK belum terdaftar. Isi warga ini sebagai Kepala Keluarga untuk membuat KK baru otomatis, atau buat KK-nya dulu di halaman Kartu Keluarga.', 'warn');
+      return;
+    }
+    if(!data.rt || !data.rw || !data.alamat) { toast('RT, RW, dan Alamat wajib diisi untuk membuat KK baru','warn'); return; }
+    if(data.rt.length !== 3 || data.rw.length !== 3) { toast('RT dan RW wajib 3 digit (contoh: 001)','warn'); return; }
+    const kkBaru = { noKK: data.noKK, kepalaKeluarga: data.namaLengkap, dusun:'', rt: data.rt, rw: data.rw, alamat: data.alamat, status:'Aktif', tanggalTerbit:'' };
+    const kid = await fbPush('kk', kkBaru);
+    kkRef = {id:kid, ...kkBaru};
+    S.kk.push(kkRef);
+    kkBaruDibuat = true;
+  }
   data.rt = kkRef.rt || '';
   data.rw = kkRef.rw || '';
   data.alamat = kkRef.alamat || '';
@@ -3653,9 +3815,11 @@ window.savePddk = async () => {
     if(id) {
       await fbUpdate(`penduduk/${id}`, data); ups('penduduk',{id,...data}); addAct(`Update penduduk ${data.namaLengkap}`);
     } else {
-      const nid = await fbPush('penduduk', data); S.penduduk.push({id:nid,...data}); addAct(`Tambah penduduk ${data.namaLengkap}`);
+      const nid = await fbPush('penduduk', data); S.penduduk.push({id:nid,...data});
+      addAct(kkBaruDibuat ? `Tambah penduduk ${data.namaLengkap} + auto-buat KK baru ${data.noKK}` : `Tambah penduduk ${data.namaLengkap}`);
     }
-    closeMd('md-pddk'); renderPddk(); toast(id?'Data diperbarui':'Penduduk ditambahkan');
+    closeMd('md-pddk'); renderPddk(); renderKK(); renderDash();
+    toast(id ? 'Data diperbarui' : (kkBaruDibuat ? 'Penduduk & KK baru berhasil dibuat' : 'Penduduk ditambahkan'));
   } catch(e) { toast('Gagal: '+e.message,'err'); }
 };
 
@@ -3680,11 +3844,20 @@ window.editPddk = (id) => {
 window.syncPddkByKK = () => {
   const noKK = gv('pddk-nokk');
   const kk = S.kk.find(k => k.noKK === noKK);
+  const rtEl = document.getElementById('pddk-rt');
+  const rwEl = document.getElementById('pddk-rw');
+  const alEl = document.getElementById('pddk-alamat');
   if(!kk) {
-    sv('pddk-rt',''); sv('pddk-rw',''); sv('pddk-alamat','');
+    // No. KK belum terdaftar — buka RT/RW/Alamat supaya bisa diisi manual (untuk KK baru)
+    if(rtEl) { rtEl.readOnly = false; rtEl.style.background = ''; rtEl.placeholder = 'RT (contoh: 001)'; }
+    if(rwEl) { rwEl.readOnly = false; rwEl.style.background = ''; rwEl.placeholder = 'RW (contoh: 001)'; }
+    if(alEl) { alEl.readOnly = false; alEl.style.background = ''; alEl.placeholder = 'Alamat lengkap (untuk KK baru)'; }
     refreshHubKkOptions();
     return;
   }
+  if(rtEl) { rtEl.readOnly = true; rtEl.style.background = 'var(--bg3)'; rtEl.placeholder = 'Terisi otomatis'; }
+  if(rwEl) { rwEl.readOnly = true; rwEl.style.background = 'var(--bg3)'; rwEl.placeholder = 'Terisi otomatis'; }
+  if(alEl) { alEl.readOnly = true; alEl.style.background = 'var(--bg3)'; alEl.placeholder = 'Terisi otomatis dari Kartu Keluarga'; }
   sv('pddk-rt', kk.rt || '');
   sv('pddk-rw', kk.rw || '');
   sv('pddk-alamat', kk.alamat || '');
@@ -4148,6 +4321,7 @@ window.saveMati = async () => {
     await fbUpdate(`penduduk/${p.id}`, { statusPenduduk: 'Meninggal' });
     p.statusPenduduk = 'Meninggal';
     await applyCeraiMatiSpouse(p);
+    await autoPromoteKepalaKeluarga(p);
     addAct(`Kematian: ${data.nama}`); closeMd('md-mati'); renderMati(); renderPddk(); renderKK(); renderDash();
     toast('Kematian tersimpan. Data penduduk diarsipkan (status Meninggal), detail lengkap ada di Kematian.');
   } catch(e) { toast('Gagal: '+e.message,'err'); }
@@ -5137,12 +5311,18 @@ const ageStr = tgl => tgl ? Math.floor((new Date()-new Date(tgl))/31557600000)+'
 const escapeHtml = s => String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const isPddkAktif = p => !!p && p.statusPenduduk !== 'Meninggal' && p.statusPenduduk !== 'Pindah';
 const getKepalaAktif = noKK => S.penduduk.find(p => p.noKK === noKK && p.hubKK === 'Kepala Keluarga' && isPddkAktif(p));
-const getActiveKK = () => S.kk.filter(k => getKepalaAktif(k.noKK));
+// KK dianggap "aktif" selama masih ada MINIMAL 1 anggota yang aktif (bukan Meninggal/Pindah),
+// terlepas dari apakah anggota itu berstatus Kepala Keluarga atau bukan. Ini supaya keluarga
+// yang ditinggal (kepala keluarga/istri meninggal) tetap terhitung dalam Jumlah KK.
+const kkHasActiveMember = noKK => S.penduduk.some(p => p.noKK === noKK && isPddkAktif(p));
+const getActiveKK = () => S.kk.filter(k => kkHasActiveMember(k.noKK));
 function getKepalaDisplay(k) {
   const aktif = getKepalaAktif(k.noKK);
   if(aktif) return namaLink('pddk', aktif.id, aktif.namaLengkap);
   const pindah = S.penduduk.find(p => p.noKK === k.noKK && p.hubKK === 'Kepala Keluarga' && p.statusPenduduk === 'Pindah');
   if(pindah) return `${namaLink('pddk', pindah.id, pindah.namaLengkap)} <span class="badge badge-gray">Pindah</span>`;
+  const mati = S.penduduk.find(p => p.noKK === k.noKK && p.hubKK === 'Kepala Keluarga' && p.statusPenduduk === 'Meninggal');
+  if(mati) return `${namaLink('pddk', mati.id, mati.namaLengkap)} <span class="badge badge-gray">Almarhum</span> <span class="badge badge-orange">Perlu Kepala Baru</span>`;
   return escapeHtml(k.kepalaKeluarga || '-');
 }
 function namaLink(kind, id, text) {
@@ -5157,6 +5337,24 @@ function findPddkLinkByName(nama, noKK) {
   const nU = (nama||'').toUpperCase();
   const p = S.penduduk.find(x => (x.namaLengkap||'').toUpperCase() === nU && (!noKK || x.noKK === noKK));
   return p ? namaLink('pddk', p.id, nama) : escapeHtml(nama);
+}
+async function autoPromoteKepalaKeluarga(deceased) {
+  // Hanya berlaku kalau yang meninggal adalah Kepala Keluarga
+  if(deceased.hubKK !== 'Kepala Keluarga') return;
+  // Cari Istri yang masih aktif (bukan Meninggal/Pindah) di KK yang sama
+  const istri = S.penduduk.find(p => p.noKK === deceased.noKK && p.hubKK === 'Istri' && p.id !== deceased.id && isPddkAktif(p));
+  if(!istri) return; // Tidak ada Istri aktif → biarkan manual, akan tampil badge "Perlu Kepala Baru" di daftar KK
+  try {
+    await fbUpdate(`penduduk/${istri.id}`, { hubKK: 'Kepala Keluarga' });
+    istri.hubKK = 'Kepala Keluarga';
+    const kk = S.kk.find(k => k.noKK === deceased.noKK);
+    if(kk) {
+      await fbUpdate(`kk/${kk.id}`, { kepalaKeluarga: istri.namaLengkap });
+      kk.kepalaKeluarga = istri.namaLengkap;
+    }
+    addAct(`${istri.namaLengkap} otomatis menjadi Kepala Keluarga baru KK ${deceased.noKK} (menggantikan ${deceased.namaLengkap||''})`);
+    toast(`${istri.namaLengkap} otomatis dijadikan Kepala Keluarga baru. Ingat, No. KK fisik tetap perlu diperbarui resmi di Disdukcapil.`, 'warn');
+  } catch(e) { toast('Gagal promosi otomatis Kepala Keluarga: '+e.message, 'err'); }
 }
 async function applyCeraiMatiSpouse(deceased) {
   if(deceased.statusKawin !== 'Kawin') return;
@@ -5514,6 +5712,42 @@ window.toggleVitalPeriod = (cardEl) => {
   }
 };
 
+/** Dashboard Speed-Dial FAB — buka/tutup menu tambah cepat */
+window.toggleDashFab = () => {
+  const wrap = document.getElementById('dfab-wrap');
+  const bd   = document.getElementById('dfab-backdrop');
+  if(!wrap) return;
+  const isOpen = wrap.classList.toggle('open');
+  if(bd) bd.classList.toggle('show', isOpen);
+};
+window.closeDashFab = () => {
+  const wrap = document.getElementById('dfab-wrap');
+  const bd   = document.getElementById('dfab-backdrop');
+  if(wrap) wrap.classList.remove('open');
+  if(bd) bd.classList.remove('show');
+};
+/** Arahkan pilihan speed-dial ke modal tambah yang sudah ada */
+window.dashFabGo = (type) => {
+  closeDashFab();
+  const actions = {
+    kk:    () => { openMd('md-kk');    resetF('kk');    },
+    pddk:  () => { openMd('md-pddk');  resetF('pddk');  },
+    sem:   () => { openMd('md-sem');   resetF('sem');   },
+    lahir: () => { openMd('md-lahir'); resetF('lahir'); },
+    mati:  () => { openMd('md-mati');  resetF('mati');  },
+  };
+  const fn = actions[type];
+  // Jeda singkat supaya animasi menutup FAB selesai dulu sebelum modal muncul
+  if(fn) setTimeout(fn, 180);
+};
+// Tutup speed-dial dengan tombol Escape (kenyamanan keyboard/desktop)
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') {
+    const wrap = document.getElementById('dfab-wrap');
+    if(wrap && wrap.classList.contains('open')) closeDashFab();
+  }
+});
+
 /** Render/re-render grafik vital di Laporan */
 window.updLapGrafik = () => {
   const mode   = gv('lap-grafik-mode');   // 'bulanan' | 'tahunan'
@@ -5613,7 +5847,7 @@ if(lapThn) lapThn.value = new Date().getFullYear();
 bindRtRw3Digit([
   'kk-rt','kk-rw',
   'mob-rt','mob-rw','mob-b-rt','mob-b-rw',
-  'pddk-f-rt','pddk-f-rw',
+  'pddk-f-rt','pddk-f-rw','pddk-rt','pddk-rw',
 ]);
 
 // Restore sidebar collapsed preference on desktop
