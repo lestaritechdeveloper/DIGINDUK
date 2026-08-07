@@ -2465,6 +2465,8 @@ const clearSession = () => { try{sessionStorage.removeItem('dn_u');}catch(e){} }
 
 /* ── Current user ────────────────────────────────── */
 let CU = null;
+// Operator: boleh tambah & edit data, TIDAK boleh hapus. Admin: bebas semua.
+const canDelete = () => !!(CU && CU.role === 'admin');
 let mobTab = 'semua';
 
 /* ── Toast ───────────────────────────────────────── */
@@ -2586,6 +2588,11 @@ const PAGE_NAMES = {dashboard:'Dashboard',kk:'Kartu Keluarga',penduduk:'Data Pen
 window.goPage = name => {
   // Operator tidak bisa akses halaman Manajemen Pengguna
   if(name === 'users' && CU && CU.role !== 'admin') {
+    toast('Akses ditolak. Hanya Admin yang dapat membuka halaman ini.', 'warn');
+    return;
+  }
+  // Operator tidak bisa akses halaman Backup & Restore
+  if(name === 'backup' && CU && CU.role !== 'admin') {
     toast('Akses ditolak. Hanya Admin yang dapat membuka halaman ini.', 'warn');
     return;
   }
@@ -2761,6 +2768,10 @@ function applyRoleUI(role) {
   // Sidebar: tampilkan/sembunyikan menu Manajemen Pengguna
   const usersNavItem = document.querySelector('.sb-item[data-page="users"]');
   if(usersNavItem) usersNavItem.style.display = isAdmin ? '' : 'none';
+
+  // Sidebar: tampilkan/sembunyikan menu Backup & Restore (khusus Admin)
+  const backupNavItem = document.querySelector('.sb-item[data-page="backup"]');
+  if(backupNavItem) backupNavItem.style.display = isAdmin ? '' : 'none';
 
   // Bottom nav: tampilkan/sembunyikan Sistem
   const sistemBn = document.getElementById('bn-sistem');
@@ -3245,7 +3256,9 @@ window.renderKK = () => {
         <td><div style="display:flex;gap:4px">
           <button type="button" class="btn btn-sm btn-secondary" onclick='detailKK(${JSON.stringify(k.id)})'>Lihat</button>
           <button type="button" class="btn btn-sm btn-secondary" onclick='editKK(${JSON.stringify(k.id)})'>Edit</button>
-          <button type="button" class="btn btn-sm btn-danger" onclick='confirmDel("kk", ${JSON.stringify(k.id)}, ${JSON.stringify('KK ' + (k.noKK || ''))})'>Hapus</button>
+          ${canDelete()
+            ? `<button type="button" class="btn btn-sm btn-danger" onclick='confirmDel("kk", ${JSON.stringify(k.id)}, ${JSON.stringify('KK ' + (k.noKK || ''))})'>Hapus</button>`
+            : `<button type="button" class="btn btn-sm btn-danger" disabled title="Hanya Admin yang dapat menghapus data" style="opacity:.45;cursor:not-allowed">Hapus</button>`}
         </div></td>
       </tr>`).join('');
   renderPag('kk-pag', KKP, pages, 'pagGoto_kk');
@@ -3667,7 +3680,9 @@ window.renderPddk = () => {
             ${isPddkAktif(p)
               ? `<button type="button" class="btn btn-sm btn-secondary" onclick='editPddk(${JSON.stringify(p.id)})'>Edit</button>`
               : `<button type="button" class="btn btn-sm btn-secondary" disabled title="Data arsip (${p.statusPenduduk}) tidak bisa diedit langsung dari sini" style="opacity:.45;cursor:not-allowed">Edit</button>`}
-            <button type="button" class="btn btn-sm btn-danger" onclick='confirmDel("penduduk", ${JSON.stringify(p.id)}, ${JSON.stringify(p.namaLengkap)})'>Hapus</button>
+            ${canDelete()
+              ? `<button type="button" class="btn btn-sm btn-danger" onclick='confirmDel("penduduk", ${JSON.stringify(p.id)}, ${JSON.stringify(p.namaLengkap)})'>Hapus</button>`
+              : `<button type="button" class="btn btn-sm btn-danger" disabled title="Hanya Admin yang dapat menghapus data" style="opacity:.45;cursor:not-allowed">Hapus</button>`}
           </div></td>
         </tr>`;
       }).join('');
@@ -3986,7 +4001,9 @@ window.renderSem = () => {
           <td><div style="display:flex;gap:4px">
             <button type="button" class="btn btn-sm btn-secondary" onclick='detailSem(${JSON.stringify(s.id)})'>Lihat</button>
             <button type="button" class="btn btn-sm btn-secondary" onclick='editSem(${JSON.stringify(s.id)})'>Edit</button>
-            <button type="button" class="btn btn-sm btn-danger" onclick='confirmDel("sementara", ${JSON.stringify(s.id)}, ${JSON.stringify(s.nama)})'>Hapus</button>
+            ${canDelete()
+              ? `<button type="button" class="btn btn-sm btn-danger" onclick='confirmDel("sementara", ${JSON.stringify(s.id)}, ${JSON.stringify(s.nama)})'>Hapus</button>`
+              : `<button type="button" class="btn btn-sm btn-danger" disabled title="Hanya Admin yang dapat menghapus data" style="opacity:.45;cursor:not-allowed">Hapus</button>`}
           </div></td>
         </tr>`;
       }).join('');
@@ -4057,7 +4074,9 @@ window.renderLahir = () => {
         <td><div style="display:flex;gap:3px">
           <button type="button" class="btn btn-sm btn-secondary" onclick='detailLahir(${JSON.stringify(k.id)})'>Lihat</button>
           <button type="button" class="btn btn-sm btn-secondary" onclick='editLahir(${JSON.stringify(k.id)})'>Edit</button>
-          <button type="button" class="btn btn-sm btn-danger" onclick='confirmDel("kelahiran", ${JSON.stringify(k.id)}, ${JSON.stringify(k.namaBayi)})'>Hapus</button>
+          ${canDelete()
+            ? `<button type="button" class="btn btn-sm btn-danger" onclick='confirmDel("kelahiran", ${JSON.stringify(k.id)}, ${JSON.stringify(k.namaBayi)})'>Hapus</button>`
+            : `<button type="button" class="btn btn-sm btn-danger" disabled title="Hanya Admin yang dapat menghapus data" style="opacity:.45;cursor:not-allowed">Hapus</button>`}
         </div></td>
       </tr>`).join('');
 };
@@ -4279,7 +4298,9 @@ window.renderMati = () => {
         <td><div style="display:flex;gap:3px">
           <button type="button" class="btn btn-sm btn-secondary" onclick='detailMati(${JSON.stringify(k.id)})'>Lihat</button>
           <button type="button" class="btn btn-sm btn-secondary" onclick='editMati(${JSON.stringify(k.id)})'>Edit</button>
-          <button type="button" class="btn btn-sm btn-danger" onclick='confirmDel("kematian", ${JSON.stringify(k.id)}, ${JSON.stringify(k.nama)})'>Hapus</button>
+          ${canDelete()
+            ? `<button type="button" class="btn btn-sm btn-danger" onclick='confirmDel("kematian", ${JSON.stringify(k.id)}, ${JSON.stringify(k.nama)})'>Hapus</button>`
+            : `<button type="button" class="btn btn-sm btn-danger" disabled title="Hanya Admin yang dapat menghapus data" style="opacity:.45;cursor:not-allowed">Hapus</button>`}
         </div></td>
       </tr>`).join('');
 };
@@ -4599,7 +4620,9 @@ window.renderMob = () => {
         <td><div style="display:flex;gap:3px">
           <button type="button" class="btn btn-sm btn-secondary" onclick='detailMob(${JSON.stringify(m.id)})'>Lihat</button>
           <button type="button" class="btn btn-sm btn-primary" onclick='editMob(${JSON.stringify(m.id)})'>Edit</button>
-          <button type="button" class="btn btn-sm btn-danger" onclick='confirmDel("mobilitas", ${JSON.stringify(m.id)}, ${JSON.stringify(m.nama)})'>Hapus</button>
+          ${canDelete()
+            ? `<button type="button" class="btn btn-sm btn-danger" onclick='confirmDel("mobilitas", ${JSON.stringify(m.id)}, ${JSON.stringify(m.nama)})'>Hapus</button>`
+            : `<button type="button" class="btn btn-sm btn-danger" disabled title="Hanya Admin yang dapat menghapus data" style="opacity:.45;cursor:not-allowed">Hapus</button>`}
         </div></td>
       </tr>`).join('');
 };
@@ -5112,6 +5135,7 @@ window.importData = async (e) => {
    DELETE
 ════════════════════════════════ */
 window.confirmDel = (col, id, label) => {
+  if(!canDelete()) { toast('Hanya Admin yang dapat menghapus data.', 'warn'); return; }
   const body = document.getElementById('confirm-body');
   const msg = document.getElementById('confirm-msg');
   if(body) body.classList.remove('confirm-danger');
@@ -5125,6 +5149,7 @@ window.confirmDel = (col, id, label) => {
   openMd('md-confirm');
 };
 window.delRec = async (col, id) => {
+  if(!canDelete()) { toast('Hanya Admin yang dapat menghapus data.', 'warn'); closeMd('md-confirm'); return; }
   let skipMainRemove = false;
   try {
     if(col === 'kelahiran') {
