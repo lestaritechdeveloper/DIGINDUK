@@ -2222,7 +2222,24 @@ input[type=password].fc { text-transform:none }
     <div class="md-body">
       <input type="hidden" id="kk-id"/>
       <div class="fr"><div class="fg"><label class="fl">No. KK *</label><input class="fc" id="kk-nokk" placeholder="16 digit" maxlength="16"/></div><div class="fg"><label class="fl">Kepala Keluarga *</label><input class="fc" id="kk-kepala" placeholder="Nama"/></div></div>
-      <div class="fr"><div class="fg"><label class="fl">Dusun</label><input class="fc" id="kk-dusun" placeholder="Opsional"/></div><div class="fg"><label class="fl">RT / RW *</label><div style="display:flex;gap:8px"><input class="fc" id="kk-rt" placeholder="RT" maxlength="3"/><input class="fc" id="kk-rw" placeholder="RW" maxlength="3"/></div></div></div>
+      <div class="fr"><div class="fg"><label class="fl">Dusun</label><input class="fc" id="kk-dusun" placeholder="Opsional"/></div><div class="fg"><label class="fl">RT / RW *</label><div style="display:flex;gap:8px">
+        <select class="fc" id="kk-rt">
+          <option value="">RT</option>
+          <option value="001">001</option>
+          <option value="002">002</option>
+          <option value="003">003</option>
+        </select>
+        <select class="fc" id="kk-rw">
+          <option value="">RW</option>
+          <option value="001">001</option>
+          <option value="002">002</option>
+          <option value="003">003</option>
+          <option value="004">004</option>
+          <option value="005">005</option>
+          <option value="006">006</option>
+          <option value="007">007</option>
+        </select>
+      </div></div></div>
       <div class="fg"><label class="fl">Alamat Lengkap</label><input class="fc" id="kk-alamat" placeholder="Jl. ..."/></div>
       <div class="fr"><div class="fg"><label class="fl">Status KK</label><select class="fc" id="kk-status"><option value="Aktif">Aktif</option><option value="Tidak Aktif">Tidak Aktif</option></select></div><div class="fg"><label class="fl">Tgl. Diterbitkan</label><input class="fc" type="date" id="kk-tglterbit"/></div></div>
     </div>
@@ -5870,7 +5887,6 @@ if(lapThn) lapThn.value = new Date().getFullYear();
 
 // Enforce RT/RW 3-digit formatting across forms & filters
 bindRtRw3Digit([
-  'kk-rt','kk-rw',
   'mob-rt','mob-rw','mob-b-rt','mob-b-rw',
   'pddk-f-rt','pddk-f-rw','pddk-rt','pddk-rw',
 ]);
