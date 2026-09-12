@@ -417,7 +417,8 @@ body{
 
 /* SECTION */
 .sec-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;gap:12px;flex-wrap:wrap}
-.sec-title{font-size:20px;font-weight:900;color:var(--text);letter-spacing:-.4px;line-height:1.1}
+.sec-title{font-size:20px;font-weight:900;color:var(--text);letter-spacing:-.4px;line-height:1.1;display:flex;align-items:center;gap:9px}
+.sec-title svg{width:20px;height:20px;flex-shrink:0;color:var(--blue)}
 .sec-sub{font-size:11px;font-weight:600;color:var(--text3);margin-top:4px;letter-spacing:.02em}
 
 /* CARDS */
@@ -669,6 +670,29 @@ tbody tr:last-child td{border-bottom:none}
 
 /* BADGE */
 .badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:800;white-space:nowrap}
+.pddk-disab-icon{display:inline-flex;vertical-align:middle;margin-left:3px;color:var(--purple);cursor:default}
+.pddk-disab-icon svg{width:15px;height:15px;display:block}
+.pddk-disab-tag{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 9px;border-radius:99px;
+  background:var(--purple-xs);color:var(--purple);
+  font-size:10px;font-weight:800;white-space:nowrap;
+}
+.pddk-disab-tag svg{width:13px;height:13px;flex-shrink:0}
+.cp-wrap{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;vertical-align:middle;max-width:100%}
+.cp-wrap > *:first-child{overflow:hidden;text-overflow:ellipsis}
+.copy-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;border-radius:5px;flex-shrink:0;
+  background:transparent;border:none;color:var(--text3);
+  cursor:pointer;vertical-align:middle;padding:0;
+  transition:background .15s ease,color .15s ease;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+.copy-btn svg{width:12px;height:12px;display:block}
+.copy-btn:hover{background:var(--bg3);color:var(--blue)}
+.copy-btn:active{transform:scale(.88)}
+.copy-btn.copied{color:var(--green)}
 .badge-blue{background:var(--blue-xs);color:var(--blue)}
 .badge-green{background:var(--accent-xs);color:var(--accent)}
 .badge-red{background:var(--red-xs);color:var(--red)}
@@ -988,6 +1012,8 @@ input[type=password].fc { text-transform:none }
 }
 .pag-info{font-size:11px;font-weight:700;color:var(--text3);justify-self:start}
 .pag-btns{display:flex;gap:3px;flex-wrap:wrap;justify-self:center;justify-content:center}
+.pag-total{font-size:11px;font-weight:700;color:var(--text3);justify-self:end;white-space:nowrap}
+.pag-total strong{color:var(--text2);font-weight:900}
 .pg{
   padding:6px 10px;min-width:34px;min-height:34px;
   border:1px solid var(--bg3);background:var(--bg2);border-radius:7px;
@@ -1587,7 +1613,7 @@ input[type=password].fc { text-transform:none }
         <!-- HEADER ROW -->
         <div class="dash-header">
           <div>
-            <div class="sec-title" id="dash-greet">Dashboard</div>
+            <div class="sec-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;flex-shrink:0"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span id="dash-greet">Dashboard</span></div>
             <div class="sec-sub" id="dash-date"></div>
           </div>
         </div>
@@ -1757,7 +1783,7 @@ input[type=password].fc { text-transform:none }
       <!-- KK -->
       <div class="page" id="page-kk">
         <div class="sec-head">
-          <div><div class="sec-title">Kartu Keluarga</div><div class="sec-sub">Data Kartu Keluarga terdaftar</div></div>
+          <div><div class="sec-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>Kartu Keluarga</div><div class="sec-sub">Data Kartu Keluarga terdaftar</div></div>
           <button class="btn btn-primary" onclick="openMd('md-kk');resetF('kk')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:14px;height:14px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             Tambah KK
@@ -1794,7 +1820,7 @@ input[type=password].fc { text-transform:none }
       <!-- PENDUDUK -->
       <div class="page" id="page-penduduk">
         <div class="sec-head">
-          <div><div class="sec-title">Data Penduduk</div><div class="sec-sub" id="pddk-result-sub">Seluruh penduduk terdaftar</div></div>
+          <div><div class="sec-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>Data Penduduk</div><div class="sec-sub" id="pddk-result-sub">Seluruh penduduk terdaftar</div></div>
         </div>
 
         <!-- FAB: Tambah Penduduk — selalu standby saat scroll, posisi bottom-right
@@ -1852,6 +1878,14 @@ input[type=password].fc { text-transform:none }
                   <option value="meninggal">Meninggal</option>
                   <option value="pindah">Pindah</option>
                   <option value="semua">Semua (termasuk arsip)</option>
+                </select>
+              </div>
+              <div>
+                <div class="fl">Disabilitas</div>
+                <select class="fc" id="pddk-f-disabilitas" onchange="runPddkFilter()">
+                  <option value="semua">Semua</option>
+                  <option value="ada">Ada</option>
+                  <option value="tidak">Tidak Ada</option>
                 </select>
               </div>
               <div>
@@ -1976,7 +2010,7 @@ input[type=password].fc { text-transform:none }
         <div class="card">
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>NIK</th><th>Nama Lengkap</th><th>JK</th><th>Usia</th><th>Hub. KK</th><th>Status Kawin</th><th>Agama</th><th>Pekerjaan</th><th>Aksi</th></tr></thead>
+              <thead><tr><th style="width:13%">NIK</th><th style="width:27%">Nama Lengkap</th><th style="width:7%">JK</th><th style="width:13%">Usia</th><th style="width:12%">Hub. KK</th><th style="width:12%">Status Kawin</th><th style="width:16%">Aksi</th></tr></thead>
               <tbody id="pddk-tb"></tbody>
             </table>
           </div>
@@ -1987,7 +2021,7 @@ input[type=password].fc { text-transform:none }
       <!-- SEMENTARA -->
       <div class="page" id="page-sementara">
         <div class="sec-head">
-          <div><div class="sec-title">Penduduk Sementara</div><div class="sec-sub">Warga berdomisili sementara</div></div>
+          <div><div class="sec-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Penduduk Sementara</div><div class="sec-sub">Warga berdomisili sementara</div></div>
           <button class="btn btn-primary" onclick="openMd('md-sem');resetF('sem')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:14px;height:14px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             Tambah
@@ -2011,7 +2045,7 @@ input[type=password].fc { text-transform:none }
       <!-- KELAHIRAN -->
       <div class="page" id="page-kelahiran">
         <div class="sec-head">
-          <div><div class="sec-title">Kelahiran</div><div class="sec-sub">Pencatatan peristiwa kelahiran</div></div>
+          <div><div class="sec-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6"/><path d="M9 16h6"/><path d="M8 7a4 4 0 018 0"/><circle cx="12" cy="11" r="7"/><path d="M9 19v2"/><path d="M15 19v2"/><path d="M9 4.5C9.5 3 11 2 12.5 2"/></svg>Kelahiran</div><div class="sec-sub">Pencatatan peristiwa kelahiran</div></div>
           <button class="btn btn-primary" onclick="openMd('md-lahir');resetF('lahir')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:14px;height:14px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             Catat Kelahiran
@@ -2035,7 +2069,7 @@ input[type=password].fc { text-transform:none }
       <!-- KEMATIAN -->
       <div class="page" id="page-kematian">
         <div class="sec-head">
-          <div><div class="sec-title">Kematian</div><div class="sec-sub">Pencatatan peristiwa kematian</div></div>
+          <div><div class="sec-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21h16"/><path d="M7 21V8a5 5 0 0110 0v13"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>Kematian</div><div class="sec-sub">Pencatatan peristiwa kematian</div></div>
           <button class="btn btn-primary" onclick="openMd('md-mati');resetF('mati')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:14px;height:14px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             Catat Kematian
@@ -2059,7 +2093,7 @@ input[type=password].fc { text-transform:none }
       <!-- MOBILITAS -->
       <div class="page" id="page-mobilitas">
         <div class="sec-head">
-          <div><div class="sec-title">Mobilitas Penduduk</div><div class="sec-sub">Pindah masuk & keluar</div></div>
+          <div><div class="sec-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Mobilitas Penduduk</div><div class="sec-sub">Pindah masuk & keluar</div></div>
           <div style="display:flex;gap:8px">
             <button class="btn btn-success" onclick="openMob('masuk')">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><polyline points="9,18 15,12 9,6"/></svg>
@@ -2096,7 +2130,7 @@ input[type=password].fc { text-transform:none }
       <!-- LAPORAN -->
       <div class="page" id="page-laporan">
         <div class="sec-head">
-          <div><div class="sec-title">Laporan</div><div class="sec-sub">Laporan kependudukan desa</div></div>
+          <div><div class="sec-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Laporan</div><div class="sec-sub">Laporan kependudukan desa</div></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
             <button class="btn btn-primary" onclick="genLaporan()">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><polyline points="9,11 12,14 22,4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
@@ -2141,7 +2175,7 @@ input[type=password].fc { text-transform:none }
       <!-- USERS -->
       <div class="page" id="page-users">
         <div class="sec-head">
-          <div><div class="sec-title">Manajemen Pengguna</div><div class="sec-sub">Kelola akun petugas</div></div>
+          <div><div class="sec-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Manajemen Pengguna</div><div class="sec-sub">Kelola akun petugas</div></div>
           <button class="btn btn-primary" onclick="openMd('md-user');resetF('user')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:14px;height:14px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             Tambah Pengguna
@@ -2160,7 +2194,7 @@ input[type=password].fc { text-transform:none }
       <!-- BACKUP -->
       <div class="page" id="page-backup">
         <div class="sec-head">
-          <div><div class="sec-title">Backup & Restore</div><div class="sec-sub">Cadangan data sistem</div></div>
+          <div><div class="sec-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>Backup & Restore</div><div class="sec-sub">Cadangan data sistem</div></div>
         </div>
         <div class="g2">
           <div class="card">
@@ -2299,6 +2333,49 @@ input[type=password].fc { text-transform:none }
       <div class="fr"><div class="fg" style="position:relative;z-index:40"><label class="fl">Pekerjaan</label><input class="fc" id="pddk-pekerjaan" placeholder="Ketik untuk mencari, lalu pilih dari daftar" autocomplete="off" oninput="updPddkKerjaSearch()" onfocus="updPddkKerjaSearch()" onblur="setTimeout(()=>{const x=document.getElementById('pddk-kerja-dd');if(x)x.style.display='none'},180)"/><div id="pddk-kerja-dd" class="mati-suggest" style="display:none" onmousedown="event.preventDefault()"></div></div><div class="fg"><label class="fl">Golongan Darah</label><select class="fc" id="pddk-goldar"><option value="-">Tidak Tahu</option><option value="A">A</option><option value="B">B</option><option value="AB">AB</option><option value="O">O</option></select></div></div>
       <div class="fr"><div class="fg"><label class="fl">Asal Daerah (jika pindah)</label><input class="fc" id="pddk-asal" placeholder="Dari daerah mana"/></div><div class="fg"><label class="fl">Status Penduduk</label><select class="fc" id="pddk-sts"><option value="Aktif">Aktif</option><option value="Meninggal">Meninggal</option><option value="Pindah">Pindah</option></select></div></div>
       <div class="fr"><div class="fg"><label class="fl">Nama Ayah <span style="color:var(--text3);font-weight:500">(opsional)</span></label><input class="fc" id="pddk-ayah" placeholder="Nama ayah kandung"/></div><div class="fg"><label class="fl">Nama Ibu <span style="color:var(--text3);font-weight:500">(opsional)</span></label><input class="fc" id="pddk-ibu" placeholder="Nama ibu kandung"/></div></div>
+
+      <!-- DISABILITAS — checkbox berlapis: opsi ragam baru muncul kalau master
+           dicentang, sub-opsi sensorik baru muncul kalau ragam Sensorik dicentang -->
+      <div class="fg" style="margin-top:4px">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:13px">
+          <input type="checkbox" id="pddk-disabilitas" onchange="toggleDisabilitasBox()" style="width:16px;height:16px;accent-color:var(--blue)"/>
+          Penyandang Disabilitas
+        </label>
+        <div id="pddk-disabilitas-box" style="display:none;margin-top:10px;padding:12px;background:var(--bg3);border-radius:10px">
+          <div class="fl" style="margin-bottom:8px">Ragam Disabilitas (bisa pilih lebih dari satu)</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+              <input type="checkbox" class="pddk-ragam-cb" value="fisik" style="width:15px;height:15px;accent-color:var(--blue)"/>
+              Disabilitas Fisik <span style="color:var(--text3)">(Tunadaksa)</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+              <input type="checkbox" class="pddk-ragam-cb" value="sensorik" onchange="toggleSensorikBox()" style="width:15px;height:15px;accent-color:var(--blue)"/>
+              Disabilitas Sensorik <span style="color:var(--text3)">(Tunanetra/Tunarungu/Tunawicara)</span>
+            </label>
+            <div id="pddk-sensorik-box" style="display:none;margin-left:24px;padding:10px;background:var(--bg2);border-radius:8px">
+              <div style="display:flex;flex-wrap:wrap;gap:10px">
+                <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer"><input type="checkbox" class="pddk-sensorik-cb" value="netra" style="width:14px;height:14px;accent-color:var(--blue)"/>Netra/Buta</label>
+                <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer"><input type="checkbox" class="pddk-sensorik-cb" value="rungu" style="width:14px;height:14px;accent-color:var(--blue)"/>Rungu</label>
+                <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer"><input type="checkbox" class="pddk-sensorik-cb" value="wicara" style="width:14px;height:14px;accent-color:var(--blue)"/>Wicara</label>
+                <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer"><input type="checkbox" class="pddk-sensorik-cb" value="runguWicara" style="width:14px;height:14px;accent-color:var(--blue)"/>Rungu-Wicara</label>
+              </div>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+              <input type="checkbox" class="pddk-ragam-cb" value="mental" style="width:15px;height:15px;accent-color:var(--blue)"/>
+              Disabilitas Mental <span style="color:var(--text3)">(Tunalaras)</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+              <input type="checkbox" class="pddk-ragam-cb" value="intelektual" style="width:15px;height:15px;accent-color:var(--blue)"/>
+              Disabilitas Intelektual <span style="color:var(--text3)">(Tunagrahita)</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+              <input type="checkbox" class="pddk-ragam-cb" value="lainnya" onchange="toggleDisabilitasLainnyaBox()" style="width:15px;height:15px;accent-color:var(--blue)"/>
+              Lainnya
+            </label>
+            <input class="fc" id="pddk-disabilitas-lainnya" placeholder="Sebutkan kondisi lainnya" style="display:none"/>
+          </div>
+        </div>
+      </div>
     </div>
     <div class="md-foot"><button class="btn btn-secondary" onclick="closeMd('md-pddk')">Batal</button><button class="btn btn-primary" onclick="savePddk()">Simpan</button></div>
   </div>
@@ -2441,8 +2518,8 @@ input[type=password].fc { text-transform:none }
 
 <!-- DETAIL MODAL (Penduduk / Kelahiran / Kematian / Sementara / Mobilitas) -->
 <div class="mo" id="md-detail">
-  <div class="md" style="max-width:460px">
-    <div class="md-head"><div class="md-title" id="md-detail-title">Detail</div><button class="md-x" onclick="closeMd('md-detail')">✕</button></div>
+  <div class="md" id="md-detail-box" style="max-width:460px">
+    <div class="md-head"><div class="md-title" id="md-detail-title">Detail</div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px"><button class="md-x" onclick="closeMd('md-detail')">✕</button><div id="md-detail-tag"></div></div></div>
     <div class="md-body" id="md-detail-body"></div>
   </div>
 </div>
@@ -3242,6 +3319,13 @@ window.resetF = (type) => {
   if(type==='pddk') {
     document.getElementById('pddk-mob-box').style.display='none'; document.getElementById('md-pddk-t').textContent='Tambah Data Penduduk';
     const kd = document.getElementById('pddk-kerja-dd'); if(kd) { kd.innerHTML=''; kd.style.display='none'; }
+    // Reset checkbox berlapis Disabilitas
+    const dcb = document.getElementById('pddk-disabilitas'); if(dcb) dcb.checked = false;
+    document.querySelectorAll('.pddk-ragam-cb').forEach(cb => cb.checked = false);
+    document.querySelectorAll('.pddk-sensorik-cb').forEach(cb => cb.checked = false);
+    const dbox = document.getElementById('pddk-disabilitas-box'); if(dbox) dbox.style.display = 'none';
+    const sbox = document.getElementById('pddk-sensorik-box'); if(sbox) sbox.style.display = 'none';
+    const lbox = document.getElementById('pddk-disabilitas-lainnya'); if(lbox) { lbox.style.display = 'none'; lbox.value = ''; }
     // Jangan reset filter panel saat buka modal — filter tetap aktif
   }
   if(type==='user') { document.getElementById('md-user-t').textContent='Tambah Pengguna'; }
@@ -3300,7 +3384,7 @@ window.renderKK = () => {
   document.getElementById('kk-tb').innerHTML = slice.length === 0
     ? `<tr><td colspan="6"><div class="empty"><div class="empty-icon">🏠</div><div class="empty-title">Belum ada data KK</div></div></td></tr>`
     : slice.map(k => `<tr>
-        <td><span style="font-family:'DM Mono',monospace;font-size:11px">${k.noKK}</span></td>
+        <td>${noKKLink(k.noKK, "font-family:'DM Mono',monospace;font-size:11px")}</td>
         <td>${getKepalaDisplay(k)}</td>
         <td>${k.dusun?'Dsn. '+k.dusun+' ':''} RT ${k.rt||'-'} RW ${k.rw||'-'}</td>
         <td><span class="badge badge-blue">${anggAktif(k.noKK)} Jiwa</span></td>
@@ -3313,11 +3397,13 @@ window.renderKK = () => {
             : `<button type="button" class="btn btn-sm btn-danger" disabled title="Hanya Admin yang dapat menghapus data" style="opacity:.45;cursor:not-allowed">Hapus</button>`}
         </div></td>
       </tr>`).join('');
-  renderPag('kk-pag', KKP, pages, 'pagGoto_kk');
+  renderPag('kk-pag', KKP, pages, 'pagGoto_kk', filtered.length);
 };
 window.pagGoto_kk = function(p) { window.KKP = KKP = p; renderKK(); };
 
 window.detailKK = (id) => {
+  const t = document.getElementById('md-detail-tag'); if(t) t.innerHTML = '';
+  const box = document.getElementById('md-detail-box'); if(box) box.style.maxWidth = '640px';
   const k = S.kk.find(x => x.id === id); if(!k) return;
   const anggota = S.penduduk
     .filter(p => p.noKK === k.noKK)
@@ -3344,7 +3430,7 @@ window.detailKK = (id) => {
               const sts = p.statusPenduduk || 'Aktif';
               const stsBadge = sts === 'Aktif' ? 'badge-green' : 'badge-gray';
               return `<tr style="${!isPddkAktif(p)?'opacity:.55':''}">
-              <td style="padding:8px;font-family:'DM Mono',monospace;font-weight: 500;font-size:11px">${escapeHtml(p.nik||'-')}</td>
+              <td style="padding:8px">${withCopy(`<span style="font-family:'DM Mono',monospace;font-weight: 500;font-size:9.65px">${escapeHtml(p.nik||'-')}</span>`, p.nik)}</td>
               <td style="padding:8px">${namaLink('pddk', p.id, p.namaLengkap||'-')}</td>
               <td style="padding:8px">${escapeHtml(p.hubKK||'-')}</td>
               <td style="padding:8px">${p.jenisKelamin==='L'?'L':'P'}</td>
@@ -3358,7 +3444,7 @@ window.detailKK = (id) => {
     <div style="text-align:center;margin-bottom:14px">
       <div style="width:52px;height:52px;border-radius:50%;background:var(--indigo-xs);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 8px">🏠</div>
       <div style="font-size:16px;font-weight:900">${getKepalaDisplay(k)}</div>
-      <div style="font-size:14px;font-weight:500;color:var(--text3);font-family:'DM Mono',monospace">${escapeHtml(k.noKK||'-')}</div>
+      <div style="font-size:14px;font-weight:500;color:var(--text3);font-family:'DM Mono',monospace">${withCopy(`<span>${escapeHtml(k.noKK||'-')}</span>`, k.noKK)}</div>
     </div>
     ${dr('Status', `<span class="badge ${k.status==='Aktif'?'badge-green':'badge-gray'}">${k.status||'-'}</span>`)}
     ${dr('Alamat', escapeHtml(k.alamat||'-'))}
@@ -3443,6 +3529,7 @@ const PDDK_F = {
   q: '',
   jk: '',
   sts: 'aktif', // 'aktif' = default, tidak dianggap "filter aktif" secara tampilan
+  disabilitas: 'semua', // 'semua' = default, tidak dianggap "filter aktif"
   kawin: '',
   agama: '',
   pendidikan: '',
@@ -3531,6 +3618,8 @@ function matchesPddkFilter(p, f) {
   if(f.sts === 'aktif' && !isPddkAktif(p)) return false;
   if(f.sts === 'meninggal' && p.statusPenduduk !== 'Meninggal') return false;
   if(f.sts === 'pindah' && p.statusPenduduk !== 'Pindah') return false;
+  if(f.disabilitas === 'ada' && !p.disabilitas) return false;
+  if(f.disabilitas === 'tidak' && p.disabilitas) return false;
   if(f.kawin     && p.statusKawin   !== f.kawin)     return false;
   if(f.sdhk      && p.hubKK         !== f.sdhk)      return false;
   if(f.agama     && p.agama         !== f.agama)     return false;
@@ -3559,6 +3648,7 @@ function countActiveFilters() {
   if(PDDK_F.q)          n++;
   if(PDDK_F.jk)         n++;
   if(PDDK_F.sts && PDDK_F.sts !== 'aktif') n++;
+  if(PDDK_F.disabilitas && PDDK_F.disabilitas !== 'semua') n++;
   if(PDDK_F.kawin)      n++;
   if(PDDK_F.sdhk)       n++;
   if(PDDK_F.agama)      n++;
@@ -3576,6 +3666,7 @@ function syncPddkFilterState() {
   PDDK_F.q          = (document.getElementById('pddk-q')?.value?.trim() || '');
   PDDK_F.jk         = gv('pddk-f-jk');
   PDDK_F.sts        = gv('pddk-f-sts') || 'aktif';
+  PDDK_F.disabilitas = gv('pddk-f-disabilitas') || 'semua';
   PDDK_F.kawin      = gv('pddk-f-kawin');
   PDDK_F.sdhk       = gv('pddk-f-sdhk');
   PDDK_F.agama      = gv('pddk-f-agama');
@@ -3649,6 +3740,9 @@ function renderFilterTags() {
     const stsLabel = {meninggal:'Meninggal', pindah:'Pindah', semua:'Semua (termasuk arsip)'}[PDDK_F.sts] || PDDK_F.sts;
     tags.push({key:'sts', label:`Status: ${stsLabel}`});
   }
+  if(PDDK_F.disabilitas && PDDK_F.disabilitas !== 'semua') {
+    tags.push({key:'disabilitas', label:`Disabilitas: ${PDDK_F.disabilitas === 'ada' ? 'Ada' : 'Tidak Ada'}`});
+  }
   if(PDDK_F.kawin)      tags.push({key:'kawin',    label:`Kawin: ${PDDK_F.kawin}`});
   if(PDDK_F.sdhk)       tags.push({key:'sdhk',     label:`SDHK: ${PDDK_F.sdhk}`});
   if(PDDK_F.agama)      tags.push({key:'agama',    label:`Agama: ${PDDK_F.agama}`});
@@ -3694,7 +3788,7 @@ window.renderPddk = () => {
   const slice = filtered.slice((PP-1)*PP_PER, PP*PP_PER);
 
   document.getElementById('pddk-tb').innerHTML = slice.length === 0
-    ? `<tr><td colspan="9"><div class="empty">
+    ? `<tr><td colspan="7"><div class="empty">
         <div class="empty-icon">🔍</div>
         <div class="empty-title">${countActiveFilters() > 0 ? 'Tidak ada data yang cocok' : 'Belum ada data penduduk'}</div>
         <div class="empty-sub">${countActiveFilters() > 0 ? 'Coba ubah atau reset filter' : ''}</div>
@@ -3703,8 +3797,8 @@ window.renderPddk = () => {
         const usia = calcAge(p.tanggalLahir);
         const usiaStr = usia !== null ? `${usia} th` : '-';
         return `<tr>
-          <td><span style="font-family:'DM Mono',monospace;font-size:11px;font-weight: 500">${p.nik}</span></td>
-          <td>${namaLink('pddk', p.id, p.namaLengkap)}${!isPddkAktif(p) ? ` <span class="badge badge-gray">${p.statusPenduduk}</span>` : ''}</td>
+          <td>${withCopy(`<span style="font-family:'DM Mono',monospace;font-size:14.85px;font-weight: 500">${p.nik}</span>`, p.nik)}</td>
+          <td>${namaLink('pddk', p.id, p.namaLengkap)}${!isPddkAktif(p) ? ` <span class="badge badge-gray">${p.statusPenduduk}</span>` : ''}${p.disabilitas ? ` <span class="pddk-disab-icon" title="Disabilitas: ${escapeHtml(disabilitasRingkas(p))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="1.6" fill="currentColor" stroke="none"/><path d="M12 7v5l4 3"/><path d="M8 10h6"/><path d="M9 15a5 5 0 108.6 3.5"/></svg></span>` : ''}</td>
           <td>${p.jenisKelamin==='L'
             ? `<span title="Laki-laki" aria-label="Laki-laki" style="display:inline-flex;align-items:center;justify-content:center;background:rgba(0,71,171,.12);color:#0047AB;border-radius:99px;width:28px;height:28px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" style="width:17px;height:17px;stroke:#0047AB"><circle cx="10" cy="14" r="5"/><path d="M19 5l-5.5 5.5M19 5h-5M19 5v5"/></svg></span>`
             : `<span title="Perempuan" aria-label="Perempuan" style="display:inline-flex;align-items:center;justify-content:center;background:rgba(224,17,95,.1);color:#c01060;border-radius:99px;width:28px;height:28px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" style="width:17px;height:17px;stroke:#c01060"><circle cx="12" cy="9" r="5"/><line x1="12" y1="14" x2="12" y2="22"/><line x1="9" y1="19" x2="15" y2="19"/></svg></span>`
@@ -3712,21 +3806,6 @@ window.renderPddk = () => {
           <td style="font-size:12px;white-space:nowrap">${usiaStr}<div style="font-size:10px;color:var(--text3)">${p.tanggalLahir?fmtTgl(p.tanggalLahir):''}</div><div style="font-size:10px;color:var(--text3)">${p.tempatLahir||''}</div></td>
           <td><span class="chip ${p.hubKK==='Kepala Keluarga'?'chip-kepala':''}">${p.hubKK||'-'}</span></td>
           <td><span class="badge ${p.statusKawin==='Kawin'?'badge-green':p.statusKawin==='Belum Kawin'?'badge-blue':'badge-orange'}">${p.statusKawin||'-'}</span></td>
-          <td>${(()=>{
-            const a = p.agama||'-';
-            const agamaMap = {
-              'Islam':    {sym:'☽',  bg:'rgba(0,122,204,.1)',  col:'#007acc', label:'Islam'},
-              'Kristen':  {sym:'✝',  bg:'rgba(52,120,246,.1)', col:'#3478f6', label:'Kristen'},
-              'Katolik':  {sym:'✝',  bg:'rgba(99,89,235,.1)',  col:'#6359eb', label:'Katolik'},
-              'Hindu':    {sym:'ॐ',  bg:'rgba(255,149,0,.12)', col:'#c97000', label:'Hindu'},
-              'Buddha':   {sym:'☸',  bg:'rgba(52,199,89,.1)',  col:'#1a8c3a', label:'Buddha'},
-              'Konghucu': {sym:'☯',  bg:'rgba(255,59,48,.1)',  col:'#c0392b', label:'Konghucu'},
-            };
-            const m = agamaMap[a];
-            if(!m) return `<span title="${escapeHtml(a)}" aria-label="${escapeHtml(a)}" style="display:inline-flex;align-items:center;justify-content:center;background:var(--bg3);color:var(--text3);border-radius:8px;width:28px;height:28px;font-size:15px;font-weight:900">?</span>`;
-            return `<span title="${m.label}" aria-label="${m.label}" style="display:inline-flex;align-items:center;justify-content:center;background:${m.bg};color:${m.col};border-radius:8px;width:28px;height:28px;font-weight:900;white-space:nowrap"><span style="font-size:17px;line-height:1">${m.sym}</span></span>`;
-          })()}</td>
-          <td style="font-size:12px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${escapeHtml(p.pekerjaan||'-')}">${p.pekerjaan||'-'}</td>
           <td><div style="display:flex;gap:3px">
             <button type="button" class="btn btn-sm btn-secondary" onclick='detailPddk(${JSON.stringify(p.id)})'>Lihat</button>
             ${isPddkAktif(p)
@@ -3739,7 +3818,7 @@ window.renderPddk = () => {
         </tr>`;
       }).join('');
 
-  renderPag('pddk-pag', PP, pages, 'pagGoto_pddk');
+  renderPag('pddk-pag', PP, pages, 'pagGoto_pddk', filtered.length);
 };
 window.pagGoto_pddk = function(p) { window.PP = PP = p; renderPddk(); };
 
@@ -3756,7 +3835,7 @@ window.runPddkFilter = () => { PP = window.PP = 1; renderPddk(); };
 /* ── Reset semua filter sekaligus ───────────────── */
 window.resetPddkFilters = () => {
   ['pddk-q','pddk-f-pekerjaan','pddk-f-rt','pddk-f-rw'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
-  ['pddk-f-jk','pddk-f-sts','pddk-f-kawin','pddk-f-sdhk','pddk-f-agama','pddk-f-pendidikan','pddk-f-goldar'].forEach(id => {
+  ['pddk-f-jk','pddk-f-sts','pddk-f-disabilitas','pddk-f-kawin','pddk-f-sdhk','pddk-f-agama','pddk-f-pendidikan','pddk-f-goldar'].forEach(id => {
     const el=document.getElementById(id); if(el) el.selectedIndex=0;
   });
   ['pddk-f-usia-min','pddk-f-usia-max'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
@@ -3776,7 +3855,7 @@ window.clearPddkField = (id) => {
 window.clearPddkFilterKey = (key) => {
   const map = {
     q: 'pddk-q', pekerjaan: 'pddk-f-pekerjaan',
-    jk: 'pddk-f-jk', sts: 'pddk-f-sts', kawin: 'pddk-f-kawin',
+    jk: 'pddk-f-jk', sts: 'pddk-f-sts', disabilitas: 'pddk-f-disabilitas', kawin: 'pddk-f-kawin',
     agama: 'pddk-f-agama', pendidikan: 'pddk-f-pendidikan', goldar: 'pddk-f-goldar',
     rt: 'pddk-f-rt', rw: 'pddk-f-rw',
   };
@@ -3843,7 +3922,7 @@ window.pickPddkPekFilter = (t) => {
 
 window.savePddk = async () => {
   const id = gv('pddk-id');
-  const data = {nik:gv('pddk-nik'),namaLengkap:gvUp('pddk-nama'),noKK:gv('pddk-nokk'),rt:gv('pddk-rt'),rw:gv('pddk-rw'),alamat:gvUp('pddk-alamat'),hubKK:gv('pddk-hubkk'),jenisKelamin:gv('pddk-jk2'),tempatLahir:gvUp('pddk-tmplahir'),tanggalLahir:gv('pddk-tgllahir'),agama:gv('pddk-agama'),statusKawin:gv('pddk-kawin'),pendidikan:gv('pddk-pendidikan'),pekerjaan:gv('pddk-pekerjaan'),golonganDarah:gv('pddk-goldar'),statusPenduduk:gv('pddk-sts'),asalDaerah:gvUp('pddk-asal'),namaAyah:gvUp('pddk-ayah'),namaIbu:gvUp('pddk-ibu')};
+  const data = {nik:gv('pddk-nik'),namaLengkap:gvUp('pddk-nama'),noKK:gv('pddk-nokk'),rt:gv('pddk-rt'),rw:gv('pddk-rw'),alamat:gvUp('pddk-alamat'),hubKK:gv('pddk-hubkk'),jenisKelamin:gv('pddk-jk2'),tempatLahir:gvUp('pddk-tmplahir'),tanggalLahir:gv('pddk-tgllahir'),agama:gv('pddk-agama'),statusKawin:gv('pddk-kawin'),pendidikan:gv('pddk-pendidikan'),pekerjaan:gv('pddk-pekerjaan'),golonganDarah:gv('pddk-goldar'),statusPenduduk:gv('pddk-sts'),asalDaerah:gvUp('pddk-asal'),namaAyah:gvUp('pddk-ayah'),namaIbu:gvUp('pddk-ibu'), ...collectDisabilitasForm()};
   if(!data.nik || !data.namaLengkap || !data.noKK) { toast('NIK, Nama, dan No. KK wajib diisi','warn'); return; }
   let kkRef = S.kk.find(k => k.noKK === data.noKK);
   let kkBaruDibuat = false;
@@ -3902,11 +3981,75 @@ window.editPddk = (id) => {
   selv('pddk-pendidikan',p.pendidikan); sv('pddk-pekerjaan',p.pekerjaan||''); selv('pddk-goldar',p.golonganDarah);
   selv('pddk-sts',p.statusPenduduk); sv('pddk-asal',p.asalDaerah||'');
   sv('pddk-ayah',p.namaAyah||''); sv('pddk-ibu',p.namaIbu||'');
+  fillDisabilitasForm(p);
   document.getElementById('pddk-mob-box').style.display='none';
   document.getElementById('md-pddk-t').textContent='Edit Data Penduduk';
   window.syncPddkByKK();
   openMd('md-pddk');
 };
+
+/* Disabilitas — checkbox berlapis: toggle tampilan + reset otomatis kalau ditutup,
+   supaya tidak ada data "nyangkut" dari centang sebelumnya yang sudah dilepas. */
+window.toggleDisabilitasBox = () => {
+  const on = document.getElementById('pddk-disabilitas')?.checked;
+  const box = document.getElementById('pddk-disabilitas-box');
+  if(box) box.style.display = on ? '' : 'none';
+  if(!on) {
+    document.querySelectorAll('.pddk-ragam-cb').forEach(cb => cb.checked = false);
+    document.querySelectorAll('.pddk-sensorik-cb').forEach(cb => cb.checked = false);
+    const sBox = document.getElementById('pddk-sensorik-box'); if(sBox) sBox.style.display = 'none';
+    const lBox = document.getElementById('pddk-disabilitas-lainnya'); if(lBox) { lBox.style.display = 'none'; lBox.value = ''; }
+  }
+};
+window.toggleSensorikBox = () => {
+  const on = document.querySelector('.pddk-ragam-cb[value="sensorik"]')?.checked;
+  const box = document.getElementById('pddk-sensorik-box');
+  if(box) box.style.display = on ? '' : 'none';
+  if(!on) document.querySelectorAll('.pddk-sensorik-cb').forEach(cb => cb.checked = false);
+};
+window.toggleDisabilitasLainnyaBox = () => {
+  const on = document.querySelector('.pddk-ragam-cb[value="lainnya"]')?.checked;
+  const box = document.getElementById('pddk-disabilitas-lainnya');
+  if(box) { box.style.display = on ? '' : 'none'; if(!on) box.value = ''; }
+};
+/** Isi ulang form disabilitas dari data penduduk (dipakai saat Edit) */
+function fillDisabilitasForm(p) {
+  const master = document.getElementById('pddk-disabilitas');
+  if(master) master.checked = !!p.disabilitas;
+  document.querySelectorAll('.pddk-ragam-cb').forEach(cb => { cb.checked = (p.ragamDisabilitas||[]).includes(cb.value); });
+  document.querySelectorAll('.pddk-sensorik-cb').forEach(cb => { cb.checked = (p.sensorikDetail||[]).includes(cb.value); });
+  const lainnyaInp = document.getElementById('pddk-disabilitas-lainnya');
+  if(lainnyaInp) lainnyaInp.value = p.disabilitasLainnya || '';
+  // Sinkronkan tampilan box sesuai data yang baru diisi
+  const box = document.getElementById('pddk-disabilitas-box');
+  if(box) box.style.display = p.disabilitas ? '' : 'none';
+  const sBox = document.getElementById('pddk-sensorik-box');
+  if(sBox) sBox.style.display = (p.ragamDisabilitas||[]).includes('sensorik') ? '' : 'none';
+  if(lainnyaInp) lainnyaInp.style.display = (p.ragamDisabilitas||[]).includes('lainnya') ? '' : 'none';
+}
+/** Kumpulkan data disabilitas dari form untuk disimpan */
+function collectDisabilitasForm() {
+  const disabilitas = !!document.getElementById('pddk-disabilitas')?.checked;
+  if(!disabilitas) return { disabilitas: false, ragamDisabilitas: [], sensorikDetail: [], disabilitasLainnya: '' };
+  const ragamDisabilitas = [...document.querySelectorAll('.pddk-ragam-cb:checked')].map(cb => cb.value);
+  const sensorikDetail = ragamDisabilitas.includes('sensorik') ? [...document.querySelectorAll('.pddk-sensorik-cb:checked')].map(cb => cb.value) : [];
+  const disabilitasLainnya = ragamDisabilitas.includes('lainnya') ? (document.getElementById('pddk-disabilitas-lainnya')?.value.trim() || '') : '';
+  return { disabilitas, ragamDisabilitas, sensorikDetail, disabilitasLainnya };
+}
+const RAGAM_DISABILITAS_LABEL = { fisik:'Fisik', sensorik:'Sensorik', mental:'Mental', intelektual:'Intelektual', lainnya:'Lainnya' };
+const SENSORIK_DETAIL_LABEL = { netra:'Netra/Buta', rungu:'Rungu', wicara:'Wicara', runguWicara:'Rungu-Wicara' };
+/** Teks ringkas ragam disabilitas seseorang, untuk tooltip badge & detail view */
+function disabilitasRingkas(p) {
+  if(!p || !p.disabilitas) return '';
+  const parts = (p.ragamDisabilitas||[]).map(r => {
+    if(r === 'sensorik' && (p.sensorikDetail||[]).length) {
+      return `Sensorik (${p.sensorikDetail.map(s => SENSORIK_DETAIL_LABEL[s]||s).join(', ')})`;
+    }
+    if(r === 'lainnya' && p.disabilitasLainnya) return `Lainnya (${p.disabilitasLainnya})`;
+    return RAGAM_DISABILITAS_LABEL[r] || r;
+  });
+  return parts.join(', ') || 'Ada';
+}
 
 window.syncPddkByKK = () => {
   const noKK = gv('pddk-nokk');
@@ -3994,9 +4137,14 @@ window.autoSetPendidikanByUsia = () => {
 };
 
 window.detailPddk = (id) => {
+  const box = document.getElementById('md-detail-box'); if(box) box.style.maxWidth = '460px';
   const p = S.penduduk.find(x=>x.id===id); if(!p) return;
   document.getElementById('md-detail-body').innerHTML = buildPddkDetailBody(p);
   document.getElementById('md-detail-title').textContent='Detail Penduduk';
+  const t = document.getElementById('md-detail-tag');
+  if(t) t.innerHTML = p.disabilitas
+    ? `<span class="pddk-disab-tag" title="${escapeHtml(disabilitasRingkas(p))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="1.6" fill="currentColor" stroke="none"/><path d="M12 7v5l4 3"/><path d="M8 10h6"/><path d="M9 15a5 5 0 108.6 3.5"/></svg>Disabilitas</span>`
+    : '';
   openMd('md-detail');
 };
 const dr = (k,v) => `<div class="drow"><div class="dkey">${k}</div><div class="dval">${v}</div></div>`;
@@ -4010,8 +4158,8 @@ function buildPddkDetailBody(p, opts = {}) {
   const header = showHeader ? `
     <div style="text-align:center;margin-bottom:14px">
       <div style="width:52px;height:52px;border-radius:50%;background:${p.jenisKelamin==='L'?'var(--blue-xs)':'var(--purple-xs)'};display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 8px">${p.jenisKelamin==='L'?'👨':'👩'}</div>
-      <div style="font-size:16px;font-weight:900">${escapeHtml(p.namaLengkap||'')}</div>
-      <div style="font-size:11px;font-weight: 500;color:var(--text3);font-family:'DM Mono',monospace">${escapeHtml(p.nik||'')}</div>
+      <div style="font-size:16px;font-weight:900">${withCopy(`<span>${escapeHtml(p.namaLengkap||'')}</span>`, p.namaLengkap)}</div>
+      <div style="font-size:14.85px;font-weight: 500;color:var(--text3);font-family:'DM Mono',monospace">${withCopy(`<span>${escapeHtml(p.nik||'')}</span>`, p.nik)}</div>
     </div>` : '';
   return `${header}
     ${dr('Jenis Kelamin',p.jenisKelamin==='L'?'Laki-laki':'Perempuan')}
@@ -4019,11 +4167,12 @@ function buildPddkDetailBody(p, opts = {}) {
     ${dr('Tempat Lahir',escapeHtml(p.tempatLahir||'-'))}${dr('Agama',escapeHtml(p.agama||'-'))}
     ${dr('Status Kawin',escapeHtml(p.statusKawin||'-'))}${dr('Pendidikan',escapeHtml(p.pendidikan||'-'))}
     ${dr('Pekerjaan',escapeHtml(p.pekerjaan||'-'))}${dr('Gol. Darah',escapeHtml(p.golonganDarah||'-'))}
-    ${dr('No. KK',escapeHtml(p.noKK||'-'))}${dr('Hub. KK',escapeHtml(p.hubKK||'-'))}
+    ${dr('No. KK',noKKLink(p.noKK))}${dr('Hub. KK',escapeHtml(p.hubKK||'-'))}
     ${p.rt||p.rw?dr('RT / RW',`${escapeHtml(p.rt||'-')} / ${escapeHtml(p.rw||'-')}`):''}
     ${p.alamat?dr('Alamat',escapeHtml(p.alamat)) : ''}
     ${p.asalDaerah?dr('Asal Daerah',escapeHtml(p.asalDaerah)):''}
     ${dr('Status',`<span class="badge ${stsCls}">${escapeHtml(sts)}</span>`)}
+    ${p.disabilitas ? `<div style="margin-top:10px;padding-top:10px;border-top:2px solid var(--bg3)"><div style="font-size:10px;font-weight:900;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px">Informasi Disabilitas</div>${dr('Ragam',escapeHtml(disabilitasRingkas(p)))}</div>` : ''}
     ${(p.namaAyah||p.namaIbu)?`<div style="margin-top:10px;padding-top:10px;border-top:2px solid var(--bg3)"><div style="font-size:10px;font-weight:900;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px">Silsilah Pendek</div>${p.namaAyah?dr('Nama Ayah',escapeHtml(p.namaAyah)):''}${p.namaIbu?dr('Nama Ibu',escapeHtml(p.namaIbu)):''}</div>`:''}`;
 }
 
@@ -4044,7 +4193,7 @@ window.renderSem = () => {
     : list.map(s => {
         const exp = s.tanggalKeluar && new Date(s.tanggalKeluar) < today;
         return `<tr>
-          <td style="font-family:'DM Mono',monospace;font-size:11px;font-weight: 500">${s.nik}</td>
+          <td>${withCopy(`<span style="font-family:'DM Mono',monospace;font-size:14.85px;font-weight: 500">${s.nik}</span>`, s.nik)}</td>
           <td>${namaLink('sem', s.id, s.nama)}</td>
           <td>${s.asalDaerah||'-'}</td><td>${s.tujuan||'-'}</td>
           <td style="font-size:12px">${s.tanggalMasuk?fmtTgl(s.tanggalMasuk):'-'}</td>
@@ -4081,6 +4230,8 @@ window.editSem = (id) => {
 };
 
 window.detailSem = (id) => {
+  const t = document.getElementById('md-detail-tag'); if(t) t.innerHTML = '';
+  const box = document.getElementById('md-detail-box'); if(box) box.style.maxWidth = '460px';
   const s = S.sementara.find(x=>x.id===id); if(!s) return;
   const today = new Date();
   const exp = s.tanggalKeluar && new Date(s.tanggalKeluar) < today;
@@ -4088,7 +4239,7 @@ window.detailSem = (id) => {
     <div style="text-align:center;margin-bottom:14px">
       <div style="width:52px;height:52px;border-radius:50%;background:var(--orange-xs);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 8px">${s.jenisKelamin==='L'?'👨':'👩'}</div>
       <div style="font-size:16px;font-weight:900">${namaLink('sem', s.id, s.nama)}</div>
-      <div style="font-size:11px;font-weight: 500;color:var(--text3);font-family:'DM Mono',monospace">${s.nik||'-'}</div>
+      <div style="font-size:14.85px;font-weight: 500;color:var(--text3);font-family:'DM Mono',monospace">${withCopy(`<span>${s.nik||'-'}</span>`, s.nik)}</div>
       <div style="margin-top:6px"><span class="badge ${exp?'badge-red':'badge-green'}">${exp?'Berakhir':'Aktif'}</span></div>
     </div>
     ${dr('Jenis Kelamin',s.jenisKelamin==='L'?'Laki-laki':'Perempuan')}
@@ -4121,7 +4272,7 @@ window.renderLahir = () => {
         <td style="font-size:12px">${k.tanggalLahir?fmtTgl(k.tanggalLahir):'-'}</td>
         <td>${k.tempatLahir||'-'}</td><td>${findPddkLinkByName(k.namaIbu, k.noKK)}</td>
         <td style="color:var(--text3)">${findPddkLinkByName(k.namaAyah, k.noKK)}</td>
-        <td style="font-family:'DM Mono',monospace;font-size:11px;font-weight: 500">${k.noKK||'-'}</td>
+        <td>${noKKLink(k.noKK, "font-family:'DM Mono',monospace;font-size:11px;font-weight: 500")}</td>
         <td>${k.penolong||'-'}</td>
         <td><div style="display:flex;gap:3px">
           <button type="button" class="btn btn-sm btn-secondary" onclick='detailLahir(${JSON.stringify(k.id)})'>Lihat</button>
@@ -4235,6 +4386,8 @@ window.editLahir = (id) => {
 };
 
 window.detailLahir = (id) => {
+  const t = document.getElementById('md-detail-tag'); if(t) t.innerHTML = '';
+  const box = document.getElementById('md-detail-box'); if(box) box.style.maxWidth = '460px';
   const k = S.kelahiran.find(x=>x.id===id); if(!k) return;
   const bayiLink = k.pendudukId ? namaLink('pddk', k.pendudukId, k.namaBayi) : namaLink('lahir', k.id, k.namaBayi);
   document.getElementById('md-detail-body').innerHTML = `
@@ -4247,7 +4400,7 @@ window.detailLahir = (id) => {
     ${dr('Tempat Lahir',escapeHtml(k.tempatLahir||'-'))}
     ${dr('Nama Ibu',findPddkLinkByName(k.namaIbu, k.noKK))}
     ${dr('Nama Ayah',findPddkLinkByName(k.namaAyah, k.noKK))}
-    ${dr('No. KK',k.noKK||'-')}
+    ${dr('No. KK',noKKLink(k.noKK))}
     ${dr('Penolong',k.penolong||'-')}
     ${k.beratLahir?dr('Berat Lahir',k.beratLahir+' gram'):''}
     ${k.panjangLahir?dr('Panjang Lahir',k.panjangLahir+' cm'):''}
@@ -4293,7 +4446,7 @@ window.updMatiSearch = () => {
     box.style.display='block';
     return;
   }
-  box.innerHTML = list.map(p => `<button type="button" class="mati-sug-btn" onclick='pickMatiPddk(${JSON.stringify(p.id)})'><strong>${escapeHtml(p.namaLengkap||'')}</strong><div style="font-size:10px;font-family:'DM Mono',monospace;font-weight: 500;opacity:.8;margin-top:2px">${escapeHtml(p.nik||'')}</div></button>`).join('');
+  box.innerHTML = list.map(p => `<button type="button" class="mati-sug-btn" onclick='pickMatiPddk(${JSON.stringify(p.id)})'><strong>${escapeHtml(p.namaLengkap||'')}</strong><div style="font-size:13.5px;font-family:'DM Mono',monospace;font-weight: 500;opacity:.8;margin-top:2px">${escapeHtml(p.nik||'')}</div></button>`).join('');
   box.style.display='block';
 };
 window.pickMatiPddk = (id) => {
@@ -4312,7 +4465,7 @@ window.pickMatiPddk = (id) => {
   const tl = p.tanggalLahir ? fmtTgl(p.tanggalLahir) : '—';
   const jk = p.jenisKelamin==='L' ? 'Laki-laki' : 'Perempuan';
   prev.innerHTML = `<div style="font-size:11px;font-weight:900;margin-bottom:8px;letter-spacing:.03em;text-transform:uppercase;color:var(--text3)">Data penduduk</div>
-    <div class="drow"><div class="dkey">NIK</div><div class="dval" style="font-family:'DM Mono',monospace;font-size:11px;font-weight: 500">${escapeHtml(p.nik||'')}</div></div>
+    <div class="drow"><div class="dkey">NIK</div><div class="dval" style="font-family:'DM Mono',monospace;font-size:14.85px;font-weight: 500">${escapeHtml(p.nik||'')}</div></div>
     <div class="drow"><div class="dkey">Nama</div><div class="dval">${escapeHtml(p.namaLengkap||'')}</div></div>
     <div class="drow"><div class="dkey">JK</div><div class="dval">${jk}</div></div>
     <div class="drow"><div class="dkey">Tgl. lahir</div><div class="dval">${tl}</div></div>
@@ -4340,13 +4493,13 @@ window.renderMati = () => {
   document.getElementById('mati-tb').innerHTML = list.length === 0
     ? `<tr><td colspan="9"><div class="empty"><div class="empty-icon">🕊️</div><div class="empty-title">${S.kematian.length===0?'Belum ada data kematian':'Tidak ada data yang cocok dengan pencarian'}</div></div></td></tr>`
     : list.map(k => `<tr>
-        <td style="font-family:'DM Mono',monospace;font-size:11px;font-weight: 500">${k.nik}</td>
+        <td>${withCopy(`<span style="font-family:'DM Mono',monospace;font-size:14.85px;font-weight: 500">${k.nik}</span>`, k.nik)}</td>
         <td>${namaLink('mati', k.id, k.nama)}</td>
         <td><span class="badge ${k.jenisKelamin==='L'?'badge-blue':'badge-purple'}">${k.jenisKelamin==='L'?'L':'P'}</span></td>
         <td style="font-size:12px">${k.tanggalMeninggal?fmtTgl(k.tanggalMeninggal):'-'}</td>
         <td style="font-size:12px">${k.usia!==undefined&&k.usia!==''?`${k.usia} th`:'-'}</td>
         <td>${k.tempatMeninggal||'-'}</td><td>${k.sebabKematian||'-'}</td>
-        <td style="font-family:'DM Mono',monospace;font-size:11px;font-weight: 500">${k.noKK||'-'}</td>
+        <td style="font-family:'DM Mono',monospace;font-size:11px;font-weight: 500">${noKKLink(k.noKK)}</td>
         <td><div style="display:flex;gap:3px">
           <button type="button" class="btn btn-sm btn-secondary" onclick='detailMati(${JSON.stringify(k.id)})'>Lihat</button>
           <button type="button" class="btn btn-sm btn-secondary" onclick='editMati(${JSON.stringify(k.id)})'>Edit</button>
@@ -4418,7 +4571,7 @@ window.editMati = (id) => {
   const prev = document.getElementById('mati-preview');
   if(prev) {
     prev.innerHTML = `<div style="font-size:11px;font-weight:900;margin-bottom:8px;letter-spacing:.03em;text-transform:uppercase;color:var(--text3)">Data kematian (arsip)</div>
-      ${dr('NIK',`<span style="font-family:'DM Mono',monospace;font-size:11px;font-weight: 500">${escapeHtml(k.nik||'')}</span>`)}
+      ${dr('NIK',`<span style="font-family:'DM Mono',monospace;font-size:14.85px;font-weight: 500">${escapeHtml(k.nik||'')}</span>`)}
       ${dr('Nama',escapeHtml(k.nama||''))}
       ${dr('JK',k.jenisKelamin==='L'?'Laki-laki':'Perempuan')}
       ${dr('No. KK',escapeHtml(k.noKK||'—'))}`;
@@ -4437,22 +4590,24 @@ window.editMati = (id) => {
 };
 
 window.detailMati = (id) => {
+  const t = document.getElementById('md-detail-tag'); if(t) t.innerHTML = '';
+  const box = document.getElementById('md-detail-box'); if(box) box.style.maxWidth = '460px';
   const k = S.kematian.find(x=>x.id===id); if(!k) return;
   const sp = k.snapshotPenduduk;
   const pddkId = k.sumberPendudukId || (sp?.nik && S.penduduk.find(p => p.nik === sp.nik)?.id);
-  const namaHtml = pddkId ? namaLink('pddk', pddkId, k.nama) : escapeHtml(k.nama||'');
+  const namaHtml = pddkId ? namaLink('pddk', pddkId, k.nama) : withCopy(`<span>${escapeHtml(k.nama||'')}</span>`, k.nama);
   document.getElementById('md-detail-body').innerHTML = `
     <div style="text-align:center;margin-bottom:14px">
       <div style="width:52px;height:52px;border-radius:50%;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 8px">🕊️</div>
       <div style="font-size:16px;font-weight:900">${namaHtml}</div>
-      <div style="font-size:11px;font-weight: 500;color:var(--text3);font-family:'DM Mono',monospace">${escapeHtml(k.nik||'-')}</div>
+      <div style="font-size:14.85px;font-weight: 500;color:var(--text3);font-family:'DM Mono',monospace">${withCopy(`<span>${escapeHtml(k.nik||'-')}</span>`, k.nik)}</div>
     </div>
     ${dr('Jenis Kelamin',k.jenisKelamin==='L'?'Laki-laki':'Perempuan')}
     ${dr('Tgl. Meninggal',k.tanggalMeninggal?fmtTgl(k.tanggalMeninggal):'-')}
     ${dr('Usia saat Meninggal',k.usia?k.usia+' tahun':'-')}
     ${dr('Tempat Meninggal',escapeHtml(k.tempatMeninggal||'-'))}
     ${dr('Sebab Kematian',escapeHtml(k.sebabKematian||'-'))}
-    ${dr('No. KK',escapeHtml(k.noKK||'-'))}
+    ${dr('No. KK',noKKLink(k.noKK))}
     ${sp?`<div style="margin-top:10px;padding-top:10px;border-top:2px solid var(--bg3)"><div style="font-size:10px;font-weight:900;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px">Data Lengkap Penduduk</div>${buildPddkDetailBody(sp, { showHeader: false })}</div>`:''}`;
   document.getElementById('md-detail-title').textContent='Detail Kematian';
   openMd('md-detail');
@@ -4556,7 +4711,7 @@ window.updMobKeluarSearch = () => {
     box.style.display='block';
     return;
   }
-  box.innerHTML = list.map(p => `<button type="button" class="mati-sug-btn" onclick='pickMobKeluarPddk(${JSON.stringify(p.id)})'><strong>${escapeHtml(p.namaLengkap||'')}</strong><div style="font-size:10px;font-weight: 500;font-family:'DM Mono',monospace;opacity:.8;margin-top:2px">${escapeHtml(p.nik||'')}</div></button>`).join('');
+  box.innerHTML = list.map(p => `<button type="button" class="mati-sug-btn" onclick='pickMobKeluarPddk(${JSON.stringify(p.id)})'><strong>${escapeHtml(p.namaLengkap||'')}</strong><div style="font-size:13.5px;font-weight: 500;font-family:'DM Mono',monospace;opacity:.8;margin-top:2px">${escapeHtml(p.nik||'')}</div></button>`).join('');
   box.style.display='block';
 };
 
@@ -4662,13 +4817,13 @@ window.renderMob = () => {
     ? `<tr><td colspan="9"><div class="empty"><div class="empty-icon">🚚</div><div class="empty-title">${mobEmpty}</div></div></td></tr>`
     : data.map(m => `<tr>
         <td><span class="badge ${m.jenis==='masuk'?'badge-green':'badge-red'}">${m.jenis==='masuk'?'Masuk':'Keluar'}</span></td>
-        <td style="font-family:'DM Mono',monospace;font-size:11px;font-weight: 500">${m.nik}</td>
+        <td>${withCopy(`<span style="font-family:'DM Mono',monospace;font-size:14.85px;font-weight: 500">${m.nik}</span>`, m.nik)}</td>
         <td>${namaLink('mob', m.id, m.nama)}</td>
         <td><span class="badge ${m.jenisKelamin==='L'?'badge-blue':'badge-purple'}">${m.jenisKelamin==='L'?'L':'P'}</span></td>
         <td>${m.asalTujuan||'-'}</td>
         <td style="font-size:11px">${m.alasanMasuk||m.alasanKeluar||'-'}</td>
         <td style="font-size:12px">${m.tanggalPindah?fmtTgl(m.tanggalPindah):'-'}</td>
-        <td style="font-family:'DM Mono',monospace;font-size:11px;font-weight: 500">${m.noKKLama||'-'}</td>
+        <td>${noKKLink(m.noKKLama, "font-family:'DM Mono',monospace;font-size:11px;font-weight: 500")}</td>
         <td><div style="display:flex;gap:3px">
           <button type="button" class="btn btn-sm btn-secondary" onclick='detailMob(${JSON.stringify(m.id)})'>Lihat</button>
           <button type="button" class="btn btn-sm btn-primary" onclick='editMob(${JSON.stringify(m.id)})'>Edit</button>
@@ -4959,24 +5114,26 @@ window.editMob = (id) => {
 };
 
 window.detailMob = (id) => {
+  const t = document.getElementById('md-detail-tag'); if(t) t.innerHTML = '';
+  const box = document.getElementById('md-detail-box'); if(box) box.style.maxWidth = '460px';
   const m = S.mobilitas.find(x=>x.id===id); if(!m) return;
   const isM = m.jenis === 'masuk';
   const sp = m.snapshotPenduduk;
   const pddkId = m.sumberPendudukId || m.pendudukId || (sp?.nik && S.penduduk.find(p => p.nik === sp.nik)?.id);
-  const namaHtml = pddkId ? namaLink('pddk', pddkId, m.nama) : escapeHtml(m.nama||'');
+  const namaHtml = pddkId ? namaLink('pddk', pddkId, m.nama) : withCopy(`<span>${escapeHtml(m.nama||'')}</span>`, m.nama);
   document.getElementById('md-detail-body').innerHTML = `
     <div style="text-align:center;margin-bottom:14px">
       <div style="width:52px;height:52px;border-radius:50%;background:${isM?'var(--accent-xs)':'var(--red-xs)'};display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 8px">${isM?'📥':'📤'}</div>
       <div style="font-size:16px;font-weight:900">${namaHtml}</div>
-      <div style="font-size:11px;font-weight: 500;color:var(--text3);font-family:'DM Mono',monospace">${escapeHtml(m.nik||'-')}</div>
+      <div style="font-size:14.85px;font-weight: 500;color:var(--text3);font-family:'DM Mono',monospace">${withCopy(`<span>${escapeHtml(m.nik||'-')}</span>`, m.nik)}</div>
       <div style="margin-top:6px"><span class="badge ${isM?'badge-green':'badge-red'}">${isM?'Pindah Masuk':'Pindah Keluar'}</span></div>
     </div>
     ${dr('Jenis Kelamin',m.jenisKelamin==='L'?'Laki-laki':'Perempuan')}
     ${dr(isM?'Asal Daerah':'Tujuan Daerah',escapeHtml(m.asalTujuan||'-'))}
     ${dr('Tanggal Pindah',m.tanggalPindah?fmtTgl(m.tanggalPindah):'-')}
-    ${dr('No. KK Asal',escapeHtml(m.noKKLama||'-'))}
+    ${dr('No. KK Asal',noKKLink(m.noKKLama))}
     ${isM?dr('Alasan Masuk',escapeHtml(m.alasanMasuk||'-')):''}
-    ${isM&&m.kkTarget?dr('KK Tujuan',escapeHtml(m.kkTarget)):''}
+    ${isM&&m.kkTarget?dr('KK Tujuan',noKKLink(m.kkTarget)):''}
     ${isM&&m.alamatLengkap?dr('Alamat',escapeHtml(m.alamatLengkap)):''}
     ${isM&&(m.rt||m.rw)?dr('RT / RW',`${escapeHtml(m.rt||'—')} / ${escapeHtml(m.rw||'—')}`):''}
     ${isM&&m.hubAnggota?dr('Hub. KK',escapeHtml(m.hubAnggota)):''}
@@ -5349,16 +5506,17 @@ window.gSearch = (q) => {
 /* ════════════════════════════════
    PAGINATION
 ════════════════════════════════ */
-function renderPag(elId, current, total, handlerName) {
+function renderPag(elId, current, total, handlerName, totalRecords) {
   const el = document.getElementById(elId); if(!el) return;
-  if(total <= 1) { el.innerHTML=''; return; }
+  const totalLabel = (totalRecords !== undefined) ? `<div class="pag-total" style="grid-column:3">Total: <strong>${totalRecords.toLocaleString('id-ID')}</strong> data</div>` : '';
+  if(total <= 1) { el.innerHTML = totalLabel; return; }
   let html = `<div class="pag-info">Hal. ${current} dari ${total}</div><div class="pag-btns">`;
   html += `<button type="button" class="pg" onclick="window.${handlerName}(${current-1})" ${current===1?'disabled':''}>‹</button>`;
   for(let i=1;i<=total;i++){
     if(total>7&&i>2&&i<total-1&&Math.abs(i-current)>1){if(i===3||i===total-2)html+='<span style="padding:4px 2px;color:var(--text3)">…</span>';continue;}
     html+=`<button type="button" class="pg${i===current?' active':''}" onclick="window.${handlerName}(${i})">${i}</button>`;
   }
-  html+=`<button type="button" class="pg" onclick="window.${handlerName}(${current+1})" ${current===total?'disabled':''}>›</button></div>`;
+  html+=`<button type="button" class="pg" onclick="window.${handlerName}(${current+1})" ${current===total?'disabled':''}>›</button></div>${totalLabel}`;
   el.innerHTML=html;
 }
 
@@ -5402,12 +5560,50 @@ function getKepalaDisplay(k) {
   if(mati) return `${namaLink('pddk', mati.id, mati.namaLengkap)} <span class="badge badge-gray">Almarhum</span> <span class="badge badge-orange">Perlu Kepala Baru</span>`;
   return escapeHtml(k.kepalaKeluarga || '-');
 }
+/** Tombol kecil ikon-saja untuk menyalin teks (NIK/Nama) ke clipboard.
+    Tanpa teks — keterangan cuma muncul lewat tooltip saat hover (title attr). */
+function copyBtn(text) {
+  if(!text) return '';
+  return `<button type="button" class="copy-btn" onclick='event.stopPropagation();copyToClipboard(${JSON.stringify(text)}, this)' title="Salin: ${escapeHtml(text)}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+  </button>`;
+}
+/** Bungkus teks + tombol salin jadi satu unit inline-flex yang tidak bisa
+    terpisah/wrap — tombol dijamin selalu nempel padat di kanan teksnya. */
+function withCopy(innerHtml, copyText) {
+  if(!copyText) return innerHtml;
+  return `<span class="cp-wrap">${innerHtml}${copyBtn(copyText)}</span>`;
+}
+window.copyToClipboard = async (text, btnEl) => {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(`Tersalin: ${text}`);
+    if(btnEl) {
+      const original = btnEl.innerHTML;
+      btnEl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+      btnEl.classList.add('copied');
+      setTimeout(() => { btnEl.innerHTML = original; btnEl.classList.remove('copied'); }, 1200);
+    }
+  } catch(e) { toast('Gagal menyalin ke clipboard', 'err'); }
+};
 function namaLink(kind, id, text) {
   const t = escapeHtml(text || '-');
-  if(!id) return `<strong>${t}</strong>`;
+  if(!id) return withCopy(`<strong>${t}</strong>`, text);
   const fn = { pddk:'detailPddk', mati:'detailMati', mob:'detailMob', sem:'detailSem', lahir:'detailLahir', kk:'detailKK' }[kind];
-  if(!fn) return `<strong>${t}</strong>`;
-  return `<button type="button" class="nama-link" onclick='${fn}(${JSON.stringify(id)})'>${t}</button>`;
+  if(!fn) return withCopy(`<strong>${t}</strong>`, text);
+  return withCopy(`<button type="button" class="nama-link" onclick='${fn}(${JSON.stringify(id)})'>${t}</button>`, text);
+}
+/** Bikin teks No. KK bisa diklik untuk membuka Detail KK (lihat semua anggotanya).
+    Kalau KK-nya tidak ditemukan di data (misal referensi KK lama/arsip), tampil
+    sebagai teks biasa + tombol salin saja, tanpa link. */
+function noKKLink(noKK, style = '') {
+  const text = noKK || '-';
+  const t = escapeHtml(text);
+  const styleAttr = style ? ` style="${style}"` : '';
+  if(!noKK) return `<span${styleAttr}>${t}</span>`;
+  const kk = S.kk.find(k => k.noKK === noKK);
+  if(!kk) return withCopy(`<span${styleAttr}>${t}</span>`, noKK);
+  return withCopy(`<button type="button" class="nama-link"${styleAttr} onclick='detailKK(${JSON.stringify(kk.id)})'>${t}</button>`, noKK);
 }
 function findPddkLinkByName(nama, noKK) {
   if(!nama) return '-';
@@ -5881,7 +6077,7 @@ window.showDupModal = (type, value, existing) => {
       <div style="background:var(--bg);border-radius:var(--rx);padding:12px 14px;margin-top:12px;font-size:12px">
         <div style="font-size:10px;font-weight:900;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px">Data yang sudah terdaftar</div>
         ${dr('Nama',     escapeHtml(existing.namaLengkap || '-'))}
-        ${dr('NIK',      `<span style="font-family:'DM Mono',monospace;font-size:11px">${escapeHtml(existing.nik || '-')}</span>`)}
+        ${dr('NIK',      `<span style="font-family:'DM Mono',monospace;font-size:14.85px">${escapeHtml(existing.nik || '-')}</span>`)}
         ${dr('No. KK',   `<span style="font-family:'DM Mono',monospace;font-size:11px">${escapeHtml(existing.noKK || '-')}</span>`)}
         ${dr('Hub. KK',  escapeHtml(existing.hubKK || '-'))}
         ${dr('Status',   `<span class="badge ${existing.statusPenduduk === 'Aktif' ? 'badge-green' : 'badge-red'}">${existing.statusPenduduk || 'Aktif'}</span>`)}
@@ -5902,7 +6098,7 @@ window.showDupModal = (type, value, existing) => {
       <div style="font-size:36px;margin-bottom:8px">${icon}</div>
       <div style="font-size:15px;font-weight:900;color:var(--red)">${label} Sudah Terdaftar</div>
       <div style="font-size:12px;color:var(--text3);margin-top:4px">Data dengan ${label} berikut sudah ada di sistem</div>
-      <div style="font-family:'DM Mono',monospace;font-size:14px;font-weight:800;color:var(--red);margin-top:8px;padding:6px 14px;background:var(--red-xs);border-radius:8px;display:inline-block">${escapeHtml(value)}</div>
+      <div style="font-family:'DM Mono',monospace;font-size:18.9px;font-weight:800;color:var(--red);margin-top:8px;padding:6px 14px;background:var(--red-xs);border-radius:8px;display:inline-block">${escapeHtml(value)}</div>
     </div>
     ${detailHtml}
     <div style="margin-top:14px;padding:10px 14px;background:var(--orange-xs);border:1px solid rgba(255,149,0,.3);border-radius:var(--rx);font-size:12px;font-weight:700;color:var(--orange);display:flex;align-items:flex-start;gap:8px">
