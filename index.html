@@ -1030,6 +1030,27 @@ input[type=password].fc { text-transform:none }
 
 /* FILTERS */
 .filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.event-card-h{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.event-period{display:flex;flex-direction:column;gap:6px;min-width:0;width:100%}
+.event-year-row{display:flex;align-items:center;gap:7px;padding:0 4px 6px;border-bottom:1px solid var(--bg3);color:var(--text2);font-size:13px;font-weight:800}
+.event-year-select{max-width:100px;border:0;background:transparent;color:var(--blue);font:inherit;font-weight:800;cursor:pointer;outline:none}
+.event-year-select:focus-visible{border-radius:4px;box-shadow:0 0 0 3px var(--blue-xs)}
+.event-year-count{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:22px;padding:0 8px;border-radius:99px;background:var(--blue-xs);color:var(--blue);font-size:11px;font-weight:900}
+.event-months{display:flex;gap:7px;min-width:0;overflow-x:auto;padding:0 2px 3px;scrollbar-width:thin}
+.event-month-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--bg3);border-radius:99px;background:var(--bg2);color:var(--text2);font:700 13px 'Figtree',sans-serif;white-space:nowrap;cursor:pointer;flex:0 0 auto;transition:background .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease}
+@media(hover:hover){.event-month-btn:hover{border-color:var(--blue);background:var(--blue-xs);color:var(--blue)}}
+.event-month-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.event-month-btn.active{border-color:var(--blue);background:linear-gradient(135deg,var(--blue),var(--indigo));color:#fff;box-shadow:0 3px 10px rgba(0,122,255,.2)}
+.event-month-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--bg3);color:var(--text3);font-size:10px;font-weight:900}
+.event-month-btn.active .event-month-count{background:rgba(255,255,255,.22);color:#fff}
+.event-search{margin:0;min-width:0}
+.event-search .fc{width:100%}
+@media(min-width:1100px){
+  .event-months{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;overflow:visible}
+  .event-month-btn{min-width:0;gap:3px;padding:0 5px;font-size:11px}
+  .event-month-count{min-width:18px;height:18px;padding:0 4px;font-size:9px}
+}
+@media(max-width:560px){.event-months{gap:6px}.event-month-btn{padding:0 10px;font-size:12px}}
 .fsel{
   padding:8px 10px;min-height:40px;
   border:1.5px solid var(--bg3);border-radius:var(--rx);
@@ -1461,6 +1482,634 @@ input[type=password].fc { text-transform:none }
 #pddk-f-pekerjaan:not(:placeholder-shown) ~ button {
   display:flex !important;
 }
+
+/* ========================================================
+   MUTASI PENDUDUK — INTERACTIVE GRADIENT CARDS
+======================================================== */
+.mob-filter-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.mob-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.mob-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  min-height: 56px;
+  padding: 8px 11px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-family: 'Figtree', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+.mob-action-in {
+  color: var(--accent);
+  background:var(--accent-xs);
+  border-color:color-mix(in srgb, var(--accent) 22%, var(--bg3));
+}
+
+.mob-action-out {
+  color: var(--red);
+  background:var(--red-xs);
+  border-color:color-mix(in srgb, var(--red) 22%, var(--bg3));
+}
+
+.mob-action-icon {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:36px;
+  height:36px;
+  flex:0 0 36px;
+  border-radius:10px;
+  background:var(--bg2);
+}
+
+.mob-action-icon svg { width:18px; height:18px; }
+.mob-action-label { min-width:0; flex:1; white-space:nowrap; }
+.mob-action-chevron { width:15px; height:15px; flex:0 0 15px; opacity:.65; }
+.mob-action-btn:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.mob-action-btn:active { transform:scale(.98); }
+
+@media(hover:hover) {
+  .mob-action-in:hover { background:color-mix(in srgb, var(--accent) 16%, var(--bg2)); box-shadow:var(--sh0); }
+  .mob-action-out:hover { background:color-mix(in srgb, var(--red) 14%, var(--bg2)); box-shadow:var(--sh0); }
+}
+
+@media(max-width:380px) {
+  .mob-action-btn { gap:6px; padding:7px; font-size:11px; }
+  .mob-action-icon { width:32px; height:32px; flex-basis:32px; }
+}
+
+.sem-group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.sem-group-card{display:flex;align-items:center;gap:12px;min-width:0;min-height:82px;padding:14px 16px;border:1px solid var(--bg3);border-radius:var(--r);background:var(--bg2);color:var(--text);box-shadow:var(--sh0);text-align:left;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.sem-group-kost{--sem-accent:var(--blue)}
+.sem-group-kontrak{--sem-accent:var(--accent)}
+.sem-group-icon{display:flex;align-items:center;justify-content:center;width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:color-mix(in srgb,var(--sem-accent) 11%,var(--bg2));color:var(--sem-accent)}
+.sem-group-icon svg{width:21px;height:21px}
+.sem-group-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.sem-group-copy strong{overflow:hidden;color:var(--text);font-size:14px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+.sem-group-copy small{color:var(--text3);font-size:11px;font-weight:600}
+.sem-group-count{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:26px;padding:0 8px;border-radius:99px;background:var(--bg3);color:var(--text2);font-size:12px;font-weight:900}
+.sem-group-card.active{border-color:var(--sem-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--sem-accent) 13%,transparent),var(--sh1)}
+.sem-group-card.active .sem-group-count{background:color-mix(in srgb,var(--sem-accent) 14%,var(--bg2));color:var(--sem-accent)}
+.sem-group-card:focus-visible{outline:2px solid var(--sem-accent);outline-offset:2px}
+@media(hover:hover){.sem-group-card:hover{transform:translateY(-2px);border-color:var(--sem-accent);box-shadow:var(--sh1)}}
+@media(max-width:640px){.sem-group-grid{gap:8px;margin-bottom:12px}.sem-group-card{gap:8px;min-height:74px;padding:10px}.sem-group-icon{width:36px;height:36px;flex-basis:36px;border-radius:10px}.sem-group-icon svg{width:18px;height:18px}.sem-group-copy strong{font-size:12px}.sem-group-copy small{font-size:10px}.sem-group-count{min-width:27px;height:23px;padding:0 6px;font-size:11px}}
+
+.mob-cards-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+}
+
+.mob-card {
+  position: relative;
+  border-radius: var(--r);
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  color: var(--text);
+  padding: 16px 20px;
+  background: var(--bg2);
+  border: 1px solid var(--bg3);
+  box-shadow: var(--sh0);
+  transition: transform .28s var(--ease), box-shadow .28s var(--ease), border-color .28s var(--ease), opacity .28s var(--ease);
+  will-change: transform, box-shadow;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: mobCardEnter .5s var(--ease) both;
+}
+
+.mob-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--mob-accent);
+  transform: scaleY(.36);
+  transform-origin: center;
+  transition: transform .28s var(--ease);
+}
+
+.mob-card::after {
+  content: '';
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  top: -70px;
+  right: -58px;
+  border-radius: 50%;
+  background: var(--mob-tint);
+  opacity: .7;
+  pointer-events: none;
+  transition: transform .45s var(--ease), opacity .28s var(--ease);
+}
+
+.mob-card-all {
+  --mob-accent: #2563eb;
+  --mob-tint: rgba(37,99,235,.10);
+  animation-delay: .02s;
+}
+
+.mob-card-masuk {
+  --mob-accent: #059669;
+  --mob-tint: rgba(5,150,105,.10);
+  animation-delay: .09s;
+}
+
+.mob-card-keluar {
+  --mob-accent: #e11d48;
+  --mob-tint: rgba(225,29,72,.10);
+  animation-delay: .16s;
+}
+
+.mob-card-glow {
+  position: absolute;
+  inset: auto 16px 0 auto;
+  width: 58px;
+  height: 2px;
+  border-radius: 99px;
+  background: var(--mob-accent);
+  pointer-events: none;
+  opacity: .18;
+  transform: scaleX(.55);
+  transform-origin: right;
+  transition: opacity .3s ease, transform .3s var(--ease);
+}
+
+@media (hover: hover) {
+  .mob-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--mob-accent);
+    box-shadow: 0 14px 28px -18px color-mix(in srgb, var(--mob-accent) 75%, transparent), var(--sh0);
+  }
+  .mob-card:hover::after { transform: scale(1.35); opacity: 1; }
+  .mob-card:hover .mob-card-glow { transform: scaleX(1); opacity: .55; }
+  .mob-card:hover::before { transform: scaleY(.68); }
+  .mob-card:hover .mob-card-icon-wrap { transform: translateY(-2px) rotate(-4deg); }
+  .mob-card:hover .mob-card-count { transform: translateY(-1px); }
+}
+
+@keyframes mobCardEnter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mobAccentPulse {
+  0%,100% { opacity: .72; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(.74); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mob-card, .mob-card *, .mob-card::before, .mob-card::after { animation: none !important; transition: none !important; }
+}
+
+.mob-card:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--mob-accent) 45%, transparent);
+  outline-offset: 3px;
+}
+
+.mob-card:active {
+  transform: translateY(-1px) scale(.99);
+}
+
+.mob-card.active {
+  border-color: var(--mob-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mob-accent) 14%, transparent), var(--sh1);
+}
+
+.mob-card.active::before {
+  transform: scaleY(1);
+  animation: mobAccentPulse 1.8s ease-in-out infinite;
+}
+
+.mob-card.active .mob-card-glow { opacity: .72; transform: scaleX(1); }
+
+/* Subtle dimming of inactive cards when one is active */
+.mob-filter-cards.has-active .mob-card:not(.active) { opacity: .68; }
+@media (hover: hover) {
+  .mob-filter-cards.has-active .mob-card:not(.active):hover { opacity: 1; }
+}
+
+/* Card Content & Elements */
+.mob-card-content { position: relative; z-index: 1; width: 100%; }
+
+.mob-card-all .mob-card-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mob-card-left { display: flex; align-items: center; gap: 14px; }
+
+.mob-card-icon-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--rs);
+  background: var(--mob-tint);
+  border: 1px solid color-mix(in srgb, var(--mob-accent) 18%, var(--bg3));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform .28s var(--ease), background .28s ease;
+}
+
+.mob-card-icon-wrap svg { width: 20px; height: 20px; color: var(--mob-accent); }
+
+.mob-card-title {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.mob-card-sub { font-size: 11px; font-weight: 600; color: var(--text3); margin-top: 3px; }
+
+.mob-card-right { display: flex; align-items: center; gap: 16px; }
+
+.mob-card-stat { display: flex; align-items: baseline; gap: 6px; }
+
+.mob-card-count {
+  font-size: 26px;
+  font-weight: 900;
+  font-family: 'DM Mono', monospace;
+  color: var(--text);
+  line-height: 1;
+  letter-spacing: 0;
+  transition: transform .28s var(--ease);
+}
+
+.mob-card-unit { font-size: 11px; font-weight: 800; color: var(--text3); text-transform: uppercase; letter-spacing: .04em; }
+
+.mob-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: var(--mob-tint);
+  border: 1px solid color-mix(in srgb, var(--mob-accent) 20%, var(--bg3));
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--mob-accent);
+  letter-spacing: .03em;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity .2s ease, transform .2s ease;
+  pointer-events: none;
+}
+
+.mob-card.active .mob-card-badge { opacity: 1; transform: translateY(0); }
+.mob-card-badge svg { width: 10px; height: 10px; }
+
+.mob-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.mob-card-body .mob-card-title { margin-bottom: 2px; }
+.mob-card-body .mob-card-stat { margin-top: 10px; }
+
+.mob-card-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 3px 7px;
+  width: fit-content;
+  border-radius: 5px;
+  background: var(--mob-tint);
+  color: var(--mob-accent);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.mob-card-change.is-neutral { background: var(--bg3); color: var(--text3); }
+.mob-card-change.is-down { background: rgba(234,179,8,.12); color: #a16207; }
+
+/* Fade in animation for table */
+@keyframes mobTableFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.mob-table-anim { animation: mobTableFadeIn 0.28s var(--ease) both; }
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .mob-filter-cards { gap: 8px; margin-bottom: 12px; }
+  .mob-cards-row { gap: 8px; }
+  .mob-card { padding: 12px 14px; border-radius: var(--rs); }
+  .mob-card-icon-wrap { width: 34px; height: 34px; border-radius: 8px; }
+  .mob-card-icon-wrap svg { width: 16px; height: 16px; }
+  .mob-card-title { font-size: 13.5px; }
+  .mob-card-sub { font-size: 10px; }
+  .mob-card-count { font-size: 21px; }
+  .mob-card-unit { font-size: 10px; }
+  .mob-card-change { font-size: 9px; margin-top: 7px; padding: 3px 5px; }
+  .mob-card-all .mob-card-content { flex-direction: row; align-items: center; }
+  .mob-card-all .mob-card-left { gap: 10px; }
+  .mob-card-badge { padding: 2px 7px; font-size: 9px; }
+  .mob-card-head { margin-bottom: 8px; }
+  .mob-card-body .mob-card-stat { margin-top: 6px; }
+}
+
+@media (max-width: 420px) {
+  .mob-card { padding: 10px 11px; }
+  .mob-card-sub { display: none; }
+  .mob-card-count { font-size: 19px; }
+  .mob-card-change { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+.mob-card:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* Active State */
+.mob-card.active {
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+.mob-card-all.active {
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 5.5px #007aff, 0 18px 36px -4px rgba(0, 122, 255, 0.58);
+}
+
+.mob-card-masuk.active {
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 5.5px #10b981, 0 18px 36px -4px rgba(16, 185, 129, 0.58);
+}
+
+.mob-card-keluar.active {
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 5.5px #f43f5e, 0 18px 36px -4px rgba(244, 63, 94, 0.58);
+}
+
+/* Subtle dimming of inactive cards when one is active */
+.mob-filter-cards.has-active .mob-card:not(.active) {
+  opacity: 0.82;
+}
+@media (hover: hover) {
+  .mob-filter-cards.has-active .mob-card:not(.active):hover {
+    opacity: 1;
+  }
+}
+
+/* Card Content & Elements */
+.mob-card-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.mob-card-all .mob-card-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mob-card-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mob-card-icon-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--rs);
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.mob-card-icon-wrap svg {
+  width: 20px;
+  height: 20px;
+  color: #ffffff;
+}
+
+.mob-card-title {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.mob-card-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.82);
+  margin-top: 3px;
+}
+
+.mob-card-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.mob-card-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.mob-card-count {
+  font-size: 26px;
+  font-weight: 900;
+  font-family: 'DM Mono', monospace;
+  color: #ffffff;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+.mob-card-unit {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mob-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  font-size: 10px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.03em;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity .2s ease, transform .2s ease;
+  pointer-events: none;
+}
+
+.mob-card.active .mob-card-badge {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.mob-card-badge svg {
+  width: 10px;
+  height: 10px;
+}
+
+/* Head & Body for Masuk / Keluar Cards */
+.mob-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.mob-card-body .mob-card-title {
+  margin-bottom: 2px;
+}
+
+.mob-card-body .mob-card-stat {
+  margin-top: 10px;
+}
+
+/* Fade in animation for table */
+@keyframes mobTableFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.mob-table-anim {
+  animation: mobTableFadeIn 0.28s var(--ease) both;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .mob-filter-cards {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .mob-cards-row {
+    gap: 8px;
+  }
+  .mob-card {
+    padding: 12px 14px;
+    border-radius: var(--rs);
+  }
+  .mob-card-icon-wrap {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+  }
+  .mob-card-icon-wrap svg {
+    width: 16px;
+    height: 16px;
+  }
+  .mob-card-title {
+    font-size: 13.5px;
+  }
+  .mob-card-sub {
+    font-size: 10px;
+  }
+  .mob-card-count {
+    font-size: 21px;
+  }
+  .mob-card-unit {
+    font-size: 10.5px;
+  }
+  .mob-card-all .mob-card-content {
+    flex-direction: row;
+    align-items: center;
+  }
+  .mob-card-all .mob-card-left {
+    gap: 10px;
+  }
+  .mob-card-badge {
+    padding: 2px 7px;
+    font-size: 9px;
+  }
+  .mob-card-head {
+    margin-bottom: 8px;
+  }
+  .mob-card-body .mob-card-stat {
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 420px) {
+  .mob-card {
+    padding: 10px 11px;
+  }
+  .mob-card-sub {
+    display: none;
+  }
+  .mob-card-count {
+    font-size: 19px;
+  }
+}
+
+  [data-theme="light"] .mob-card.active {
+    border-color: var(--mob-accent);
+  }
+
+  [data-theme="light"] .mob-card-icon-wrap {
+    background: var(--mob-tint);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: color-mix(in srgb, var(--mob-accent) 18%, var(--bg3));
+    box-shadow: none;
+  }
+
+  [data-theme="light"] .mob-card-icon-wrap svg {
+    color: var(--mob-accent);
+  }
+
+  [data-theme="light"] .mob-card-title,
+  [data-theme="light"] .mob-card-count {
+    color: var(--text);
+  }
+
+  [data-theme="light"] .mob-card-sub,
+  [data-theme="light"] .mob-card-unit {
+    color: var(--text3);
+  }
+
+  [data-theme="light"] .mob-card-badge {
+    background: var(--mob-tint);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: color-mix(in srgb, var(--mob-accent) 20%, var(--bg3));
+    color: var(--mob-accent);
+  }
 </style>
 </head>
 <body>
@@ -1969,7 +2618,7 @@ input[type=password].fc { text-transform:none }
               <div class="fl">Pekerjaan</div>
               <div style="position:relative">
                 <input class="fc" id="pddk-f-pekerjaan" placeholder="Ketik untuk mencari pekerjaan..."
-                  oninput="debouncePddkFilter();showPddkPekFilter()"
+                  oninput="onPddkPekerjaanInput();showPddkPekFilter()"
                   onfocus="showPddkPekFilter()"
                   onblur="setTimeout(()=>{const x=document.getElementById('pddk-f-pek-dd');if(x)x.style.display='none'},180)"
                   autocomplete="off"
@@ -2022,23 +2671,38 @@ input[type=password].fc { text-transform:none }
       <div class="page" id="page-sementara">
         <div class="sec-head">
           <div><div class="sec-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Penduduk Sementara</div><div class="sec-sub">Warga berdomisili sementara</div></div>
-          <button class="btn btn-primary" onclick="openMd('md-sem');resetF('sem')">
+          <button class="btn btn-primary" onclick="openSemForm()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:14px;height:14px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             Tambah
           </button>
         </div>
-        <div class="card">
+        <div class="sem-group-grid" id="sem-group-cards">
+          <button type="button" class="sem-group-card sem-group-kost" id="sem-card-kost" onclick="switchSemGroup('kost_sendiri')" aria-pressed="false">
+            <span class="sem-group-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3.5"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/></svg></span>
+            <span class="sem-group-copy"><strong>Kost / Sendiri</strong></span>
+            <span class="sem-group-count" id="sem-count-kost">0</span>
+          </button>
+          <button type="button" class="sem-group-card sem-group-kontrak" id="sem-card-kontrak" onclick="switchSemGroup('kontrak_keluarga')" aria-pressed="false">
+            <span class="sem-group-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M6 21v-1a6 6 0 0 1 12 0v1"/><circle cx="5" cy="10" r="2"/><path d="M1.5 19v-1a3.5 3.5 0 0 1 4.2-3.4"/><circle cx="19" cy="10" r="2"/><path d="M22.5 19v-1a3.5 3.5 0 0 0-4.2-3.4"/></svg></span>
+            <span class="sem-group-copy"><strong>Kontrak / Keluarga</strong></span>
+            <span class="sem-group-count" id="sem-count-kontrak">0</span>
+          </button>
+        </div>
+
+        <div class="card" id="sem-table-card" style="display:none">
           <div class="card-h">
+            <div class="card-title" id="sem-table-title">Daftar Penduduk Sementara</div>
             <div class="filters">
-              <input class="fc" style="width:220px" placeholder="Cari NIK / Nama..." oninput="renderSem()" id="sem-q"/>
+              <input class="fc" style="width:220px" placeholder="Cari NIK / Nama..." oninput="renderSem(true)" id="sem-q"/>
             </div>
           </div>
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>NIK</th><th>Nama</th><th>Asal Daerah</th><th>Tujuan</th><th>Tgl. Masuk</th><th>Tgl. Keluar</th><th>Status</th><th>Aksi</th></tr></thead>
+              <thead id="sem-thead"></thead>
               <tbody id="sem-tb"></tbody>
             </table>
           </div>
+          <div class="pag" id="sem-pag"></div>
         </div>
       </div>
 
@@ -2052,10 +2716,11 @@ input[type=password].fc { text-transform:none }
           </button>
         </div>
         <div class="card">
-          <div class="card-h">
-            <div class="filters">
-              <input class="fc" style="width:220px" placeholder="Cari nama bayi / ibu / ayah / No. KK..." oninput="renderLahir()" id="lahir-q"/>
+          <div class="card-h event-card-h">
+            <div class="filters event-search">
+              <input class="fc" placeholder="Cari nama bayi / ibu / ayah / No. KK..." oninput="renderLahir(true)" id="lahir-q"/>
             </div>
+            <div class="event-period" id="lahir-period"></div>
           </div>
           <div class="tbl-wrap">
             <table>
@@ -2063,6 +2728,7 @@ input[type=password].fc { text-transform:none }
               <tbody id="lahir-tb"></tbody>
             </table>
           </div>
+          <div class="pag" id="lahir-pag"></div>
         </div>
       </div>
 
@@ -2076,10 +2742,11 @@ input[type=password].fc { text-transform:none }
           </button>
         </div>
         <div class="card">
-          <div class="card-h">
-            <div class="filters">
-              <input class="fc" style="width:220px" placeholder="Cari NIK / Nama..." oninput="renderMati()" id="mati-q"/>
+          <div class="card-h event-card-h">
+            <div class="filters event-search">
+              <input class="fc" placeholder="Cari NIK / Nama..." oninput="renderMati(true)" id="mati-q"/>
             </div>
+            <div class="event-period" id="mati-period"></div>
           </div>
           <div class="tbl-wrap">
             <table>
@@ -2087,43 +2754,135 @@ input[type=password].fc { text-transform:none }
               <tbody id="mati-tb"></tbody>
             </table>
           </div>
+          <div class="pag" id="mati-pag"></div>
         </div>
       </div>
 
       <!-- MOBILITAS -->
       <div class="page" id="page-mobilitas">
         <div class="sec-head">
-          <div><div class="sec-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Mobilitas Penduduk</div><div class="sec-sub">Pindah masuk & keluar</div></div>
-          <div style="display:flex;gap:8px">
-            <button class="btn btn-success" onclick="openMob('masuk')">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><polyline points="9,18 15,12 9,6"/></svg>
-              Pindah Masuk
+          <div><div class="sec-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4" /><path d="M20 7H4" /><path d="m8 21-4-4 4-4" /><path d="M4 17h16" /></svg>Mobilitas Penduduk</div><div class="sec-sub">Pindah masuk & keluar</div></div>
+          <div class="mob-actions">
+            <button type="button" class="mob-action-btn mob-action-in" onclick="openMob('masuk')" aria-label="Catat Pindah Masuk">
+              <span class="mob-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="m13 5 7 7-7 7"/></svg></span>
+              <span class="mob-action-label">Pindah Masuk</span>
+              <svg class="mob-action-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
             </button>
-            <button class="btn btn-danger" onclick="openMob('keluar')">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><polyline points="15,18 9,12 15,6"/></svg>
-              Pindah Keluar
+            <button type="button" class="mob-action-btn mob-action-out" onclick="openMob('keluar')" aria-label="Catat Pindah Keluar">
+              <span class="mob-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="m11 5-7 7 7 7"/></svg></span>
+              <span class="mob-action-label">Pindah Keluar</span>
+              <svg class="mob-action-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
             </button>
           </div>
         </div>
-        <div style="margin-bottom:10px">
-          <div class="tabs" id="mob-tabs">
-            <button class="tab active" onclick="switchMobTab('semua')">Semua</button>
-            <button class="tab" onclick="switchMobTab('masuk')">Masuk</button>
-            <button class="tab" onclick="switchMobTab('keluar')">Keluar</button>
+
+        <!-- 3 Interactive Gradient Cards (Filter Mutasi) -->
+        <div class="mob-filter-cards" id="mob-filter-cards">
+          <!-- Card 1: Semua Mutasi (100% width, gradient blue-indigo) -->
+          <div class="mob-card mob-card-all" id="mob-card-all" onclick="switchMobTab('semua')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchMobTab('semua')}" aria-label="Semua Mutasi">
+            <div class="mob-card-glow"></div>
+            <div class="mob-card-content">
+              <div class="mob-card-left">
+                <div class="mob-card-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m16 3 4 4-4 4"/>
+                    <path d="M20 7H4"/>
+                    <path d="m8 21-4-4 4-4"/>
+                    <path d="M4 17h16"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="mob-card-title">Semua Mutasi</div>
+                  <div class="mob-card-sub">Seluruh riwayat perpindahan penduduk</div>
+                </div>
+              </div>
+              <div class="mob-card-right">
+                <div class="mob-card-stat">
+                  <span class="mob-card-count" id="mob-count-all">0</span>
+                  <span class="mob-card-unit">Data</span>
+                </div>
+                <div class="mob-card-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Aktif</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cards Row: Pindah Masuk & Pindah Keluar (side by side horizontally) -->
+          <div class="mob-cards-row">
+            <!-- Card 2: Pindah Masuk (Left, gradient emerald-green) -->
+            <div class="mob-card mob-card-masuk" id="mob-card-masuk" onclick="switchMobTab('masuk')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchMobTab('masuk')}" aria-label="Pindah Masuk">
+              <div class="mob-card-glow"></div>
+              <div class="mob-card-content">
+                <div class="mob-card-head">
+                  <div class="mob-card-icon-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 4v12"/>
+                      <polyline points="7 11 12 16 17 11"/>
+                      <path d="M4 20h16"/>
+                    </svg>
+                  </div>
+                  <div class="mob-card-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Aktif</span>
+                  </div>
+                </div>
+                <div class="mob-card-body">
+                  <div class="mob-card-title">Pindah Masuk</div>
+                  <div class="mob-card-sub">Warga baru datang masuk ke desa</div>
+                  <div class="mob-card-stat">
+                    <span class="mob-card-count" id="mob-count-masuk">0</span>
+                    <span class="mob-card-unit">Data</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Pindah Keluar (Right, gradient rose-red) -->
+            <div class="mob-card mob-card-keluar" id="mob-card-keluar" onclick="switchMobTab('keluar')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchMobTab('keluar')}" aria-label="Pindah Keluar">
+              <div class="mob-card-glow"></div>
+              <div class="mob-card-content">
+                <div class="mob-card-head">
+                  <div class="mob-card-icon-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 16V4"/>
+                      <polyline points="7 9 12 4 17 9"/>
+                      <path d="M4 20h16"/>
+                    </svg>
+                  </div>
+                  <div class="mob-card-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Aktif</span>
+                  </div>
+                </div>
+                <div class="mob-card-body">
+                  <div class="mob-card-title">Pindah Keluar</div>
+                  <div class="mob-card-sub">Warga pindah ke luar wilayah desa</div>
+                  <div class="mob-card-stat">
+                    <span class="mob-card-count" id="mob-count-keluar">0</span>
+                    <span class="mob-card-unit">Data</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="card">
+
+        <div class="card" id="mob-table-card" style="display:none">
           <div class="card-h">
+            <div class="card-title" id="mob-table-title">Daftar Semua Mutasi</div>
             <div class="filters">
-              <input class="fc" style="width:220px" placeholder="Cari NIK / Nama..." oninput="renderMob()" id="mob-q"/>
+              <input class="fc" style="width:220px" placeholder="Cari NIK / Nama..." oninput="renderMob(true)" id="mob-q"/>
             </div>
           </div>
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>Jenis</th><th>NIK</th><th>Nama</th><th>JK</th><th>Asal/Tujuan</th><th>Alasan</th><th>Tgl. Pindah</th><th>KK Asal</th><th>Aksi</th></tr></thead>
+              <thead><tr><th>Tgl. Pindah</th><th>Jenis</th><th>NIK</th><th>Nama</th><th>JK</th><th>Asal/Tujuan</th><th>Alasan</th><th>KK Asal</th><th>Aksi</th></tr></thead>
               <tbody id="mob-tb"></tbody>
             </table>
           </div>
+          <div class="pag" id="mob-pag"></div>
         </div>
       </div>
 
@@ -2387,11 +3146,14 @@ input[type=password].fc { text-transform:none }
     <div class="md-head"><div class="md-title">Penduduk Sementara</div><button class="md-x" onclick="closeMd('md-sem')">✕</button></div>
     <div class="md-body">
       <input type="hidden" id="sem-id"/>
+      <div class="fg"><label class="fl">Kelompok Domisili *</label><select class="fc" id="sem-kelompok" onchange="toggleSemGroupFields()"><option value="kost_sendiri">Kost / Sendiri</option><option value="kontrak_keluarga">Kontrak / Keluarga</option></select></div>
       <div class="fr"><div class="fg"><label class="fl">NIK *</label><input class="fc" id="sem-nik" maxlength="16"/></div><div class="fg"><label class="fl">Nama *</label><input class="fc" id="sem-nama"/></div></div>
       <div class="fr"><div class="fg"><label class="fl">Jenis Kelamin</label><select class="fc" id="sem-jk"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div><div class="fg"><label class="fl">Asal Daerah *</label><input class="fc" id="sem-asal"/></div></div>
       <div class="fr"><div class="fg"><label class="fl">Tujuan Domisili</label><input class="fc" id="sem-tujuan" placeholder="Bekerja/Sekolah/dll"/></div><div class="fg"><label class="fl">Tgl. Masuk</label><input class="fc" type="date" id="sem-masuk"/></div></div>
       <div class="fr"><div class="fg"><label class="fl">Tgl. Keluar (Est.)</label><input class="fc" type="date" id="sem-keluar"/></div><div class="fg"><label class="fl">No. Telepon</label><input class="fc" id="sem-telp" placeholder="08xx"/></div></div>
-      <div class="fg"><label class="fl">Alamat di Desa</label><input class="fc" id="sem-alamat"/></div>
+      <div class="fr"><div class="fg"><label class="fl">RT *</label><input class="fc" id="sem-rt" maxlength="3" inputmode="numeric" placeholder="001"/></div><div class="fg"><label class="fl">RW *</label><input class="fc" id="sem-rw" maxlength="3" inputmode="numeric" placeholder="001"/></div></div>
+      <div class="fr" id="sem-nokk-wrap"><div class="fg"><label class="fl">No. KK *</label><input class="fc" id="sem-nokk" maxlength="16" inputmode="numeric" placeholder="16 digit"/></div><div class="fg" id="sem-hubkk-wrap"><label class="fl">SDHK *</label><select class="fc" id="sem-hubkk"><option value="">Pilih hubungan dalam KK</option><option value="Kepala Keluarga">Kepala Keluarga</option><option value="Istri">Istri</option><option value="Anak">Anak</option><option value="Menantu">Menantu</option><option value="Cucu">Cucu</option><option value="Orang Tua">Orang Tua</option><option value="Mertua">Mertua</option><option value="Famili Lain">Famili Lain</option><option value="Pembantu Rumah Tangga">Pembantu Rumah Tangga</option><option value="Penghuni Lain">Penghuni Lain</option></select></div></div>
+      <div class="fg"><label class="fl">Alamat Domisili</label><input class="fc" id="sem-alamat" placeholder="Alamat lengkap di desa"/></div>
     </div>
     <div class="md-foot"><button class="btn btn-secondary" onclick="closeMd('md-sem')">Batal</button><button class="btn btn-primary" onclick="saveSem()">Simpan</button></div>
   </div>
@@ -2596,7 +3358,18 @@ const clearSession = () => { try{sessionStorage.removeItem('dn_u');}catch(e){} }
 let CU = null;
 // Operator: boleh tambah & edit data, TIDAK boleh hapus. Admin: bebas semua.
 const canDelete = () => !!(CU && CU.role === 'admin');
-let mobTab = 'semua';
+let mobTab = null;
+const MOB_PER = 12;
+const MOB_PAGE = {semua:1, masuk:1, keluar:1};
+let semGroup = null;
+const SEM_PAGE_SIZE = 12;
+const SEM_PAGE = {kost_sendiri:1, kontrak_keluarga:1};
+const EVENT_PAGE_SIZE = 12;
+const EVENT_MONTHS = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const EVENT_STATE = {
+  lahir: {year:new Date().getFullYear(), month:0, page:1},
+  mati: {year:new Date().getFullYear(), month:0, page:1},
+};
 
 /* ── Toast ───────────────────────────────────────── */
 window.toast = (msg, type='ok') => {
@@ -2751,6 +3524,11 @@ window.goPage = name => {
   // Scroll content to top on page navigation for app-like feel
   const contentEl = document.getElementById('content');
   if(contentEl) contentEl.scrollTo({ top: 0, behavior: 'instant' });
+  if(name === 'mobilitas') {
+    mobTab = null;
+    const qEl = document.getElementById('mob-q');
+    if(qEl) qEl.value = '';
+  }
   const fn = {dashboard:renderDash,kk:renderKK,penduduk:renderPddk,sementara:renderSem,kelahiran:renderLahir,kematian:renderMati,mobilitas:renderMob,laporan:initLaporan,users:renderUsers,backup:renderBackup};
   if(fn[name]) fn[name]();
 };
@@ -3309,13 +4087,14 @@ window.resetF = (type) => {
   const maps = {
     kk: ['kk-id','kk-nokk','kk-kepala','kk-dusun','kk-rt','kk-rw','kk-alamat','kk-tglterbit'],
     pddk: ['pddk-id','pddk-nik','pddk-nama','pddk-nokk','pddk-rt','pddk-rw','pddk-alamat','pddk-tmplahir','pddk-tgllahir','pddk-pekerjaan','pddk-asal','pddk-ayah','pddk-ibu'],
-    sem: ['sem-id','sem-nik','sem-nama','sem-asal','sem-tujuan','sem-masuk','sem-keluar','sem-telp','sem-alamat'],
+    sem: ['sem-id','sem-kelompok','sem-nik','sem-nama','sem-asal','sem-tujuan','sem-masuk','sem-keluar','sem-telp','sem-rt','sem-rw','sem-nokk','sem-hubkk','sem-alamat'],
     lahir: ['lahir-id','lahir-nama','lahir-nik','lahir-tgl','lahir-tmpat','lahir-ibu','lahir-ayah','lahir-nokk','lahir-berat','lahir-pjg'],
     mati: ['mati-cari','mati-pddk-id','mati-tgllahir','mati-nik','mati-nama','mati-jk','mati-nokk','mati-usia','mati-tgl','mati-tmpat','mati-sebab','mati-edit-id'],
     user: ['user-id','user-uname','user-pass','user-nama','user-jabatan'],
   };
   (maps[type]||[]).forEach(id => sv(id,''));
   if(type==='kk') { document.getElementById('kk-status').value='Aktif'; document.getElementById('md-kk-t').textContent='Tambah Kartu Keluarga'; }
+  if(type==='sem') { selv('sem-kelompok','kost_sendiri'); window.toggleSemGroupFields(); }
   if(type==='pddk') {
     document.getElementById('pddk-mob-box').style.display='none'; document.getElementById('md-pddk-t').textContent='Tambah Data Penduduk';
     const kd = document.getElementById('pddk-kerja-dd'); if(kd) { kd.innerHTML=''; kd.style.display='none'; }
@@ -3627,10 +4406,11 @@ function matchesPddkFilter(p, f) {
   if(f.goldar    && p.golonganDarah !== f.goldar)    return false;
   if(f.rt        && (p.rt||'')      !== f.rt)        return false;
   if(f.rw        && (p.rw||'')      !== f.rw)        return false;
-  // Pekerjaan: partial match (user bisa ketik sebagian)
+  // Pekerjaan: cocokkan kategori yang dipilih secara exact.
+  // Jangan gunakan substring agar "Guru" tidak mematch "Mengurus Rumah Tangga".
   if(f.pekerjaan) {
-    const pk = (p.pekerjaan||'').toLowerCase();
-    if(!pk.includes(f.pekerjaan.toLowerCase())) return false;
+    const pk = String(p.pekerjaan||'').trim().toLowerCase();
+    if(pk !== f.pekerjaan.trim().toLowerCase()) return false;
   }
   // Usia range — dihitung on-the-fly, hanya jika filter aktif
   if(f.usiaMin !== null || f.usiaMax !== null) {
@@ -3674,7 +4454,8 @@ function syncPddkFilterState() {
   PDDK_F.goldar     = gv('pddk-f-goldar');
   PDDK_F.rt         = normRtRw(gv('pddk-f-rt'), false);
   PDDK_F.rw         = normRtRw(gv('pddk-f-rw'), false);
-  PDDK_F.pekerjaan  = (document.getElementById('pddk-f-pekerjaan')?.value?.trim() || '');
+  // Text pada field adalah query autocomplete. Filter aktif hanya diubah oleh pilihan dropdown.
+  // Jangan sinkronkan query bebas ke PDDK_F.pekerjaan agar tidak menjadi substring filter.
   const mn = document.getElementById('pddk-f-usia-min')?.value;
   const mx = document.getElementById('pddk-f-usia-max')?.value;
   PDDK_F.usiaMin = (mn !== '' && mn !== undefined) ? parseInt(mn) : null;
@@ -3835,6 +4616,7 @@ window.runPddkFilter = () => { PP = window.PP = 1; renderPddk(); };
 /* ── Reset semua filter sekaligus ───────────────── */
 window.resetPddkFilters = () => {
   ['pddk-q','pddk-f-pekerjaan','pddk-f-rt','pddk-f-rw'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+  PDDK_F.pekerjaan = '';
   ['pddk-f-jk','pddk-f-sts','pddk-f-disabilitas','pddk-f-kawin','pddk-f-sdhk','pddk-f-agama','pddk-f-pendidikan','pddk-f-goldar'].forEach(id => {
     const el=document.getElementById(id); if(el) el.selectedIndex=0;
   });
@@ -3848,6 +4630,7 @@ window.resetPddkFilters = () => {
 /* ── Clear satu field dan re-filter ────────────── */
 window.clearPddkField = (id) => {
   const el = document.getElementById(id); if(el) el.value='';
+  if(id === 'pddk-f-pekerjaan') PDDK_F.pekerjaan = '';
   PP = window.PP = 1; renderPddk();
 };
 
@@ -3862,6 +4645,10 @@ window.clearPddkFilterKey = (key) => {
   if(key === 'usia') {
     sv('pddk-f-usia-min',''); sv('pddk-f-usia-max','');
     document.querySelectorAll('.pddk-preset-chip').forEach(c=>c.classList.remove('active-preset'));
+  } else if(key === 'pekerjaan') {
+    const el = document.getElementById('pddk-f-pekerjaan');
+    if(el) el.value = '';
+    PDDK_F.pekerjaan = '';
   } else if(map[key]) {
     const el = document.getElementById(map[key]);
     if(el) { el.tagName === 'SELECT' ? (el.selectedIndex=0) : (el.value=''); }
@@ -3900,6 +4687,13 @@ window.toggleFilterPanel = () => {
 };
 
 /* ── Pekerjaan autocomplete dalam filter panel ─── */
+window.onPddkPekerjaanInput = () => {
+  if(PDDK_F.pekerjaan) {
+    PDDK_F.pekerjaan = '';
+    PP = window.PP = 1;
+    renderPddk();
+  }
+};
 window.showPddkPekFilter = () => {
   const inp = document.getElementById('pddk-f-pekerjaan');
   const box = document.getElementById('pddk-f-pek-dd');
@@ -3908,13 +4702,17 @@ window.showPddkPekFilter = () => {
   // Ambil daftar pekerjaan unik dari data aktual + PEKERJAAN_LIST
   const existing = [...new Set(S.penduduk.map(p=>p.pekerjaan).filter(Boolean))];
   const combined = [...new Set([...PEKERJAAN_LIST, ...existing])];
-  let list = !q ? combined.slice(0,20) : combined.filter(x=>x.toLowerCase().includes(q)).slice(0,30);
+  let list = !q ? combined.slice(0,20) : combined.filter(x => {
+    const category = x.toLowerCase();
+    return category === q || category.startsWith(q + ' ') || category.startsWith(q + '/');
+  }).slice(0,30);
   if(list.length === 0) { box.innerHTML=''; box.style.display='none'; return; }
   box.innerHTML = list.map(t=>`<button type="button" class="mati-sug-btn" onclick='pickPddkPekFilter(${JSON.stringify(t)})'>${escapeHtml(t)}</button>`).join('');
   box.style.display = 'block';
 };
 window.pickPddkPekFilter = (t) => {
   sv('pddk-f-pekerjaan', t);
+  PDDK_F.pekerjaan = t;
   const box = document.getElementById('pddk-f-pek-dd');
   if(box) box.style.display = 'none';
   PP = window.PP = 1; renderPddk();
@@ -4179,23 +4977,118 @@ function buildPddkDetailBody(p, opts = {}) {
 /* ════════════════════════════════
    SEMENTARA
 ════════════════════════════════ */
-window.renderSem = () => {
-  const today = new Date();
+const semGroupOf = s => s.kelompokDomisili === 'kontrak_keluarga' ? 'kontrak_keluarga' : 'kost_sendiri';
+
+function buildSemFamilies(records) {
+  const map = new Map();
+  records.forEach(record => {
+    const key = record.noKK || `__single_${record.id}`;
+    if(!map.has(key)) map.set(key, []);
+    map.get(key).push(record);
+  });
+  return [...map.entries()].map(([noKK, members]) => {
+    const ordered = [...members].sort((a,b) => (b.hubKK==='Kepala Keluarga')-(a.hubKK==='Kepala Keluarga'));
+    const leader = ordered.find(member => member.hubKK==='Kepala Keluarga') || ordered[0];
+    return {noKK:members.every(member=>member.noKK) ? noKK : '', members, leader};
+  });
+}
+
+window.renderSem = (resetPage = false) => {
+  if(!S.sementara) S.sementara = [];
+  const kostRecords = S.sementara.filter(s => semGroupOf(s) === 'kost_sendiri');
+  const kontrakRecords = S.sementara.filter(s => semGroupOf(s) === 'kontrak_keluarga');
+  const counts = {
+    kost_sendiri: kostRecords.length,
+    kontrak_keluarga: buildSemFamilies(kontrakRecords).length,
+  };
+  const kostCount = document.getElementById('sem-count-kost');
+  const kontrakCount = document.getElementById('sem-count-kontrak');
+  if(kostCount) kostCount.textContent = counts.kost_sendiri;
+  if(kontrakCount) kontrakCount.textContent = counts.kontrak_keluarga;
+  document.getElementById('sem-card-kost')?.classList.toggle('active', semGroup === 'kost_sendiri');
+  document.getElementById('sem-card-kontrak')?.classList.toggle('active', semGroup === 'kontrak_keluarga');
+  document.getElementById('sem-card-kost')?.setAttribute('aria-pressed', String(semGroup === 'kost_sendiri'));
+  document.getElementById('sem-card-kontrak')?.setAttribute('aria-pressed', String(semGroup === 'kontrak_keluarga'));
+
+  const tableCard = document.getElementById('sem-table-card');
+  if(!semGroup) {
+    if(tableCard) tableCard.style.display = 'none';
+    return;
+  }
+  if(tableCard) tableCard.style.display = 'block';
+  const title = document.getElementById('sem-table-title');
+  if(title) title.textContent = semGroup === 'kontrak_keluarga' ? 'Penduduk Sementara: Kontrak / Keluarga' : 'Penduduk Sementara: Kost / Sendiri';
+
   const raw = gv('sem-q');
   const t = raw.toLowerCase();
   const d = raw.replace(/\D/g,'');
-  const list = !raw ? S.sementara : S.sementara.filter(s => {
-    const nik = (s.nik||'').replace(/\D/g,'');
-    return (d && nik.includes(d)) || ((s.nama||'').toLowerCase().includes(t));
-  });
-  document.getElementById('sem-tb').innerHTML = list.length === 0
-    ? `<tr><td colspan="8"><div class="empty"><div class="empty-icon">🏷️</div><div class="empty-title">${S.sementara.length===0?'Belum ada penduduk sementara':'Tidak ada data yang cocok dengan pencarian'}</div></div></td></tr>`
-    : list.map(s => {
+  const source = S.sementara.filter(s => semGroupOf(s) === semGroup);
+  let list;
+
+  if(semGroup === 'kontrak_keluarga') {
+    list = buildSemFamilies(source);
+    if(raw) {
+      list = list.filter(family => family.members.some(s => {
+        const nik = (s.nik||'').replace(/\D/g,'');
+        const noKK = (s.noKK||'').replace(/\D/g,'');
+        return (d && (nik.includes(d)||noKK.includes(d))) || (t && ((s.nama||'').toLowerCase().includes(t)||(s.hubKK||'').toLowerCase().includes(t)));
+      }));
+    }
+  } else {
+    list = raw ? source.filter(s => {
+      const nik = (s.nik||'').replace(/\D/g,'');
+      return (d && nik.includes(d)) || (t && (s.nama||'').toLowerCase().includes(t));
+    }) : source;
+  }
+
+  const statePage = semGroup;
+  if(resetPage) SEM_PAGE[statePage] = 1;
+  const pages = Math.ceil(list.length / SEM_PAGE_SIZE);
+  if(SEM_PAGE[statePage] > pages) SEM_PAGE[statePage] = Math.max(1, pages);
+  const currentPage = SEM_PAGE[statePage] || 1;
+  const pageList = list.slice((currentPage-1)*SEM_PAGE_SIZE, currentPage*SEM_PAGE_SIZE);
+  const today = new Date();
+  const head = document.getElementById('sem-thead');
+  if(semGroup === 'kontrak_keluarga') {
+    if(head) head.innerHTML = '<tr><th>Alamat Domisili</th><th>Nama Kepala Keluarga</th><th>No. KK</th><th>Anggota</th><th>Asal Daerah</th><th>Tujuan</th><th>Status</th><th>Aksi</th></tr>';
+  } else if(head) {
+    head.innerHTML = '<tr><th>Alamat Domisili</th><th>NIK</th><th>Nama</th><th>Asal Daerah</th><th>Tujuan</th><th>Tgl. Masuk</th><th>Tgl. Keluar</th><th>Status</th><th>Aksi</th></tr>';
+  }
+  if(semGroup === 'kontrak_keluarga') {
+    document.getElementById('sem-tb').innerHTML = list.length === 0
+      ? `<tr><td colspan="8"><div class="empty"><div class="empty-icon">🏷️</div><div class="empty-title">${counts[semGroup]===0?'Belum ada data pada kelompok ini':'Tidak ada data yang cocok dengan pencarian'}</div></div></td></tr>`
+      : pageList.map(family => {
+          const s = family.leader;
+          const exp = s.tanggalKeluar && new Date(s.tanggalKeluar) < today;
+          const address = escapeHtml(s.alamatDesa || '-');
+          const noKK = family.noKK;
+          return `<tr>
+            <td><div>${address}</div><div style="font-size:10px;color:var(--text3);margin-top:3px">RT ${escapeHtml(s.rt||'-')} / RW ${escapeHtml(s.rw||'-')}</div></td>
+            <td>${namaLink('sem', s.id, s.nama)}</td>
+            <td><button type="button" class="nama-link" style="font-family:'DM Mono',monospace;font-size:12px" onclick='detailSemFamily(${JSON.stringify(noKK)})'>${escapeHtml(noKK||'-')}</button></td>
+            <td><span class="badge badge-blue">${family.members.length} Jiwa</span></td>
+            <td>${escapeHtml(s.asalDaerah||'-')}</td>
+            <td>${escapeHtml(s.tujuan||'-')}</td>
+            <td><span class="badge ${exp?'badge-red':'badge-green'}">${exp?'Berakhir':'Aktif'}</span></td>
+            <td><div style="display:flex;gap:4px">
+              <button type="button" class="btn btn-sm btn-secondary" onclick='detailSemFamily(${JSON.stringify(noKK)})'>Lihat</button>
+              <button type="button" class="btn btn-sm btn-secondary" onclick='editSem(${JSON.stringify(s.id)})'>Edit Kepala</button>
+            </div></td>
+          </tr>`;
+        }).join('');
+  } else {
+    document.getElementById('sem-tb').innerHTML = list.length === 0
+    ? `<tr><td colspan="11"><div class="empty"><div class="empty-icon">🏷️</div><div class="empty-title">${counts[semGroup]===0?'Belum ada data pada kelompok ini':'Tidak ada data yang cocok dengan pencarian'}</div></div></td></tr>`
+    : pageList.map(s => {
         const exp = s.tanggalKeluar && new Date(s.tanggalKeluar) < today;
+        const address = escapeHtml(s.alamatDesa || '-');
         return `<tr>
-          <td>${withCopy(`<span style="font-family:'DM Mono',monospace;font-size:14.85px;font-weight: 500">${s.nik}</span>`, s.nik)}</td>
+          <td><div>${address}</div><div style="font-size:10px;color:var(--text3);margin-top:3px">RT ${escapeHtml(s.rt||'-')} / RW ${escapeHtml(s.rw||'-')}</div></td>
+          <td>${withCopy(`<span style="font-family:'DM Mono',monospace;font-size:12px;font-weight:500">${escapeHtml(s.nik||'-')}</span>`, s.nik)}</td>
           <td>${namaLink('sem', s.id, s.nama)}</td>
-          <td>${s.asalDaerah||'-'}</td><td>${s.tujuan||'-'}</td>
+          <td>${noKKLink(s.noKK)}</td>
+          <td>${escapeHtml(s.hubKK||'-')}</td>
+          <td>${escapeHtml(s.asalDaerah||'-')}</td><td>${escapeHtml(s.tujuan||'-')}</td>
           <td style="font-size:12px">${s.tanggalMasuk?fmtTgl(s.tanggalMasuk):'-'}</td>
           <td style="font-size:12px">${s.tanggalKeluar?fmtTgl(s.tanggalKeluar):'-'}</td>
           <td><span class="badge ${exp?'badge-red':'badge-green'}">${exp?'Berakhir':'Aktif'}</span></td>
@@ -4208,12 +5101,66 @@ window.renderSem = () => {
           </div></td>
         </tr>`;
       }).join('');
+  }
+  renderPag('sem-pag', currentPage, pages, 'pagGoto_sem', list.length);
+};
+
+window.switchSemGroup = (group) => {
+  if(!['kost_sendiri','kontrak_keluarga'].includes(group)) return;
+  const firstOpen = !semGroup;
+  semGroup = group;
+  renderSem();
+  if(firstOpen) document.getElementById('sem-table-card')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+
+window.pagGoto_sem = page => {
+  if(!semGroup) return;
+  SEM_PAGE[semGroup] = page;
+  renderSem();
+};
+
+window.toggleSemGroupFields = () => {
+  const isKontrak = gv('sem-kelompok') === 'kontrak_keluarga';
+  const wrap = document.getElementById('sem-nokk-wrap');
+  const noKK = document.getElementById('sem-nokk');
+  const hubKK = document.getElementById('sem-hubkk');
+  if(wrap) wrap.style.display = isKontrak ? '' : 'none';
+  if(noKK) noKK.required = isKontrak;
+  if(hubKK) hubKK.required = isKontrak;
+  if(!isKontrak) {
+    if(noKK) noKK.value = '';
+    if(hubKK) hubKK.value = '';
+  }
+};
+
+window.openSemForm = () => {
+  resetF('sem');
+  if(!semGroup) semGroup = 'kost_sendiri';
+  renderSem();
+  selv('sem-kelompok', semGroup);
+  window.toggleSemGroupFields();
+  openMd('md-sem');
 };
 
 window.saveSem = async () => {
   const id = gv('sem-id');
-  const data = {nik:gv('sem-nik'),nama:gvUp('sem-nama'),jenisKelamin:gv('sem-jk'),asalDaerah:gvUp('sem-asal'),tujuan:gvUp('sem-tujuan'),tanggalMasuk:gv('sem-masuk'),tanggalKeluar:gv('sem-keluar'),telepon:gv('sem-telp'),alamatDesa:gvUp('sem-alamat')};
-  if(!data.nik || !data.nama) { toast('NIK dan Nama wajib','warn'); return; }
+  const kelompokDomisili = gv('sem-kelompok');
+  const data = {
+    kelompokDomisili,
+    nik:gv('sem-nik'),nama:gvUp('sem-nama'),jenisKelamin:gv('sem-jk'),
+    asalDaerah:gvUp('sem-asal'),tujuan:gvUp('sem-tujuan'),tanggalMasuk:gv('sem-masuk'),tanggalKeluar:gv('sem-keluar'),
+    telepon:gv('sem-telp'),rt:normRtRw(gv('sem-rt'),true),rw:normRtRw(gv('sem-rw'),true),
+    noKK:kelompokDomisili==='kontrak_keluarga'?gv('sem-nokk').replace(/\D/g,''):'',
+    hubKK:kelompokDomisili==='kontrak_keluarga'?gv('sem-hubkk'):'',
+    alamatDesa:gvUp('sem-alamat')
+  };
+  if(!['kost_sendiri','kontrak_keluarga'].includes(data.kelompokDomisili)) { toast('Pilih kelompok domisili','warn'); return; }
+  if(!data.nik || !data.nama || !data.asalDaerah) { toast('NIK, Nama, dan Asal Daerah wajib diisi','warn'); return; }
+  if(!data.rt || !data.rw) { toast('RT dan RW wajib diisi','warn'); return; }
+  if(data.kelompokDomisili==='kontrak_keluarga') {
+    if(data.noKK.length!==16) { toast('No. KK wajib 16 digit untuk kelompok Kontrak / Keluarga','warn'); return; }
+    if(!data.hubKK) { toast('SDHK wajib dipilih untuk kelompok Kontrak / Keluarga','warn'); return; }
+  }
   try {
     if(id) { await fbUpdate(`sementara/${id}`,data); ups('sementara',{id,...data}); addAct(`Update sementara ${data.nama}`); }
     else { const nid=await fbPush('sementara',data); S.sementara.push({id:nid,...data}); addAct(`Tambah sementara ${data.nama}`); }
@@ -4225,7 +5172,10 @@ window.editSem = (id) => {
   const s = S.sementara.find(x=>x.id===id); if(!s) return;
   sv('sem-id',id); sv('sem-nik',s.nik); sv('sem-nama',s.nama); selv('sem-jk',s.jenisKelamin);
   sv('sem-asal',s.asalDaerah); sv('sem-tujuan',s.tujuan||''); sv('sem-masuk',s.tanggalMasuk||'');
-  sv('sem-keluar',s.tanggalKeluar||''); sv('sem-telp',s.telepon||''); sv('sem-alamat',s.alamatDesa||'');
+  sv('sem-keluar',s.tanggalKeluar||''); sv('sem-telp',s.telepon||'');
+  selv('sem-kelompok',semGroupOf(s)); sv('sem-rt',s.rt||''); sv('sem-rw',s.rw||'');
+  sv('sem-nokk',s.noKK||''); selv('sem-hubkk',s.hubKK||''); sv('sem-alamat',s.alamatDesa||'');
+  window.toggleSemGroupFields();
   openMd('md-sem');
 };
 
@@ -4242,31 +5192,150 @@ window.detailSem = (id) => {
       <div style="font-size:14.85px;font-weight: 500;color:var(--text3);font-family:'DM Mono',monospace">${withCopy(`<span>${s.nik||'-'}</span>`, s.nik)}</div>
       <div style="margin-top:6px"><span class="badge ${exp?'badge-red':'badge-green'}">${exp?'Berakhir':'Aktif'}</span></div>
     </div>
+    ${dr('Kelompok Domisili',semGroupOf(s)==='kontrak_keluarga'?'Kontrak / Keluarga':'Kost / Sendiri')}
     ${dr('Jenis Kelamin',s.jenisKelamin==='L'?'Laki-laki':'Perempuan')}
     ${dr('Asal Daerah',s.asalDaerah||'-')}
     ${dr('Tujuan Domisili',s.tujuan||'-')}
+    ${dr('Alamat Domisili',escapeHtml(s.alamatDesa||'-'))}
+    ${dr('RT / RW',`${escapeHtml(s.rt||'-')} / ${escapeHtml(s.rw||'-')}`)}
+    ${s.noKK?dr('No. KK',noKKLink(s.noKK)):''}
+    ${s.hubKK?dr('SDHK',escapeHtml(s.hubKK)):''}
     ${dr('Tgl. Masuk',s.tanggalMasuk?fmtTgl(s.tanggalMasuk):'-')}
     ${dr('Tgl. Keluar (Est.)',s.tanggalKeluar?fmtTgl(s.tanggalKeluar):'-')}
     ${dr('No. Telepon',s.telepon||'-')}
-    ${dr('Alamat di Desa',s.alamatDesa||'-')}`;
+    `;
   document.getElementById('md-detail-title').textContent='Detail Penduduk Sementara';
+  openMd('md-detail');
+};
+
+window.detailSemFamily = (noKK) => {
+  const members = S.sementara.filter(s => semGroupOf(s)==='kontrak_keluarga' && s.noKK===noKK);
+  if(!members.length) { toast('Data anggota keluarga tidak ditemukan','warn'); return; }
+  const leader = members.find(s => s.hubKK==='Kepala Keluarga') || members[0];
+  const box = document.getElementById('md-detail-box');
+  if(box) box.style.maxWidth = '720px';
+  const tag = document.getElementById('md-detail-tag');
+  if(tag) tag.innerHTML = `<span class="badge badge-blue">${members.length} Jiwa</span>`;
+  const today = new Date();
+  const rows = [...members].sort((a,b) => (b.hubKK==='Kepala Keluarga')-(a.hubKK==='Kepala Keluarga')).map(s => {
+    const exp = s.tanggalKeluar && new Date(s.tanggalKeluar) < today;
+    return `<tr>
+      <td>${namaLink('sem', s.id, s.nama)}${s.hubKK==='Kepala Keluarga'?'<div><span class="badge badge-blue" style="margin-top:4px">Kepala Keluarga</span></div>':''}</td>
+      <td>${withCopy(`<span style="font-family:'DM Mono',monospace;font-size:12px">${escapeHtml(s.nik||'-')}</span>`, s.nik)}</td>
+      <td>${escapeHtml(s.hubKK||'-')}</td>
+      <td><span class="badge ${exp?'badge-red':'badge-green'}">${exp?'Berakhir':'Aktif'}</span></td>
+      <td><div style="display:flex;gap:4px">
+        <button type="button" class="btn btn-sm btn-secondary" onclick='detailSem(${JSON.stringify(s.id)})'>Lihat</button>
+        <button type="button" class="btn btn-sm btn-secondary" onclick='closeMd("md-detail");editSem(${JSON.stringify(s.id)})'>Edit</button>
+        ${canDelete()?`<button type="button" class="btn btn-sm btn-danger" onclick='confirmDel("sementara", ${JSON.stringify(s.id)}, ${JSON.stringify(s.nama)})'>Hapus</button>`:''}
+      </div></td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('md-detail-body').innerHTML = `
+    <div style="text-align:center;margin-bottom:14px">
+      <div style="width:52px;height:52px;border-radius:50%;background:var(--accent-xs);display:flex;align-items:center;justify-content:center;margin:0 auto 8px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" style="width:26px;height:26px"><circle cx="12" cy="7" r="3"/><path d="M6 21v-1a6 6 0 0 1 12 0v1"/><circle cx="5" cy="10" r="2"/><path d="M1.5 19v-1a3.5 3.5 0 0 1 4.2-3.4"/><circle cx="19" cy="10" r="2"/><path d="M22.5 19v-1a3.5 3.5 0 0 0-4.2-3.4"/></svg>
+      </div>
+      <div style="font-size:16px;font-weight:900">Keluarga ${escapeHtml(leader.nama||'-')}</div>
+      <div style="font-size:12px;color:var(--text3);font-family:'DM Mono',monospace;margin-top:4px">${withCopy(`<span>${escapeHtml(noKK||'-')}</span>`, noKK)}</div>
+    </div>
+    ${dr('Alamat Domisili',escapeHtml(leader.alamatDesa||'-'))}
+    ${dr('RT / RW',`${escapeHtml(leader.rt||'-')} / ${escapeHtml(leader.rw||'-')}`)}
+    ${dr('Asal Daerah',escapeHtml(leader.asalDaerah||'-'))}
+    ${dr('Tujuan Domisili',escapeHtml(leader.tujuan||'-'))}
+    <div style="margin-top:12px;overflow-x:auto;border:1px solid var(--bg3);border-radius:10px">
+      <table style="width:100%;border-collapse:collapse;font-size:12px">
+        <thead><tr><th>Nama</th><th>NIK</th><th>SDHK</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+  document.getElementById('md-detail-title').textContent='Detail Keluarga Sementara';
   openMd('md-detail');
 };
 
 /* ════════════════════════════════
    KELAHIRAN
 ════════════════════════════════ */
-window.renderLahir = () => {
+function renderEventPeriod(type, records, dateField) {
+  const state = EVENT_STATE[type];
+  const currentYear = new Date().getFullYear();
+  const datedRecords = records.map(record => ({
+    record,
+    date: new Date(record[dateField]),
+  })).filter(item => !Number.isNaN(item.date.getTime()));
+  const dataYears = [...new Set(datedRecords.map(item => item.date.getFullYear()))].sort((a,b) => b-a);
+  if(!state.ready) {
+    state.year = dataYears.includes(currentYear) || !dataYears.length ? currentYear : dataYears[0];
+    state.ready = true;
+  } else if(!dataYears.includes(state.year) && state.year !== currentYear) {
+    state.year = dataYears[0] || currentYear;
+  }
+
+  const yearRecords = datedRecords.filter(item => item.date.getFullYear() === state.year);
+  const monthCounts = Array(12).fill(0);
+  yearRecords.forEach(item => monthCounts[item.date.getMonth()]++);
+  const latestMonth = yearRecords.reduce((latest, item) => Math.max(latest, item.date.getMonth() + 1), 0);
+  const monthLimit = state.year === currentYear
+    ? Math.max(new Date().getMonth() + 1, latestMonth)
+    : 12;
+  const years = [...new Set([currentYear, ...dataYears])].sort((a,b) => b-a);
+  const yearLabel = `${type === 'lahir' ? 'lahir' : 'mati'}-year`;
+  const periodEl = document.getElementById(`${type}-period`);
+
+  if(periodEl) {
+    const monthButtons = [{label:'Semua', month:0, count:yearRecords.length}];
+    for(let month = 1; month <= monthLimit; month++) {
+      monthButtons.push({label:EVENT_MONTHS[month-1], month, count:monthCounts[month-1]});
+    }
+    periodEl.innerHTML = `
+      <div class="event-year-row">
+        <span>Tahun</span>
+        <select id="${yearLabel}" class="event-year-select" aria-label="Pilih tahun" onchange="setEventPeriod('${type}', this.value, null)">
+          ${years.map(year => `<option value="${year}"${year===state.year?' selected':''}>${year}</option>`).join('')}
+        </select>
+        <span class="event-year-count">${yearRecords.length.toLocaleString('id-ID')}</span>
+      </div>
+      <div class="event-months" role="group" aria-label="Filter bulan">
+        ${monthButtons.map(item => `<button type="button" class="event-month-btn${state.month===item.month?' active':''}" aria-pressed="${state.month===item.month}" onclick="setEventPeriod('${type}', null, ${item.month})">
+          ${item.label}<span class="event-month-count">${item.count.toLocaleString('id-ID')}</span>
+        </button>`).join('')}
+      </div>`;
+  }
+
+  return yearRecords
+    .filter(item => !state.month || item.date.getMonth() + 1 === state.month)
+    .map(item => item.record);
+}
+
+window.setEventPeriod = (type, year, month) => {
+  const state = EVENT_STATE[type];
+  if(!state) return;
+  if(year !== null) state.year = Number(year);
+  if(month !== null) state.month = Number(month);
+  state.page = 1;
+  if(type === 'lahir') renderLahir();
+  else renderMati();
+};
+
+window.renderLahir = (resetPage = false) => {
   const raw = gv('lahir-q');
   const t = raw.toLowerCase();
   const d = raw.replace(/\D/g,'');
-  const list = !raw ? S.kelahiran : S.kelahiran.filter(k => {
+  const periodList = renderEventPeriod('lahir', S.kelahiran, 'tanggalLahir');
+  const list = !raw ? periodList : periodList.filter(k => {
     const kk = (k.noKK||'').replace(/\D/g,'');
     return [k.namaBayi,k.namaIbu,k.namaAyah].some(x => (x||'').toLowerCase().includes(t)) || (d.length >= 4 && kk.includes(d));
   });
+  const state = EVENT_STATE.lahir;
+  if(resetPage) state.page = 1;
+  const pages = Math.ceil(list.length / EVENT_PAGE_SIZE);
+  if(state.page > pages) state.page = Math.max(1, pages);
+  const currentPage = state.page;
+  const pageList = list.slice((currentPage-1)*EVENT_PAGE_SIZE, currentPage*EVENT_PAGE_SIZE);
   document.getElementById('lahir-tb').innerHTML = list.length === 0
     ? `<tr><td colspan="9"><div class="empty"><div class="empty-icon">👶</div><div class="empty-title">${S.kelahiran.length===0?'Belum ada data kelahiran':'Tidak ada data yang cocok dengan pencarian'}</div></div></td></tr>`
-    : list.map(k => `<tr>
+    : pageList.map(k => `<tr>
         <td>${namaLink('lahir', k.id, k.namaBayi)}</td>
         <td><span class="badge ${k.jenisKelamin==='L'?'badge-blue':'badge-purple'}">${k.jenisKelamin==='L'?'L':'P'}</span></td>
         <td style="font-size:12px">${k.tanggalLahir?fmtTgl(k.tanggalLahir):'-'}</td>
@@ -4282,7 +5351,9 @@ window.renderLahir = () => {
             : `<button type="button" class="btn btn-sm btn-danger" disabled title="Hanya Admin yang dapat menghapus data" style="opacity:.45;cursor:not-allowed">Hapus</button>`}
         </div></td>
       </tr>`).join('');
+      renderPag('lahir-pag', currentPage, pages, 'pagGoto_lahir', list.length);
 };
+    window.pagGoto_lahir = page => { EVENT_STATE.lahir.page = page; renderLahir(); };
 
 window.saveLahir = async () => {
   window.syncLahirOrtuByKK();
@@ -4482,17 +5553,24 @@ window.updMatiUsia = () => {
   if(ro) ro.value = y !== '' ? `${y} tahun` : (tl ? 'Isi tanggal meninggal' : '—');
 };
 
-window.renderMati = () => {
+window.renderMati = (resetPage = false) => {
   const raw = gv('mati-q');
   const t = raw.toLowerCase();
   const d = raw.replace(/\D/g,'');
-  const list = !raw ? S.kematian : S.kematian.filter(k => {
+  const periodList = renderEventPeriod('mati', S.kematian, 'tanggalMeninggal');
+  const list = !raw ? periodList : periodList.filter(k => {
     const nik = (k.nik||'').replace(/\D/g,'');
     return (d && nik.includes(d)) || ((k.nama||'').toLowerCase().includes(t));
   });
+  const state = EVENT_STATE.mati;
+  if(resetPage) state.page = 1;
+  const pages = Math.ceil(list.length / EVENT_PAGE_SIZE);
+  if(state.page > pages) state.page = Math.max(1, pages);
+  const currentPage = state.page;
+  const pageList = list.slice((currentPage-1)*EVENT_PAGE_SIZE, currentPage*EVENT_PAGE_SIZE);
   document.getElementById('mati-tb').innerHTML = list.length === 0
     ? `<tr><td colspan="9"><div class="empty"><div class="empty-icon">🕊️</div><div class="empty-title">${S.kematian.length===0?'Belum ada data kematian':'Tidak ada data yang cocok dengan pencarian'}</div></div></td></tr>`
-    : list.map(k => `<tr>
+    : pageList.map(k => `<tr>
         <td>${withCopy(`<span style="font-family:'DM Mono',monospace;font-size:14.85px;font-weight: 500">${k.nik}</span>`, k.nik)}</td>
         <td>${namaLink('mati', k.id, k.nama)}</td>
         <td><span class="badge ${k.jenisKelamin==='L'?'badge-blue':'badge-purple'}">${k.jenisKelamin==='L'?'L':'P'}</span></td>
@@ -4508,7 +5586,9 @@ window.renderMati = () => {
             : `<button type="button" class="btn btn-sm btn-danger" disabled title="Hanya Admin yang dapat menghapus data" style="opacity:.45;cursor:not-allowed">Hapus</button>`}
         </div></td>
       </tr>`).join('');
+      renderPag('mati-pag', currentPage, pages, 'pagGoto_mati', list.length);
 };
+    window.pagGoto_mati = page => { EVENT_STATE.mati.page = page; renderMati(); };
 
 window.saveMati = async () => {
   const editId = gv('mati-edit-id');
@@ -4795,13 +5875,67 @@ window.pickMobKkTarget = (id) => {
 };
 
 window.switchMobTab = (tab) => {
+  const isFirstOpen = !mobTab;
   mobTab = tab;
-  document.querySelectorAll('#mob-tabs .tab').forEach((t,i) => t.classList.toggle('active', ['semua','masuk','keluar'][i]===tab));
   renderMob();
+  if(isFirstOpen) {
+    const tbl = document.getElementById('mob-table-card');
+    if(tbl) {
+      setTimeout(() => {
+        tbl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 60);
+    }
+  }
 };
 
-window.renderMob = () => {
-  let data = mobTab==='semua' ? [...S.mobilitas] : S.mobilitas.filter(m=>m.jenis===mobTab);
+window.renderMob = (resetPage = false) => {
+  if(!S.mobilitas) S.mobilitas = [];
+  const totalAll = S.mobilitas.length;
+  const totalMasuk = S.mobilitas.filter(m => m.jenis === 'masuk').length;
+  const totalKeluar = S.mobilitas.filter(m => m.jenis === 'keluar').length;
+
+  const countAllEl = document.getElementById('mob-count-all');
+  if(countAllEl) countAllEl.textContent = totalAll;
+  const countMasukEl = document.getElementById('mob-count-masuk');
+  if(countMasukEl) countMasukEl.textContent = totalMasuk;
+  const countKeluarEl = document.getElementById('mob-count-keluar');
+  if(countKeluarEl) countKeluarEl.textContent = totalKeluar;
+
+  const cardsContainer = document.getElementById('mob-filter-cards');
+  if(cardsContainer) {
+    cardsContainer.classList.toggle('has-active', !!mobTab);
+  }
+
+  const cardAll = document.getElementById('mob-card-all');
+  const cardMasuk = document.getElementById('mob-card-masuk');
+  const cardKeluar = document.getElementById('mob-card-keluar');
+  if(cardAll) cardAll.classList.toggle('active', mobTab === 'semua');
+  if(cardMasuk) cardMasuk.classList.toggle('active', mobTab === 'masuk');
+  if(cardKeluar) cardKeluar.classList.toggle('active', mobTab === 'keluar');
+
+  const tblCard = document.getElementById('mob-table-card');
+  if(!mobTab) {
+    if(tblCard) tblCard.style.display = 'none';
+    return;
+  }
+
+  if(tblCard) {
+    if(tblCard.style.display === 'none') {
+      tblCard.style.display = 'block';
+      tblCard.classList.remove('mob-table-anim');
+      void tblCard.offsetWidth; // trigger reflow
+      tblCard.classList.add('mob-table-anim');
+    } else {
+      tblCard.style.display = 'block';
+    }
+  }
+
+  const titleEl = document.getElementById('mob-table-title');
+  if(titleEl) {
+    titleEl.textContent = mobTab === 'masuk' ? 'Daftar Pindah Masuk' : (mobTab === 'keluar' ? 'Daftar Pindah Keluar' : 'Daftar Semua Mutasi');
+  }
+
+  let data = mobTab === 'semua' ? [...S.mobilitas] : S.mobilitas.filter(m => m.jenis === mobTab);
   const countTab = data.length;
   const raw = gv('mob-q');
   if(raw) {
@@ -4812,26 +5946,41 @@ window.renderMob = () => {
       return (d && nik.includes(d)) || ((m.nama||'').toLowerCase().includes(t));
     });
   }
-  const mobEmpty = data.length===0 ? (countTab===0 ? 'Belum ada data mobilitas' : 'Tidak ada data yang cocok dengan pencarian') : '';
-  document.getElementById('mob-tb').innerHTML = data.length === 0
-    ? `<tr><td colspan="9"><div class="empty"><div class="empty-icon">🚚</div><div class="empty-title">${mobEmpty}</div></div></td></tr>`
-    : data.map(m => `<tr>
-        <td><span class="badge ${m.jenis==='masuk'?'badge-green':'badge-red'}">${m.jenis==='masuk'?'Masuk':'Keluar'}</span></td>
-        <td>${withCopy(`<span style="font-family:'DM Mono',monospace;font-size:14.85px;font-weight: 500">${m.nik}</span>`, m.nik)}</td>
-        <td>${namaLink('mob', m.id, m.nama)}</td>
-        <td><span class="badge ${m.jenisKelamin==='L'?'badge-blue':'badge-purple'}">${m.jenisKelamin==='L'?'L':'P'}</span></td>
-        <td>${m.asalTujuan||'-'}</td>
-        <td style="font-size:11px">${m.alasanMasuk||m.alasanKeluar||'-'}</td>
-        <td style="font-size:12px">${m.tanggalPindah?fmtTgl(m.tanggalPindah):'-'}</td>
-        <td>${noKKLink(m.noKKLama, "font-family:'DM Mono',monospace;font-size:11px;font-weight: 500")}</td>
-        <td><div style="display:flex;gap:3px">
-          <button type="button" class="btn btn-sm btn-secondary" onclick='detailMob(${JSON.stringify(m.id)})'>Lihat</button>
-          <button type="button" class="btn btn-sm btn-primary" onclick='editMob(${JSON.stringify(m.id)})'>Edit</button>
-          ${canDelete()
-            ? `<button type="button" class="btn btn-sm btn-danger" onclick='confirmDel("mobilitas", ${JSON.stringify(m.id)}, ${JSON.stringify(m.nama)})'>Hapus</button>`
-            : `<button type="button" class="btn btn-sm btn-danger" disabled title="Hanya Admin yang dapat menghapus data" style="opacity:.45;cursor:not-allowed">Hapus</button>`}
-        </div></td>
-      </tr>`).join('');
+  if(resetPage) MOB_PAGE[mobTab] = 1;
+  const pages = Math.ceil(data.length / MOB_PER);
+  if(MOB_PAGE[mobTab] > pages) MOB_PAGE[mobTab] = Math.max(1, pages);
+  const currentPage = MOB_PAGE[mobTab] || 1;
+  const pageData = data.slice((currentPage - 1) * MOB_PER, currentPage * MOB_PER);
+  const emptyLabel = mobTab === 'masuk' ? 'Belum ada data pindah masuk' : (mobTab === 'keluar' ? 'Belum ada data pindah keluar' : 'Belum ada data mobilitas');
+  const mobEmpty = data.length === 0 ? (countTab === 0 ? emptyLabel : 'Tidak ada data yang cocok dengan pencarian') : '';
+  const tb = document.getElementById('mob-tb');
+  if(tb) {
+    tb.innerHTML = data.length === 0
+      ? `<tr><td colspan="9"><div class="empty"><div class="empty-icon">🚚</div><div class="empty-title">${mobEmpty}</div></div></td></tr>`
+      : pageData.map(m => `<tr>
+          <td style="font-size:12px">${m.tanggalPindah?fmtTgl(m.tanggalPindah):'-'}</td>
+          <td><span class="badge ${m.jenis==='masuk'?'badge-green':'badge-red'}">${m.jenis==='masuk'?'Masuk':'Keluar'}</span></td>
+          <td>${withCopy(`<span style="font-family:'DM Mono',monospace;font-size:14.85px;font-weight: 500">${m.nik}</span>`, m.nik)}</td>
+          <td>${namaLink('mob', m.id, m.nama)}</td>
+          <td><span class="badge ${m.jenisKelamin==='L'?'badge-blue':'badge-purple'}">${m.jenisKelamin==='L'?'L':'P'}</span></td>
+          <td>${m.asalTujuan||'-'}</td>
+          <td style="font-size:11px">${m.alasanMasuk||m.alasanKeluar||'-'}</td>
+          <td>${noKKLink(m.noKKLama, "font-family:'DM Mono',monospace;font-size:11px;font-weight: 500")}</td>
+          <td><div style="display:flex;gap:3px">
+            <button type="button" class="btn btn-sm btn-secondary" onclick='detailMob(${JSON.stringify(m.id)})'>Lihat</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick='editMob(${JSON.stringify(m.id)})'>Edit</button>
+            ${canDelete()
+              ? `<button type="button" class="btn btn-sm btn-danger" onclick='confirmDel("mobilitas", ${JSON.stringify(m.id)}, ${JSON.stringify(m.nama)})'>Hapus</button>`
+              : `<button type="button" class="btn btn-sm btn-danger" disabled title="Hanya Admin yang dapat menghapus data" style="opacity:.45;cursor:not-allowed">Hapus</button>`}
+          </div></td>
+        </tr>`).join('');
+  }
+  renderPag('mob-pag', currentPage, pages, 'pagGoto_mob', data.length);
+};
+window.pagGoto_mob = (page) => {
+  if(!mobTab) return;
+  MOB_PAGE[mobTab] = page;
+  renderMob();
 };
 
 window.saveMob = async () => {
@@ -6119,7 +7268,7 @@ if(lapThn) lapThn.value = new Date().getFullYear();
 // Enforce RT/RW 3-digit formatting across forms & filters
 bindRtRw3Digit([
   'mob-rt','mob-rw','mob-b-rt','mob-b-rw',
-  'pddk-f-rt','pddk-f-rw',
+  'pddk-f-rt','pddk-f-rw','sem-rt','sem-rw',
 ]);
 
 // Restore sidebar collapsed preference on desktop
