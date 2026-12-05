@@ -2454,6 +2454,269 @@ option:checked{background-color:var(--blue);color:#fff}
   html[data-theme="dark"] #login-screen .lp-shell { box-shadow: inset 0 0 0 1.5px var(--lp-input-border), inset 0 2px 4px rgba(0,0,0,.35); }
   html[data-theme="dark"] #login-screen .lp-shell:focus-within { box-shadow: inset 0 0 0 1.5px var(--lp-input-border), var(--lp-focus-ring); }
   html[data-theme="dark"] #login-screen .lp-btn:focus-visible { outline-color: #8cb4ff; }
+
+/* ============================================================
+   DASHBOARD — BENTO GRID
+   6 kolom (desktop) → 4 kolom (≤1180px) → 2 kolom (≤700px).
+   Tiap kartu menentukan lebarnya lewat --d / --t / --m.
+============================================================ */
+.dash-header{margin-bottom:20px}
+.dash-header .sec-title{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.6px}
+.dash-header .sec-title svg{width:26px;height:26px}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(132px,auto);gap:14px;align-items:stretch}
+.bento-stats,.bento-slot{display:contents}
+.bento > .b-card,.bento-stats > .b-card,.bento-slot > .b-card{
+  grid-column:span var(--d,2);grid-row:span var(--rd,1);min-width:0;margin:0;
+  border-radius:24px;border:1px solid var(--bg3);background:var(--bg2);box-shadow:var(--sh0);overflow:hidden;
+}
+.bento .dash-chart-card .card-h{border-bottom:0;padding:18px 20px 4px}
+.bento .dash-chart-card .card-body{padding:10px 20px 20px}
+.bento .card-title{font-size:15px;letter-spacing:-.2px}
+
+/* Stat tiles */
+.b-stat{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:18px 20px}
+.b-stat .stat-icon{margin-bottom:0}
+.b-stat-body{min-width:0}
+.b-stat .stat-val{font-size:clamp(26px,2.7vw,38px);margin-top:0;letter-spacing:-.8px}
+.b-stat .stat-lbl{margin-top:6px}
+.b-stat-sub{font-size:11px;font-weight:700;color:var(--text3);margin-top:3px}
+  background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 65%);pointer-events:none}
+
+/* Tren card: legend + segmented switch */
+.b-tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+
+/* Ringkasan Desa: 1 kolom (desktop), 2 kolom (tablet), 1 kolom (mobile) */
+.b-sum{display:grid;grid-template-columns:1fr}
+.b-sum .drow:last-child{border-bottom:0}
+
+/* Entrance: kartu naik berurutan saat Dashboard dibuka */
+@keyframes bentoIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.page.active .bento .b-card{animation:bentoIn .7s var(--ease) backwards;animation-delay:calc(var(--i,0) * 55ms)}
+@media(prefers-reduced-motion:reduce){.page.active .bento .b-card{animation:none}}
+
+@media(max-width:1180px){
+  .bento{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .bento > .b-card,.bento-stats > .b-card,.bento-slot > .b-card{grid-column:span var(--t,2);grid-row:span 1}
+  .b-sum{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+  .b-sum .drow:nth-last-child(-n+2){border-bottom:0}
+}
+@media(max-width:700px){
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .bento > .b-card,.bento-stats > .b-card,.bento-slot > .b-card{grid-column:span var(--m,2);border-radius:20px}
+    .b-stat{padding:16px}
+  .b-sum{grid-template-columns:1fr}
+  .b-sum .drow:nth-last-child(2){border-bottom:1px solid var(--bg3)}
+  .b-tools{width:100%;justify-content:space-between}
+  .bento .dash-chart-card .card-h{padding:16px 16px 4px}
+  .bento .dash-chart-card .card-body{padding:10px 16px 16px}
+}
+#page-dashboard{padding-bottom:96px}
+
+/* ---------- Segmented switch: thumb meluncur ---------- */
+.b-seg{position:relative;display:inline-flex;padding:3px;border-radius:99px;background:var(--bg3)}
+.b-seg::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:99px;background:var(--bg2);box-shadow:0 1px 4px rgba(0,0,0,.18);transition:transform .5s var(--ease)}
+.b-seg[data-active="bulanan"]::before{transform:translateX(100%)}
+.b-seg button{position:relative;z-index:1;flex:1;min-width:62px;border:0;background:transparent;color:var(--text2);font-family:inherit;font-weight:800;font-size:11px;line-height:1;padding:8px 14px;border-radius:99px;cursor:pointer;min-height:32px;transition:color .3s}
+.b-seg button.on{color:var(--text)}
+.b-seg button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* warna L/P dipakai ikon Jenis Kelamin */
+:root{--wk-l:#0047ab;--wk-p:#e0115f;--wk-g:#25a244;--wk-r:#e5322a;--wk-b:#0a68de}
+[data-theme=dark]{--wk-l:#5b9dff;--wk-p:#ff4f86;--wk-g:#34c759;--wk-r:#ff5a50;--wk-b:#4da3ff}
+
+/* ---------- Transisi Tahun ↔ Bulan ---------- */
+#c-vital-title{display:inline-block}
+.vt-hold{overflow:hidden}
+.vt-out #c-vital-bars,.vt-out #c-vital-line{opacity:0;transform:translateY(10px) scale(.985);transition:opacity .26s ease-in,transform .26s ease-in}
+.vt-out .vital-bar{transform:scaleY(.04);transform-origin:bottom;transition:transform .26s cubic-bezier(.5,0,.9,.5) calc(var(--k,0) * 14ms)}
+.vt-in .vital-bar{transition-delay:calc(var(--k,0) * 40ms)}
+.vt-in #c-vital-line{animation:vtLine .8s var(--ease) backwards}
+.vt-in #c-vital-bars{animation:vtLine .7s var(--ease) backwards}
+@keyframes vtLine{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.vt-title-out{opacity:0;transform:translateY(-6px);transition:opacity .26s,transform .26s}
+.vt-title-in{animation:vtTitle .55s var(--ease)}
+@keyframes vtTitle{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ============================================================
+   KARTU TOTAL PENDUDUK AKTIF — adaptif terang/gelap
+============================================================ */
+:root{--pop-up:#1fa855;--pop-up-t:#0a6330;--pop-dn:#e5483d;--pop-dn-t:#c4221a;--pop-eq:#8e8e93;--pop-eq-t:#636366;
+  --pop-b1:rgba(52,199,89,.22);--pop-b2:rgba(0,122,255,.15);--pop-b3:rgba(90,200,250,.18);--pop-glow:rgba(52,199,89,.13)}
+[data-theme=dark]{--pop-up:#3ddc84;--pop-up-t:#4be08f;--pop-dn:#ff6b61;--pop-dn-t:#ff8a82;--pop-eq:#a1a1aa;--pop-eq-t:#a1a1aa;
+  --pop-b1:rgba(52,199,89,.20);--pop-b2:rgba(10,132,255,.24);--pop-b3:rgba(94,92,230,.22);--pop-glow:rgba(52,199,89,.14)}
+.b-pop{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-start;gap:14px;padding:20px 22px 14px;
+  background:radial-gradient(120% 80% at 100% 100%,var(--pop-glow),transparent 62%),var(--bg2)}
+.b-fx{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit;pointer-events:none}
+.fx-a{position:absolute;border-radius:50%;will-change:transform}
+.fx-a.a1{width:64%;aspect-ratio:1;left:-14%;top:-22%;background:radial-gradient(circle,var(--pop-b1) 0%,transparent 68%);animation:fxDrift1 17s ease-in-out infinite alternate}
+.fx-a.a2{width:56%;aspect-ratio:1;right:-16%;bottom:-18%;background:radial-gradient(circle,var(--pop-b2) 0%,transparent 68%);animation:fxDrift2 21s ease-in-out infinite alternate}
+.fx-a.a3{width:40%;aspect-ratio:1;left:34%;top:30%;background:radial-gradient(circle,var(--pop-b3) 0%,transparent 68%);animation:fxDrift3 14s ease-in-out infinite alternate}
+@keyframes fxDrift1{to{transform:translate3d(36%,28%,0) scale(1.28)}}
+@keyframes fxDrift2{to{transform:translate3d(-32%,-24%,0) scale(1.18)}}
+@keyframes fxDrift3{from{transform:translate3d(-24%,-14%,0) scale(.9)}to{transform:translate3d(28%,18%,0) scale(1.25)}}
+.pop-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pop-title{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:var(--text2);letter-spacing:-.1px}
+.pop-title .stat-icon{width:34px;height:34px;border-radius:11px;margin:0;flex:none}
+.pop-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:800;white-space:nowrap}
+.pop-chip b{font-size:13px;letter-spacing:-.2px}.pop-chip-sub{font-weight:700;color:var(--text);opacity:.82;margin-left:2px}
+.pop-chip.up{background:color-mix(in srgb,var(--pop-up) 14%,transparent);color:var(--pop-up-t)}
+.pop-chip.dn{background:color-mix(in srgb,var(--pop-dn) 14%,transparent);color:var(--pop-dn-t)}
+.pop-chip.eq{background:var(--bg3);color:var(--pop-eq-t)}
+.pop-main{display:flex;flex-direction:column;gap:2px}
+.b-pop .stat-val{margin:0;font-size:clamp(50px,5.2vw,76px);font-weight:800;letter-spacing:-2.5px;line-height:1;color:var(--text);font-variant-numeric:tabular-nums}
+.pop-sub{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;font-size:13px;font-weight:700;color:var(--text2);margin-top:6px}
+.pop-sub b{font-weight:800}.pop-sub b.up,.pop-tip b.up{color:var(--pop-up-t)}.pop-sub b.dn,.pop-tip b.dn{color:var(--pop-dn-t)}.pop-sub b.eq,.pop-tip b.eq{color:var(--pop-eq-t)}
+.pop-sep{width:4px;height:4px;border-radius:50%;background:var(--text4)}
+.pop-chart{position:relative;height:138px;margin-top:auto;cursor:crosshair;touch-action:pan-y;border-radius:14px;-webkit-tap-highlight-color:transparent}
+.pop-chart:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.pop-svg{display:block;overflow:visible}
+.pop-zero{stroke:var(--text4);stroke-width:1;stroke-dasharray:3 4;opacity:.55}
+.pop-line{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.pop-spark{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.09 .91;stroke-dashoffset:.09;opacity:0;mix-blend-mode:soft-light;pointer-events:none}
+[data-theme=dark] .pop-spark{mix-blend-mode:normal;stroke:rgba(255,255,255,.75)}
+.is-live .pop-spark{opacity:.9;animation:popSpark 4.2s linear infinite}
+@keyframes popSpark{from{stroke-dashoffset:.09}to{stroke-dashoffset:-.91}}
+.is-intro .pop-line{stroke-dashoffset:1}.is-intro .pop-area{opacity:0}
+.pop-area{pointer-events:none}
+.pop-halo{fill:none;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.pop-halo.up{stroke:var(--pop-up)}.pop-halo.dn{stroke:var(--pop-dn)}.pop-halo.eq{stroke:var(--pop-eq)}
+.is-live .pop-halo{animation:popHalo 2.8s cubic-bezier(.2,.6,.3,1) infinite}.is-live .pop-halo.h2{animation-delay:1.4s}
+@keyframes popHalo{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(3.6)}}
+.pop-cross{stroke:var(--text4);stroke-width:1;opacity:.7;transition:transform .35s var(--ease)}
+.pop-act{fill:var(--bg2);stroke-width:2.6;transition:transform .35s var(--ease)}
+.pop-act.up{stroke:var(--pop-up)}.pop-act.dn{stroke:var(--pop-dn)}.pop-act.eq{stroke:var(--pop-eq)}
+.is-intro .pop-cross,.is-intro .pop-act,.is-intro .pop-tip{transition:none}
+.pop-tip{position:absolute;left:0;top:0;width:max-content;max-width:100%;overflow:hidden;padding:7px 11px 8px;border-radius:12px;background:var(--bg2);border:1px solid var(--bg4);
+  box-shadow:0 6px 18px rgba(0,0,0,.10);transition:transform .35s var(--ease);pointer-events:none;z-index:2}
+[data-theme=dark] .pop-tip{background:var(--bg3);border-color:var(--bg4);box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.pop-tip-h{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-size:11px;font-weight:700;color:var(--text2)}
+.pop-tip-h b{font-size:14px;font-weight:900;letter-spacing:-.3px}
+.pop-tip-b{margin-top:2px;font-size:clamp(9.4px,3.05vw,10.5px);font-weight:600;color:var(--text2);white-space:nowrap}.pop-tip-b b{color:var(--text);font-weight:800}
+.pop-axis{position:absolute;left:8px;right:8px;bottom:0;display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:var(--text2);pointer-events:none}
+@media(prefers-reduced-motion:reduce){.fx-a,.pop-spark,.pop-halo{animation:none !important}.pop-halo{display:none}.pop-cross,.pop-act,.pop-tip{transition:none}}
+@media(max-width:700px){.b-pop{padding:18px 18px 12px}}
+@media(max-width:340px){.pop-chip-sub{display:none}}
+
+/* ============================================================
+   KARTU JENIS KELAMIN — ikon laki-laki / perempuan
+============================================================ */
+#card-gender{container-type:inline-size}
+.b-center{display:flex;flex-direction:column}.b-center .card-body{flex:1;display:flex;flex-direction:column;justify-content:center}
+#card-gender .card-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gd-total{font-size:12px;font-weight:700;color:var(--text2);white-space:nowrap}.gd-total b{font-size:15px;font-weight:900;color:var(--text);letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.gd-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gd-col{position:relative;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 8px;border-radius:18px;isolation:isolate;min-width:0}
+.gd-col::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:.9;animation:gdGlow 5.5s ease-in-out infinite alternate}
+.gd-col.m::before{background:radial-gradient(90% 90% at 25% 50%,color-mix(in srgb,var(--wk-l) 9%,transparent),transparent 70%)}
+.gd-col.f::before{background:radial-gradient(90% 90% at 25% 50%,color-mix(in srgb,var(--wk-p) 9%,transparent),transparent 70%);animation-delay:-2.7s}
+@keyframes gdGlow{from{opacity:.55;transform:scale(.97)}to{opacity:1;transform:scale(1.02)}}
+.gd-figwrap{flex:none;width:52px;animation:gdFloat 4.8s ease-in-out infinite alternate}
+.gd-col.f .gd-figwrap{animation-delay:-2.4s}
+@keyframes gdFloat{from{transform:translateY(2px)}to{transform:translateY(-4px)}}
+.gd-fig{display:block;width:100%;height:auto;overflow:visible;transition:transform .5s var(--ease);filter:drop-shadow(0 6px 10px rgba(0,0,0,.10))}
+.gd-col:hover .gd-fig{transform:scale(1.07) rotate(-2deg)}
+.m .gd-track{fill:color-mix(in srgb,var(--wk-l) 20%,var(--bg2))}.f .gd-track{fill:color-mix(in srgb,var(--wk-p) 20%,var(--bg2))}
+.gd-liquid{--lvl:0;transform:translateY(calc(160px * (1 - var(--lvl))));transition:transform 1.7s cubic-bezier(.22,1,.36,1)}
+.gd-wave{animation:gdWave 3.4s linear infinite}.gd-wave.w2{animation-duration:5.2s;animation-direction:reverse}
+.gd-wave path{transform:translateY(0)}
+.m .gd-wave.w1 path{fill:var(--wk-l)}.f .gd-wave.w1 path{fill:var(--wk-p)}
+.m .gd-wave.w2 path{fill:var(--wk-l);opacity:.45;transform:translateY(-3px)}.f .gd-wave.w2 path{fill:var(--wk-p);opacity:.45;transform:translateY(-3px)}
+@keyframes gdWave{to{transform:translateX(-40px)}}
+.gd-info{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gd-num{font-size:34px;font-weight:900;letter-spacing:-1px;line-height:1.05;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gd-lbl{font-size:11.5px;font-weight:700;color:var(--text2);margin-bottom:5px;white-space:nowrap}
+.pop-chip.sm{padding:3px 9px;font-size:11px;gap:5px;align-self:flex-start}.pop-chip.sm b{font-size:12px}
+.gd-cap{margin-top:8px;font-size:11px;font-weight:700;color:var(--text2)}
+@container (max-width:300px){.gd-col{flex-direction:column;align-items:center;text-align:center}.gd-info{flex:none;width:100%;align-items:center}.pop-chip.sm{align-self:center}}
+@media(prefers-reduced-motion:reduce){.gd-col::before,.gd-figwrap,.gd-wave{animation:none}.gd-liquid{transition:none}}
+
+/* ---------- Chip perubahan bulanan pada kartu statistik ---------- */
+.b-stat-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.b-monthly{container-type:inline-size}
+@container (max-width:260px){.b-monthly .pop-chip-sub{display:none}}
+
+/* ---------- Jenis Kelamin: kartu tinggi di desktop (2 baris), tersusun vertikal ---------- */
+@media(min-width:1181px){
+  #card-gender{display:flex;flex-direction:column}
+  #card-gender .card-body{flex:1;display:flex;flex-direction:column;gap:10px}
+  #card-gender .gd-grid{flex:1}
+  #card-gender .gd-col{flex-direction:column;justify-content:center;text-align:center;gap:14px;padding:16px 8px}
+  #card-gender .gd-info{flex:none;width:100%;align-items:center}
+  #card-gender .pop-chip.sm{align-self:center}
+  #card-gender .gd-figwrap{width:clamp(68px,6vw,92px)}
+  #card-gender .gd-cap{text-align:center;margin-top:0}
+}
+
+/* ============================================================
+   KARTU STATUS PERKAWINAN — 4 tile bento
+============================================================ */
+.ks-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ks-tile{--k:#5ac8fa;--kd:#0a84c6;position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ico lbl" "num num";align-items:center;gap:8px 9px;padding:12px 14px 13px;min-height:96px;border-radius:18px;
+  background:color-mix(in srgb,var(--k) 13%,var(--bg2));border:1px solid color-mix(in srgb,var(--k) 30%,transparent);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.ks-tile.t1{--k:#34c759;--kd:#1c9a3f}.ks-tile.t2{--k:#ff9500;--kd:#c76500}.ks-tile.t3{--k:#ff3b30;--kd:#d62a20}
+.ks-tile:hover{transform:translateY(-3px);box-shadow:0 10px 22px color-mix(in srgb,var(--k) 28%,transparent)}
+.ks-ico{grid-area:ico;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,color-mix(in srgb,var(--kd) 82%,#fff),var(--kd));box-shadow:0 4px 10px color-mix(in srgb,var(--kd) 35%,transparent)}
+.ks-svg{width:18px;height:18px;overflow:visible}
+.ks-lbl{grid-area:lbl;font-size:11.5px;font-weight:800;color:var(--text2);line-height:1.15}
+.ks-num{grid-area:num;font-size:30px;font-weight:900;letter-spacing:-1px;line-height:1.05;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ks-wm{position:absolute;right:-10px;bottom:-12px;width:70px;height:70px;color:var(--kd);opacity:.1;z-index:-1;transform:rotate(-12deg);transition:transform .6s var(--ease),opacity .3s}
+.ks-tile:hover .ks-wm{transform:rotate(-4deg) scale(1.12);opacity:.16}
+.ks-grid:not(.is-in) .ks-tile{opacity:0}
+.ks-grid.is-in .ks-tile{animation:ksIn .75s var(--ease) backwards;animation-delay:calc(var(--i) * 90ms)}
+@keyframes ksIn{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
+.ic-single .ks-svg{animation:ksBob 3.2s ease-in-out infinite alternate}
+@keyframes ksBob{from{transform:translateY(1px)}to{transform:translateY(-1.6px)}}
+.ic-rings .ring{transform-box:fill-box;transform-origin:center}
+.ic-rings .r1{animation:ksR1 3.4s ease-in-out infinite alternate}.ic-rings .r2{animation:ksR2 3.4s ease-in-out infinite alternate}
+@keyframes ksR1{from{transform:translateX(-1.4px)}to{transform:translateX(.8px)}}@keyframes ksR2{from{transform:translateX(1.4px)}to{transform:translateX(-.8px)}}
+.ic-heart .crack{stroke-dasharray:1;animation:ksCrack 3.6s ease-in-out infinite}
+@keyframes ksCrack{0%,18%{stroke-dashoffset:1}48%,82%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+.ic-heart .ks-svg{animation:ksBeat 3.6s ease-in-out infinite}
+@keyframes ksBeat{0%,40%,100%{transform:scale(1)}48%{transform:scale(1.1)}56%{transform:scale(.97)}}
+.ic-candle .flame{transform-box:fill-box;transform-origin:50% 100%;animation:ksFlame 1.8s ease-in-out infinite}
+@keyframes ksFlame{0%,100%{transform:scale(1,1) skewX(0)}30%{transform:scale(.9,1.1) skewX(-5deg)}62%{transform:scale(1.06,.94) skewX(4deg)}}
+@media(prefers-reduced-motion:reduce){.ks-grid.is-in .ks-tile,.ic-single .ks-svg,.ic-rings .ring,.ic-heart .crack,.ic-heart .ks-svg,.ic-candle .flame{animation:none}.ic-heart .crack{stroke-dashoffset:0}.ks-grid:not(.is-in) .ks-tile{opacity:1}}
+
+/* ============================================================
+   KARTU MOBILITAS — ringkasan pindah masuk (▲) dan pindah keluar (▼)
+============================================================ */
+.b-mob{container-type:inline-size;padding:16px 16px 16px 20px;gap:0}
+.mb-wrap{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-height:0}
+.mb-info{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0}
+.mb-grid{position:relative;display:grid;grid-template-rows:1fr 1fr;gap:8px;min-width:0}
+.mb-tile{--k:#1c7c34;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"num" "lbl";align-items:center;row-gap:1px;padding:8px 58px 8px 12px;border-radius:16px;min-width:0;
+  color:#fff;background:var(--k);border:1px solid color-mix(in srgb,var(--k) 82%,#000);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.mb-tile.out{--k:#c62828}
+.mb-tile:hover{transform:translateY(-2px);box-shadow:0 8px 18px color-mix(in srgb,var(--k) 38%,transparent)}
+.mb-ico{position:absolute;top:6px;right:8px;width:50px;height:50px;display:grid;place-items:center;color:#fff;pointer-events:none}
+.mb-tile.out .mb-arrow{animation:mbArrowUp 2.2s ease-in-out infinite}
+.mb-tile.in .mb-arrow{animation:mbArrowDown 2.2s ease-in-out infinite}
+.mb-arrow{width:50px;height:50px;overflow:visible;transition:filter .25s ease}
+.mb-tile:hover .mb-arrow{animation-duration:.7s;filter:brightness(1.25)}
+@keyframes mbArrowUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes mbArrowDown{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.mb-num{grid-area:num;align-self:end;font-size:28px;font-weight:900;letter-spacing:-1px;line-height:1;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mb-lbl{grid-area:lbl;align-self:start;font-size:11px;font-weight:800;color:#fff;line-height:1.2}
+.mb-grid:not(.is-in):not(.is-set) .mb-tile{opacity:0}
+.mb-grid.is-in .mb-tile{animation:ksIn .75s var(--ease) backwards;animation-delay:calc(var(--i) * 110ms)}
+@container (max-width:290px){
+  .mb-wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .mb-grid{grid-template-rows:1fr 1fr;grid-template-columns:minmax(0,1fr)}
+  .mb-tile{grid-template-columns:minmax(0,1fr);grid-template-areas:"num" "lbl";row-gap:4px;padding:9px 42px 10px 9px}
+  .mb-ico{width:36px;height:36px;top:3px;right:2px}.mb-arrow{width:36px;height:36px}
+  .mb-num{font-size:24px}
+}
+@container (max-width:125px){
+  .mb-grid{grid-template-rows:1fr 1fr;grid-template-columns:minmax(0,1fr)}
+  .mb-tile{grid-template-columns:minmax(0,1fr);grid-template-areas:"num" "lbl";row-gap:1px;padding:7px 30px 7px 7px}
+  .mb-ico{width:26px;height:26px;top:2px;right:1px}.mb-arrow{width:26px;height:26px}
+  .mb-num{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){.mb-grid.is-in .mb-tile,.mb-tile.in .mb-arrow,.mb-tile.out .mb-arrow{animation:none}.mb-grid:not(.is-in):not(.is-set) .mb-tile{opacity:1}}
+
+/* Kontras label & keterangan kartu statistik (≥4,5:1) */
+.b-stat .stat-lbl,.b-stat .b-stat-sub{color:var(--text2)}
+
 </style>
 </head>
 <body>
@@ -2649,126 +2912,174 @@ option:checked{background-color:var(--blue);color:#fff}
           </div>
         </div>
 
-        <!-- ZONA 1: STAT CARDS — angka kunci sekilas pandang -->
-        <div class="stats-grid" id="stat-cards"></div>
 
-        <!-- ZONA 2: DISTRIBUSI UTAMA — 3 kolom, visual weight setara -->
-        <div class="dash-zone-label">Distribusi Demografis</div>
-        <div class="dash-row-3" style="margin-bottom:12px">
-          <div class="card dash-chart-card" onclick="toggleChartMode('c-gender', this)" style="cursor:pointer;position:relative" title="Klik untuk toggle">
-            <div class="chart-mode-tooltip" style="position:absolute;top:10px;right:10px;background:var(--blue);color:#fff;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;white-space:nowrap">Tampil Jumlah</div>
-            <div class="card-h"><div class="card-title">
-              <span class="card-icon-badge" style="background:linear-gradient(135deg,#0047AB,#4a90d9)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:14px;height:14px"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></span>
-              Jenis Kelamin
-            </div></div>
-            <div class="card-body"><div class="donut-wrap"><div class="donut-canvas-wrap"><canvas id="c-gender" width="130" height="130"></canvas><div class="donut-center"><div class="donut-center-val" id="c-gender-total">0</div><div class="donut-center-lbl">Jiwa</div></div></div><div class="donut-legend" id="c-gender-leg"></div></div></div>
-          </div>
-          <div class="card dash-chart-card" onclick="toggleChartMode('c-kawin', this)" style="cursor:pointer;position:relative" title="Klik untuk toggle">
-            <div class="chart-mode-tooltip" style="position:absolute;top:10px;right:10px;background:var(--blue);color:#fff;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;white-space:nowrap">Tampil Jumlah</div>
-            <div class="card-h"><div class="card-title">
-              <span class="card-icon-badge" style="background:linear-gradient(135deg,#ff3b30,#ff6b6b)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:14px;height:14px"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></span>
-              Status Perkawinan
-            </div></div>
-            <div class="card-body"><div class="donut-wrap"><div class="donut-canvas-wrap"><canvas id="c-kawin" width="130" height="130"></canvas><div class="donut-center"><div class="donut-center-val" id="c-kawin-total">0</div><div class="donut-center-lbl">Jiwa</div></div></div><div class="donut-legend" id="c-kawin-leg"></div></div></div>
-          </div>
-          <div class="card dash-chart-card" onclick="toggleChartMode('c-goldar', this)" style="cursor:pointer;position:relative" title="Klik untuk toggle">
-            <div class="chart-mode-tooltip" style="position:absolute;top:10px;right:10px;background:var(--blue);color:#fff;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;white-space:nowrap">Tampil Jumlah</div>
-            <div class="card-h"><div class="card-title">
-              <span class="card-icon-badge" style="background:linear-gradient(135deg,#ff2d55,#ff453a)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:14px;height:14px"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><circle cx="9" cy="9" r="1" fill="#fff"/><circle cx="15" cy="9" r="1" fill="#fff"/></svg></span>
-              Golongan Darah
-            </div></div>
-            <div class="card-body"><div class="donut-wrap"><div class="donut-canvas-wrap"><canvas id="c-goldar" width="130" height="130"></canvas><div class="donut-center"><div class="donut-center-val" id="c-goldar-total">0</div><div class="donut-center-lbl">Jiwa</div></div></div><div class="donut-legend" id="c-goldar-leg"></div></div></div>
-          </div>
+        <!-- BENTO GRID — urutan: Total Penduduk, Jenis Kelamin, lalu kartu lain; semua id & fungsi render lama dipertahankan -->
+        <div class="bento" id="dash-bento">
+          <div class="bento-slot" id="pop-hero-slot"></div>
+          <div class="card dash-chart-card b-card" id="card-gender" onclick="toggleChartMode('c-gender', this)" style="cursor:pointer;position:relative;--d:2;--t:4;--m:2;--rd:2;--i:1" title="Klik untuk toggle">
+    <div class="chart-mode-tooltip" style="position:absolute;top:10px;right:10px;background:var(--blue);color:#fff;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;white-space:nowrap">Tampil Jumlah</div>
+    <div class="card-h"><div class="card-title">
+      <span class="card-icon-badge" style="background:linear-gradient(135deg,#0047AB,#4a90d9)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:14px;height:14px"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></span>
+      Jenis Kelamin
+    </div></div>
+    <div class="card-body">
+      <div class="gd-grid" id="c-gender" role="group" aria-label="Komposisi jenis kelamin">
+        <div class="gd-col m" id="gd-m">
+          <div class="gd-figwrap"><svg class="gd-fig" viewBox="0 0 80 160" aria-hidden="true">
+            <defs><clipPath id="gdClipM"><circle cx="40" cy="17" r="14"/><rect x="11" y="38" width="58" height="62" rx="17"/><rect x="24" y="92" width="15" height="62" rx="7.5"/><rect x="41" y="92" width="15" height="62" rx="7.5"/></clipPath></defs>
+            <g clip-path="url(#gdClipM)"><rect class="gd-track" width="80" height="160"/>
+              <g class="gd-liquid"><g class="gd-wave w2"><path d="M0 8 Q10 2 20 8 T40 8 T60 8 T80 8 T100 8 T120 8 V180 H0Z"/></g><g class="gd-wave w1"><path d="M0 8 Q10 2 20 8 T40 8 T60 8 T80 8 T100 8 T120 8 V180 H0Z"/></g></g></g>
+          </svg></div>
+          <div class="gd-info"><div class="gd-num" id="gd-m-num">0</div><div class="gd-lbl">Laki-laki</div><div class="pop-chip sm eq" id="gd-m-chip"></div></div>
         </div>
-
-        <!-- ZONA 3: PROFIL USIA + KK — 2 kolom setara -->
-        <div class="dash-row-2" style="margin-bottom:12px">
-          <div class="card dash-chart-card" onclick="toggleBarMode('c-usia', this)" style="cursor:pointer;position:relative" title="Klik untuk toggle">
-            <div class="chart-mode-tooltip" style="position:absolute;top:10px;right:10px;background:var(--blue);color:#fff;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;white-space:nowrap">Tampil Jumlah</div>
-            <div class="card-h"><div class="card-title">
-              <span class="card-icon-badge" style="background:linear-gradient(135deg,#007aff,#5ac8fa)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:14px;height:14px"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>
-              Kelompok Usia
-            </div></div>
-            <div class="card-body"><div class="bar-chart" id="c-usia"></div></div>
-          </div>
-          <div class="card dash-chart-card" onclick="toggleChartMode('c-kk', this)" style="cursor:pointer;position:relative" title="Klik untuk toggle">
-            <div class="chart-mode-tooltip" style="position:absolute;top:10px;right:10px;background:var(--blue);color:#fff;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;white-space:nowrap">Tampil Jumlah</div>
-            <div class="card-h"><div class="card-title">
-              <span class="card-icon-badge" style="background:linear-gradient(135deg,#5856d6,#af52de)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:14px;height:14px"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></span>
-              Kepala Keluarga
-            </div></div>
-            <div class="card-body"><div class="donut-wrap"><div class="donut-canvas-wrap"><canvas id="c-kk" width="130" height="130"></canvas><div class="donut-center"><div class="donut-center-val" id="c-kk-total">0</div><div class="donut-center-lbl">KK</div></div></div><div class="donut-legend" id="c-kk-leg"></div></div></div>
-          </div>
+        <div class="gd-col f" id="gd-f">
+          <div class="gd-figwrap"><svg class="gd-fig" viewBox="0 0 80 160" aria-hidden="true">
+            <defs><clipPath id="gdClipF"><circle cx="40" cy="17" r="14"/><path d="M28 40 H52 Q58 40 60 47 L74 100 Q76 108 68 108 H12 Q4 108 6 100 L20 47 Q22 40 28 40Z"/><rect x="27" y="102" width="11" height="52" rx="5.5"/><rect x="42" y="102" width="11" height="52" rx="5.5"/></clipPath></defs>
+            <g clip-path="url(#gdClipF)"><rect class="gd-track" width="80" height="160"/>
+              <g class="gd-liquid"><g class="gd-wave w2"><path d="M0 8 Q10 2 20 8 T40 8 T60 8 T80 8 T100 8 T120 8 V180 H0Z"/></g><g class="gd-wave w1"><path d="M0 8 Q10 2 20 8 T40 8 T60 8 T80 8 T100 8 T120 8 V180 H0Z"/></g></g></g>
+          </svg></div>
+          <div class="gd-info"><div class="gd-num" id="gd-f-num">0</div><div class="gd-lbl">Perempuan</div><div class="pop-chip sm eq" id="gd-f-chip"></div></div>
         </div>
-
-        <!-- ZONA 4: SOSIAL — Agama + Pendidikan + Pekerjaan, full width bar charts -->
-        <div class="dash-zone-label">Profil Sosial</div>
-        <div class="dash-row-3" style="margin-bottom:12px">
-          <div class="card dash-chart-card" onclick="toggleBarMode('c-agama', this)" style="cursor:pointer;position:relative" title="Klik untuk toggle">
-            <div class="chart-mode-tooltip" style="position:absolute;top:10px;right:10px;background:var(--blue);color:#fff;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;white-space:nowrap">Tampil Jumlah</div>
-            <div class="card-h"><div class="card-title">
-              <span class="card-icon-badge" style="background:linear-gradient(135deg,#34c759,#30d158)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:14px;height:14px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-              Agama
-            </div></div>
-            <div class="card-body"><div class="bar-chart" id="c-agama"></div></div>
-          </div>
-          <div class="card dash-chart-card" onclick="toggleBarMode('c-pendidikan', this)" style="cursor:pointer;position:relative" title="Klik untuk toggle">
-            <div class="chart-mode-tooltip" style="position:absolute;top:10px;right:10px;background:var(--blue);color:#fff;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;white-space:nowrap">Tampil Jumlah</div>
-            <div class="card-h"><div class="card-title">
-              <span class="card-icon-badge" style="background:linear-gradient(135deg,#ff9500,#ffcc00)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:14px;height:14px"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
-              Pendidikan
-            </div></div>
-            <div class="card-body"><div class="bar-chart" id="c-pendidikan"></div></div>
-          </div>
-          <div class="card dash-chart-card" onclick="toggleBarMode('c-pekerjaan', this)" style="cursor:pointer;position:relative" title="Klik untuk toggle">
-            <div class="chart-mode-tooltip" style="position:absolute;top:10px;right:10px;background:var(--blue);color:#fff;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;white-space:nowrap">Tampil Jumlah</div>
-            <div class="card-h"><div class="card-title">
-              <span class="card-icon-badge" style="background:linear-gradient(135deg,#af52de,#e040fb)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:14px;height:14px"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></span>
-              Pekerjaan (Top 8)
-            </div></div>
-            <div class="card-body"><div class="bar-chart" id="c-pekerjaan"></div></div>
-          </div>
+      </div>
+      <div class="gd-cap">per Bulan ini</div>
+    </div>
+  </div>
+          <div class="bento-stats" id="stat-cards"></div>
+          <div class="b-card b-stat b-mob" id="card-mob" style="--d:2;--t:2;--m:1;--rd:1;--i:3">
+    <div class="mb-wrap">
+      <div class="mb-info">
+        <div class="b-stat-top"><div class="stat-icon" style="background:linear-gradient(135deg,#ff2d55,#ff6b6b);color:#fff" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M16 3l4 4-4 4"/><path d="M20 17H4"/><path d="M8 13l-4 4 4 4"/></svg></div></div>
+        <div class="b-stat-body">
+          <div class="stat-val" data-target="0">0</div>
+          <div class="stat-lbl">Mobilitas Penduduk</div>
         </div>
-
-        <!-- ZONA 5: TREN — full width, paling bawah untuk narrative -->
-        <div class="dash-zone-label">Tren &amp; Ringkasan</div>
-        <div class="card dash-chart-card" id="c-vital-card" onclick="toggleVitalPeriod(this)" style="margin-bottom:12px;cursor:pointer;position:relative" title="Klik untuk toggle per tahun / per bulan">
-          <div class="chart-mode-tooltip" style="position:absolute;top:10px;right:10px;background:var(--blue);color:#fff;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;white-space:nowrap">Tampil Per Tahun</div>
-          <div class="card-h">
-            <div class="card-title">
-              <span class="card-icon-badge" style="background:linear-gradient(135deg,#00c7be,#34c759)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:14px;height:14px"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg></span>
-              <span id="c-vital-title">Tren Kelahiran &amp; Kematian per Tahun</span>
+      </div>
+      <div class="mb-grid is-pre" id="c-mob" role="group" aria-label="Pindah keluar dan pindah masuk">
+        <div class="mb-tile out" style="--i:0">
+          <span class="mb-ico"><svg class="mb-arrow" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="mbOutArrowGradient" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient></defs><g stroke="url(#mbOutArrowGradient)"><path d="M12 19V6"/><path d="M6.5 11.5L12 6l5.5 5.5"/></g></svg></span>
+          <div class="mb-num" id="mb-out-num">0</div><div class="mb-lbl">Keluar</div>
+        </div>
+        <div class="mb-tile in" style="--i:1">
+          <span class="mb-ico"><svg class="mb-arrow" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="mbInArrowGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient></defs><g stroke="url(#mbInArrowGradient)"><path d="M12 5v13"/><path d="M6.5 12.5L12 18l5.5-5.5"/></g></svg></span>
+          <div class="mb-num" id="mb-in-num">0</div><div class="mb-lbl">Masuk</div>
+        </div>
+      </div>
+    </div>
+  </div>
+          <div class="bento-stats" id="stat-cards-b"></div>
+          <div class="card dash-chart-card b-card" id="card-kawin" onclick="toggleChartMode('c-kawin', this)" style="cursor:pointer;position:relative;--d:2;--t:2;--m:2;--rd:1;--i:8" title="Klik untuk toggle">
+    <div class="chart-mode-tooltip" style="position:absolute;top:10px;right:10px;background:var(--blue);color:#fff;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;white-space:nowrap">Tampil Jumlah</div>
+    <div class="card-h"><div class="card-title">
+      <span class="card-icon-badge" style="background:linear-gradient(135deg,#ff3b30,#ff6b6b)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:14px;height:14px"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></span>
+      Status Perkawinan
+    </div></div>
+    <div class="card-body">
+      <div class="ks-grid is-pre" id="c-kawin" role="group" aria-label="Komposisi status perkawinan">
+        <div class="ks-tile t0" style="--i:0">
+          <span class="ks-ico ic-single"><svg class="ks-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3.6"/><path d="M5 20.5v-1.2a5.2 5.2 0 015.2-5.2h3.6a5.2 5.2 0 015.2 5.2v1.2"/></svg></span><span class="ks-lbl">Belum Kawin</span>
+          <div class="ks-num" id="ks-0-num">0</div>
+          <svg class="ks-wm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3.6"/><path d="M5 20.5v-1.2a5.2 5.2 0 015.2-5.2h3.6a5.2 5.2 0 015.2 5.2v1.2"/></svg>
+        </div>
+        <div class="ks-tile t1" style="--i:1">
+          <span class="ks-ico ic-rings"><svg class="ks-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ring r1"><circle cx="8.8" cy="14.5" r="5.2"/></g><g class="ring r2"><circle cx="15.2" cy="14.5" r="5.2"/></g><path d="M10.3 5.4L12 3.2l1.7 2.2-1.7 2.1z"/></svg></span><span class="ks-lbl">Kawin</span>
+          <div class="ks-num" id="ks-1-num">0</div>
+          <svg class="ks-wm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g><circle cx="8.8" cy="14.5" r="5.2"/></g><g><circle cx="15.2" cy="14.5" r="5.2"/></g><path d="M10.3 5.4L12 3.2l1.7 2.2-1.7 2.1z"/></svg>
+        </div>
+        <div class="ks-tile t2" style="--i:2">
+          <span class="ks-ico ic-heart"><svg class="ks-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/><path class="crack" pathLength="1" d="M12 5.7l-1.8 3.6 3.2 2.4-2.2 4.2"/></svg></span><span class="ks-lbl">Cerai Hidup</span>
+          <div class="ks-num" id="ks-2-num">0</div>
+          <svg class="ks-wm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/><path d="M12 5.7l-1.8 3.6 3.2 2.4-2.2 4.2"/></svg>
+        </div>
+        <div class="ks-tile t3" style="--i:3">
+          <span class="ks-ico ic-candle"><svg class="ks-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="11.5" width="7" height="9.5" rx="1.6"/><path d="M12 8.2v3.3"/><path class="flame" d="M12 2.6c2 2 2.6 3.7 0 5.4-2.6-1.7-2-3.4 0-5.4z"/></svg></span><span class="ks-lbl">Cerai Mati</span>
+          <div class="ks-num" id="ks-3-num">0</div>
+          <svg class="ks-wm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="11.5" width="7" height="9.5" rx="1.6"/><path d="M12 8.2v3.3"/><path d="M12 2.6c2 2 2.6 3.7 0 5.4-2.6-1.7-2-3.4 0-5.4z"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+          <div class="card dash-chart-card b-card b-center" onclick="toggleChartMode('c-goldar', this)" style="cursor:pointer;position:relative;--d:2;--t:2;--m:2;--rd:1;--i:9" title="Klik untuk toggle">
+              <div class="chart-mode-tooltip" style="position:absolute;top:10px;right:10px;background:var(--blue);color:#fff;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;white-space:nowrap">Tampil Jumlah</div>
+              <div class="card-h"><div class="card-title">
+                <span class="card-icon-badge" style="background:linear-gradient(135deg,#ff2d55,#ff453a)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:14px;height:14px"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><circle cx="9" cy="9" r="1" fill="#fff"/><circle cx="15" cy="9" r="1" fill="#fff"/></svg></span>
+                Golongan Darah
+              </div></div>
+              <div class="card-body"><div class="donut-wrap"><div class="donut-canvas-wrap"><canvas id="c-goldar" width="130" height="130"></canvas><div class="donut-center"><div class="donut-center-val" id="c-goldar-total">0</div><div class="donut-center-lbl">Jiwa</div></div></div><div class="donut-legend" id="c-goldar-leg"></div></div></div>
             </div>
-            <div id="c-vital-legend" style="display:flex;gap:14px;font-size:11px;font-weight:800"></div>
-          </div>
-          <div class="card-body" style="padding-bottom:10px">
-            <div id="c-vital-chart" style="position:relative;width:100%">
-              <div id="c-vital-bars"></div>
-              <canvas id="c-vital-line" height="220" style="width:100%;max-height:240px;display:none"></canvas>
+          <div class="card dash-chart-card b-card b-center" onclick="toggleChartMode('c-kk', this)" style="cursor:pointer;position:relative;--d:2;--t:4;--m:2;--rd:1;--i:10" title="Klik untuk toggle">
+              <div class="chart-mode-tooltip" style="position:absolute;top:10px;right:10px;background:var(--blue);color:#fff;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;white-space:nowrap">Tampil Jumlah</div>
+              <div class="card-h"><div class="card-title">
+                <span class="card-icon-badge" style="background:linear-gradient(135deg,#5856d6,#af52de)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:14px;height:14px"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></span>
+                Kepala Keluarga
+              </div></div>
+              <div class="card-body"><div class="donut-wrap"><div class="donut-canvas-wrap"><canvas id="c-kk" width="130" height="130"></canvas><div class="donut-center"><div class="donut-center-val" id="c-kk-total">0</div><div class="donut-center-lbl">KK</div></div></div><div class="donut-legend" id="c-kk-leg"></div></div></div>
             </div>
-            <div id="c-vital-empty" class="empty" style="display:none;padding:20px">
-              <div class="empty-icon">📊</div>
-              <div class="empty-sub">Belum ada data kelahiran atau kematian tercatat</div>
+          <div class="card dash-chart-card b-card" onclick="toggleBarMode('c-usia', this)" style="cursor:pointer;position:relative;--d:4;--t:4;--m:2;--rd:1;--i:11" title="Klik untuk toggle">
+              <div class="chart-mode-tooltip" style="position:absolute;top:10px;right:10px;background:var(--blue);color:#fff;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;white-space:nowrap">Tampil Jumlah</div>
+              <div class="card-h"><div class="card-title">
+                <span class="card-icon-badge" style="background:linear-gradient(135deg,#007aff,#5ac8fa)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:14px;height:14px"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>
+                Kelompok Usia
+              </div></div>
+              <div class="card-body"><div class="bar-chart" id="c-usia"></div></div>
+            </div>
+          <div class="card dash-chart-card b-card" onclick="toggleBarMode('c-agama', this)" style="cursor:pointer;position:relative;--d:2;--t:2;--m:2;--rd:1;--i:12" title="Klik untuk toggle">
+              <div class="chart-mode-tooltip" style="position:absolute;top:10px;right:10px;background:var(--blue);color:#fff;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;white-space:nowrap">Tampil Jumlah</div>
+              <div class="card-h"><div class="card-title">
+                <span class="card-icon-badge" style="background:linear-gradient(135deg,#34c759,#30d158)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:14px;height:14px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+                Agama
+              </div></div>
+              <div class="card-body"><div class="bar-chart" id="c-agama"></div></div>
+            </div>
+          <div class="card dash-chart-card b-card" onclick="toggleBarMode('c-pendidikan', this)" style="cursor:pointer;position:relative;--d:2;--t:2;--m:2;--rd:1;--i:13" title="Klik untuk toggle">
+              <div class="chart-mode-tooltip" style="position:absolute;top:10px;right:10px;background:var(--blue);color:#fff;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;white-space:nowrap">Tampil Jumlah</div>
+              <div class="card-h"><div class="card-title">
+                <span class="card-icon-badge" style="background:linear-gradient(135deg,#ff9500,#ffcc00)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:14px;height:14px"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+                Pendidikan
+              </div></div>
+              <div class="card-body"><div class="bar-chart" id="c-pendidikan"></div></div>
+            </div>
+          <div class="card dash-chart-card b-card" onclick="toggleBarMode('c-pekerjaan', this)" style="cursor:pointer;position:relative;--d:2;--t:4;--m:2;--rd:1;--i:14" title="Klik untuk toggle">
+              <div class="chart-mode-tooltip" style="position:absolute;top:10px;right:10px;background:var(--blue);color:#fff;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;white-space:nowrap">Tampil Jumlah</div>
+              <div class="card-h"><div class="card-title">
+                <span class="card-icon-badge" style="background:linear-gradient(135deg,#af52de,#e040fb)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:14px;height:14px"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></span>
+                Pekerjaan (Top 8)
+              </div></div>
+              <div class="card-body"><div class="bar-chart" id="c-pekerjaan"></div></div>
+            </div>
+          <div class="card dash-chart-card b-card" style="--d:2;--t:4;--m:2;--rd:1;--i:15">
+              <div class="card-h"><div class="card-title">
+                <span class="card-icon-badge" style="background:linear-gradient(135deg,#5ac8fa,#007aff)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:14px;height:14px"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></span>
+                Aktivitas Terbaru
+              </div></div>
+              <div id="c-activity"></div>
+            </div>
+          <div class="card dash-chart-card b-card" id="c-vital-card" style="position:relative;--d:4;--t:4;--m:2;--rd:1;--i:16">
+            <div class="chart-mode-tooltip" style="position:absolute;top:10px;right:10px;background:var(--blue);color:#fff;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;white-space:nowrap">Tampil Per Tahun</div>
+            <div class="card-h">
+              <div class="card-title">
+                <span class="card-icon-badge" style="background:linear-gradient(135deg,#00c7be,#34c759)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:14px;height:14px"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg></span>
+                <span id="c-vital-title">Tren Kelahiran &amp; Kematian per Tahun</span>
+              </div>
+              <div class="b-tools"><div id="c-vital-legend" style="display:flex;gap:14px;font-size:11px;font-weight:800"></div><div class="b-seg" role="group" aria-label="Periode tren"><button type="button" data-p="tahunan" aria-pressed="true" class="on" onclick="setVitalPeriod('tahunan')">Tahun</button><button type="button" data-p="bulanan" aria-pressed="false" onclick="setVitalPeriod('bulanan')">Bulan</button></div></div>
+            </div>
+            <div class="card-body" style="padding-bottom:10px">
+              <div id="c-vital-chart" style="position:relative;width:100%">
+                <div id="c-vital-bars"></div>
+                <canvas id="c-vital-line" height="220" style="width:100%;max-height:240px;display:none"></canvas>
+              </div>
+              <div id="c-vital-empty" class="empty" style="display:none;padding:20px">
+                <div class="empty-icon">📊</div>
+                <div class="empty-sub">Belum ada data kelahiran atau kematian tercatat</div>
+              </div>
             </div>
           </div>
-        </div>
-
-        <!-- ZONA 6: RINGKASAN + AKTIVITAS — 2 kolom, info pendukung -->
-        <div class="dash-row-2">
-          <div class="card dash-chart-card">
-            <div class="card-h"><div class="card-title">
-              <span class="card-icon-badge" style="background:linear-gradient(135deg,#5ac8fa,#007aff)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:14px;height:14px"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></span>
-              Aktivitas Terbaru
-            </div></div>
-            <div id="c-activity"></div>
-          </div>
-          <div class="card dash-chart-card">
-            <div class="card-h"><div class="card-title">
-              <span class="card-icon-badge" style="background:linear-gradient(135deg,#ff2d55,#ff6b6b)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:14px;height:14px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-              Ringkasan Desa
-            </div></div>
-            <div class="card-body" id="c-ringkasan"></div>
-          </div>
+          <div class="card dash-chart-card b-card" style="--d:2;--t:4;--m:2;--rd:1;--i:17">
+              <div class="card-h"><div class="card-title">
+                <span class="card-icon-badge" style="background:linear-gradient(135deg,#ff2d55,#ff6b6b)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:14px;height:14px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                Ringkasan Desa
+              </div></div>
+              <div class="card-body b-sum" id="c-ringkasan"></div>
+            </div>
         </div>
 
         <!-- FAB SPEED-DIAL — akses cepat tambah/catat dari Dashboard -->
@@ -3024,10 +3335,15 @@ option:checked{background-color:var(--blue);color:#fff}
                   <input type="number" class="fc" id="pddk-f-usia-max" placeholder="Maks" min="0" max="150"
                     oninput="debouncePddkFilter()" style="text-align:center;max-width:90px"/>
                 </div>
+                <div style="display:flex;flex-direction:column;gap:4px;min-width:175px">
+                  <label class="fl" for="pddk-f-usia-tanggal" style="margin:0">Tanggal acuan usia</label>
+                  <input type="date" class="fc" id="pddk-f-usia-tanggal" onchange="runPddkFilter()"/>
+                  <span style="font-size:10px;color:var(--text3)">Kosong = hitung usia hari ini</span>
+                </div>
                 <!-- Quick-pick usia preset chips -->
                 <div style="display:flex;gap:6px;flex-wrap:wrap" id="pddk-usia-presets">
                   <button type="button" class="pddk-preset-chip" data-min="0" data-max="5" onclick="setUsiaPreset(0,5)"><span>0-5</span><span class="preset-count">0</span></button>
-                  <button type="button" class="pddk-preset-chip" data-min="6" data-max="17" onclick="setUsiaPreset(6,17)"><span>6-17</span><span class="preset-count">0</span></button>
+                  <button type="button" class="pddk-preset-chip" data-min="6" data-max="16" onclick="setUsiaPreset(6,16)"><span>6-16</span><span class="preset-count">0</span></button>
                   <button type="button" class="pddk-preset-chip" data-min="18" data-max="35" onclick="setUsiaPreset(18,35)"><span>18-35</span><span class="preset-count">0</span></button>
                   <button type="button" class="pddk-preset-chip" data-min="36" data-max="60" onclick="setUsiaPreset(36,60)"><span>36-60</span><span class="preset-count">0</span></button>
                   <button type="button" class="pddk-preset-chip" data-min="61" data-max="150" onclick="setUsiaPreset(61,150)"><span>&gt;60</span><span class="preset-count">0</span></button>
@@ -4180,34 +4496,70 @@ window.renderDash = () => {
     {icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 19v-1a4 4 0 00-4-4H6a4 4 0 00-4 4v1"/><circle cx="8" cy="7" r="4"/><circle cx="18" cy="18" r="4"/><path d="M18 16v2l1.2 1.2"/></svg>',val:S.sementara.length,lbl:'Penduduk Sementara',col:'#fff',bg:'linear-gradient(135deg,#ff9500,#ffcc00)',sub:'Berdomisili'},
     {icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16"/><path d="M16 3l4 4-4 4"/><path d="M20 17H4"/><path d="M8 13l-4 4 4 4"/></svg>',val:S.mobilitas.length,lbl:'Mobilitas Penduduk',col:'#fff',bg:'linear-gradient(135deg,#ff2d55,#ff6b6b)',sub:`${S.mobilitas.filter(m=>m.jenis==='masuk').length} masuk / ${S.mobilitas.filter(m=>m.jenis==='keluar').length} keluar`},
   ];
-  document.getElementById('stat-cards').innerHTML = stats.map(s => `
-    <div class="stat-card">
-      <div class="stat-icon" style="background:${s.bg};color:${s.col}">${s.icon}</div>
-      <div class="stat-val" data-target="${s.val}">0</div>
-      <div class="stat-lbl">${s.lbl}</div>
-      <div style="font-size:10px;font-weight:700;color:var(--text3);margin-top:2px;opacity:.7">${s.sub}</div>
-    </div>`).join('');
+  // Urutan bento: Total (hero, persisten) · Jenis Kelamin · KK · Mobilitas · Kelahiran · Kematian · Sementara
+  const BENTO_ORDER = [[0,2,4,2,2],[1,2,2,1,1],[5,2,2,1,1],[2,2,1,1,1],[3,2,1,1,1],[4,2,2,2,1]]; // [idx, d, t, m, rowspan(desktop)]
+  const sc = document.getElementById('stat-cards');
+  let hero = document.getElementById('pop-hero');
+  if(!hero) {   // hero dibuat sekali (di slot sebelum kartu Jenis Kelamin): animasi & grafik tidak ter-reset saat data berubah
+    document.getElementById('pop-hero-slot').insertAdjacentHTML('beforeend', `
+    <div class="b-card b-stat b-pop" id="pop-hero" style="--d:2;--t:4;--m:2;--rd:2;--i:0">
+      <div class="b-fx" aria-hidden="true"><i class="fx-a a1"></i><i class="fx-a a2"></i><i class="fx-a a3"></i></div>
+      <div class="pop-head">
+        <div class="pop-title"><span class="stat-icon" style="background:${stats[0].bg};color:${stats[0].col}">${stats[0].icon}</span><span>${stats[0].lbl}</span></div>
+        <div class="pop-chip" id="pop-chip"></div>
+      </div>
+      <div class="pop-main">
+        <div class="stat-val" data-target="0">0</div>
+        <div class="pop-sub" id="pop-sub"></div>
+      </div>
+      <div class="pop-chart" id="pop-chart" tabindex="0" role="group"></div>
+    </div>`);
+    hero = document.getElementById('pop-hero');
+  }
+  hero.querySelector('.stat-val').dataset.target = stats[0].val;
+  const tile = ([idx,d,t,mm,rd], i) => {
+    const s = stats[idx];
+    const chip = idx === 1 ? kkGrowth().chip
+      : idx === 2 ? eventMonthChip(S.kelahiran, 'tanggalLahir', 'Kelahiran', 'up')
+      : idx === 3 ? eventMonthChip(S.kematian, 'tanggalMeninggal', 'Kematian', 'dn')
+      : '';
+    return `
+    <div class="b-card b-stat${chip ? ' b-monthly' : ''}" style="--d:${d};--t:${t};--m:${mm};--rd:${rd};--i:${i}">
+      <div class="b-stat-top"><div class="stat-icon" style="background:${s.bg};color:${s.col}">${s.icon}</div>${chip}</div>
+      <div class="b-stat-body">
+        <div class="stat-val" data-target="${s.val}">0</div>
+        <div class="stat-lbl">${s.lbl}</div>
+        <div class="b-stat-sub">${s.sub}</div>
+      </div>
+    </div>`;
+  };
+  // KK → [Mobilitas: kartu statis di HTML] → Kelahiran, Kematian, Sementara
+  sc.innerHTML = BENTO_ORDER.filter(x => x[0] === 1).map(x => tile(x, 2)).join('');
+  document.getElementById('stat-cards-b').innerHTML = BENTO_ORDER.filter(x => [2,3,4].includes(x[0])).map((x, n) => tile(x, n + 4)).join('');
+  const mobCard = document.querySelector('#card-mob .stat-val'); if(mobCard) mobCard.dataset.target = stats[5].val;
+  renderMobTiles(S.mobilitas.filter(m => m.jenis === 'masuk').length, S.mobilitas.filter(m => m.jenis === 'keluar').length);
+  renderPopGrowth();
 
   // Animate stat numbers
   document.querySelectorAll('.stat-val[data-target]').forEach(el => {
     const target = parseInt(el.dataset.target) || 0;
+    const from = parseInt(el.dataset.prev || '0') || 0;
+    el.dataset.prev = target;
+    if(target === from && el.textContent === String(target)) return;
     if(target === 0) { el.textContent = '0'; return; }
     const duration = 800;
     const t0 = performance.now();
     function tick(now) {
       const p = Math.min((now - t0) / duration, 1);
       const ease = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * ease);
+      el.textContent = Math.round(from + (target - from) * ease);
       if(p < 1) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
   });
 
   // Gender donut (animated)
-  setTimeout(() => {
-    if(!document.getElementById('page-dashboard')?.classList.contains('active')) return;
-    animDonut('c-gender', [lk, pr], ['#0047AB','#E0115F'], ['Laki-laki','Perempuan'], 'c-gender-leg', 'c-gender-total', tot);
-  }, 100);
+  renderGenderIcons(lk, pr, tot);
 
   // Usia bars (animated)
   const ages = aktif.map(p => p.tanggalLahir ? Math.floor((now - new Date(p.tanggalLahir)) / 31557600000) : null).filter(a => a !== null);
@@ -4239,10 +4591,7 @@ window.renderDash = () => {
   const kw = ['Belum Kawin','Kawin','Cerai Hidup','Cerai Mati'];
   const kwV = kw.map(k => aktif.filter(p=>p.statusKawin===k).length);
   const kwC = ['#5ac8fa','#34c759','#ff9500','#ff3b30'];
-  setTimeout(() => {
-    if(!document.getElementById('page-dashboard')?.classList.contains('active')) return;
-    animDonut('c-kawin', kwV, kwC, kw, 'c-kawin-leg', 'c-kawin-total', tot);
-  }, 150);
+  renderKawinTiles(kwV);
 
   // KK donut
   const kkLk = activeKK.filter(k => { const p = getKepalaAktif(k.noKK); return p && p.jenisKelamin === 'L'; }).length;
@@ -4722,6 +5071,7 @@ const PDDK_F = {
   pekerjaan: '',
   usiaMin: null,
   usiaMax: null,
+  usiaTanggal: '',
 };
 
 /* ── Chart display mode tracking (number vs percentage) ─────────── */
@@ -4751,6 +5101,8 @@ window.toggleChartMode = (chartId, cardEl) => {
 };
 
 window.updateChartLegend = (chartId) => {
+  if(chartId === 'c-gender') { renderGenderIcons(); return; }
+  if(chartId === 'c-kawin') { renderKawinTiles(); return; }
   const legId = `${chartId}-leg`;
   const leg = document.getElementById(legId);
   if(!leg || !leg.dataset.values) return;
@@ -4773,13 +5125,22 @@ window.updateChartLegend = (chartId) => {
   }).join('');
 };
 
-/* ── Usia kalkulator (cached per render) ─────────── */
-const NOW_MS = Date.now();
-function calcAge(tglLahir) {
-  if(!tglLahir) return null;
-  const ms = NOW_MS - new Date(tglLahir).getTime();
-  if(isNaN(ms) || ms < 0) return null;
-  return Math.floor(ms / 31557600000); // ms per tahun rata-rata
+/* ── Usia kalender pada hari ini atau tanggal acuan ─ */
+function parsePddkDate(value) {
+  const match = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(!match) return null;
+  const year = Number(match[1]), month = Number(match[2]) - 1, day = Number(match[3]);
+  const date = new Date(year, month, day);
+  return date.getFullYear() === year && date.getMonth() === month && date.getDate() === day ? date : null;
+}
+function calcAge(tglLahir, referenceDate = '') {
+  const birth = parsePddkDate(tglLahir);
+  const reference = referenceDate ? parsePddkDate(referenceDate) : new Date();
+  if(!birth || !reference || reference < birth) return null;
+  let age = reference.getFullYear() - birth.getFullYear();
+  if(reference.getMonth() < birth.getMonth() ||
+    (reference.getMonth() === birth.getMonth() && reference.getDate() < birth.getDate())) age--;
+  return age;
 }
 
 /* ── Core filter predicate — pure function ──────────
@@ -4818,7 +5179,7 @@ function matchesPddkFilter(p, f) {
   }
   // Usia range — dihitung on-the-fly, hanya jika filter aktif
   if(f.usiaMin !== null || f.usiaMax !== null) {
-    const usia = calcAge(p.tanggalLahir);
+    const usia = calcAge(p.tanggalLahir, f.usiaTanggal);
     if(usia === null) return false;
     if(f.usiaMin !== null && usia < f.usiaMin) return false;
     if(f.usiaMax !== null && usia > f.usiaMax) return false;
@@ -4864,6 +5225,7 @@ function syncPddkFilterState() {
   const mx = document.getElementById('pddk-f-usia-max')?.value;
   PDDK_F.usiaMin = (mn !== '' && mn !== undefined) ? parseInt(mn) : null;
   PDDK_F.usiaMax = (mx !== '' && mx !== undefined) ? parseInt(mx) : null;
+  PDDK_F.usiaTanggal = document.getElementById('pddk-f-usia-tanggal')?.value || '';
 }
 
 /* ── Update UI badge & reset button ─────────────── */
@@ -4897,7 +5259,7 @@ function updateUsiaPresetCounts() {
     const min = parseInt(chip.dataset.min);
     const max = parseInt(chip.dataset.max);
     const count = baseList.reduce((total, p) => {
-      const usia = calcAge(p.tanggalLahir);
+      const usia = calcAge(p.tanggalLahir, PDDK_F.usiaTanggal);
       return usia !== null && usia >= min && usia <= max ? total + 1 : total;
     }, 0);
     const countEl = chip.querySelector('.preset-count');
@@ -4939,7 +5301,8 @@ function renderFilterTags() {
   if(PDDK_F.usiaMin !== null || PDDK_F.usiaMax !== null) {
     const mn = PDDK_F.usiaMin !== null ? PDDK_F.usiaMin : '0';
     const mx = PDDK_F.usiaMax !== null ? PDDK_F.usiaMax : '∞';
-    tags.push({key:'usia', label:`Usia: ${mn}–${mx} th`});
+    const tanggal = PDDK_F.usiaTanggal ? ` per ${PDDK_F.usiaTanggal}` : '';
+    tags.push({key:'usia', label:`Usia: ${mn}–${mx} th${tanggal}`});
   }
   tagsEl.innerHTML = tags.map(t => `
     <div class="pddk-filter-tag">
@@ -4979,7 +5342,8 @@ window.renderPddk = () => {
         <div class="empty-sub">${countActiveFilters() > 0 ? 'Coba ubah atau reset filter' : ''}</div>
        </div></td></tr>`
     : slice.map(p => {
-        const usia = calcAge(p.tanggalLahir);
+        const hasAgeFilter = PDDK_F.usiaMin !== null || PDDK_F.usiaMax !== null;
+        const usia = calcAge(p.tanggalLahir, hasAgeFilter ? PDDK_F.usiaTanggal : '');
         const usiaStr = usia !== null ? `${usia} th` : '-';
         return `<tr>
           <td>${withCopy(`<span style="font-family:'DM Mono',monospace;font-size:14.85px;font-weight: 500">${p.nik}</span>`, p.nik)}</td>
@@ -5024,7 +5388,7 @@ window.resetPddkFilters = () => {
   ['pddk-f-jk','pddk-f-sts','pddk-f-disabilitas','pddk-f-kawin','pddk-f-sdhk','pddk-f-agama','pddk-f-pendidikan','pddk-f-goldar'].forEach(id => {
     const el=document.getElementById(id); if(el) el.selectedIndex=0;
   });
-  ['pddk-f-usia-min','pddk-f-usia-max'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+  ['pddk-f-usia-min','pddk-f-usia-max','pddk-f-usia-tanggal'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
   // Reset preset chip aktif
   document.querySelectorAll('.pddk-preset-chip').forEach(c => c.classList.remove('active-preset'));
   PP = window.PP = 1;
@@ -5047,7 +5411,7 @@ window.clearPddkFilterKey = (key) => {
     rt: 'pddk-f-rt', rw: 'pddk-f-rw',
   };
   if(key === 'usia') {
-    sv('pddk-f-usia-min',''); sv('pddk-f-usia-max','');
+    sv('pddk-f-usia-min',''); sv('pddk-f-usia-max',''); sv('pddk-f-usia-tanggal','');
     document.querySelectorAll('.pddk-preset-chip').forEach(c=>c.classList.remove('active-preset'));
   } else if(key === 'pekerjaan') {
     const el = document.getElementById('pddk-f-pekerjaan');
@@ -5177,6 +5541,8 @@ window.editPddk = (id) => {
   sv('pddk-rt',p.rt||''); sv('pddk-rw',p.rw||'');
   sv('pddk-alamat',p.alamat||'');
   refreshHubKkOptions();
+  { const hs = document.getElementById('pddk-hubkk');   // nilai lama di luar SDHK tetap bisa dilihat & tidak hilang saat disimpan
+    if(hs && p.hubKK && !Array.from(hs.options).some(o => o.value === p.hubKK)) hs.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(p.hubKK)}">${escapeHtml(p.hubKK)} (lama — pilih SDHK yang sesuai)</option>`); }
   selv('pddk-hubkk',p.hubKK);
   selv('pddk-jk2',p.jenisKelamin); sv('pddk-tmplahir',p.tempatLahir||'');
   sv('pddk-tgllahir',p.tanggalLahir||''); selv('pddk-agama',p.agama); selv('pddk-kawin',p.statusKawin);
@@ -5285,16 +5651,13 @@ window.refreshHubKkOptions = () => {
   const anggotaKK = noKK ? S.penduduk.filter(p => p.noKK === noKK) : [];
   const hasKepala = anggotaKK.some(p => p.hubKK === 'Kepala Keluarga' && p.id !== editingId && isPddkAktif(p));
   const hasIstri  = anggotaKK.some(p => p.hubKK === 'Istri' && p.id !== editingId && isPddkAktif(p));
-  const base = [
-    {v:'Kepala Keluarga', lbl:'Kepala Keluarga', hide:hasKepala},
-    {v:'Istri', lbl:'Istri', hide:hasIstri},
-    {v:'Anak', lbl:'Anak'},
-    {v:'Orang Tua', lbl:'Orang Tua'},
-    {v:'Mertua', lbl:'Mertua'},
-    {v:'Cucu', lbl:'Cucu'},
-    {v:'Lainnya', lbl:'Lainnya'},
-  ];
+  // Daftar SDHK diambil dari filter SDHK di Data Penduduk (#pddk-f-sdhk) agar form selalu identik dengannya.
+  let sdhk = Array.from(document.querySelectorAll('#pddk-f-sdhk option')).filter(o => o.value).map(o => ({v:o.value, lbl:o.textContent.trim()}));
+  if(!sdhk.length) sdhk = ['Kepala Keluarga','Istri','Anak','Menantu','Cucu','Orang Tua','Mertua','Famili Lain','Pembantu Rumah Tangga','Penghuni Lain'].map(v => ({v, lbl:v}));
+  const base = sdhk.map(o => ({...o, hide:(o.v === 'Kepala Keluarga' && hasKepala) || (o.v === 'Istri' && hasIstri)}));
   sel.innerHTML = base.filter(o => !o.hide).map(o => `<option value="${o.v}">${o.lbl}</option>`).join('');
+  // Nilai lama di luar daftar SDHK (mis. "Lainnya") dipertahankan agar tidak berubah diam-diam saat data diedit
+  if(current && !sdhk.some(o => o.v === current)) sel.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(current)}">${escapeHtml(current)} (lama — pilih SDHK yang sesuai)</option>`);
   if(current && Array.from(sel.options).some(o => o.value === current)) {
     sel.value = current;
   }
@@ -7268,6 +7631,28 @@ const usiaSaatMatiThn = (tglLahir, tglMati) => {
  * canvasId: string
  * legId   : string|null — elemen untuk legend
  */
+/** Kurva halus monotone-cubic (Fritsch–Carlson): melewati setiap titik data tanpa overshoot,
+    sehingga garis tidak pernah menembus di bawah 0 atau melampaui nilai antar-titik. */
+function _curveThrough(ctx, pts) {
+  const n = pts.length;
+  if(n < 2) return;
+  if(n === 2) { ctx.lineTo(pts[1].x, pts[1].y); return; }
+  const dx = [], s = [];
+  for(let i = 0; i < n - 1; i++) { dx[i] = pts[i+1].x - pts[i].x; s[i] = (pts[i+1].y - pts[i].y) / dx[i]; }
+  const m = new Array(n);
+  m[0] = s[0]; m[n-1] = s[n-2];
+  for(let i = 1; i < n - 1; i++) m[i] = (s[i-1] * s[i] <= 0) ? 0 : (s[i-1] + s[i]) / 2;
+  for(let i = 0; i < n - 1; i++) {
+    if(s[i] === 0) { m[i] = 0; m[i+1] = 0; continue; }
+    const aa = m[i] / s[i], bb = m[i+1] / s[i], q = aa*aa + bb*bb;
+    if(q > 9) { const t = 3 / Math.sqrt(q); m[i] = t * aa * s[i]; m[i+1] = t * bb * s[i]; }
+  }
+  for(let i = 0; i < n - 1; i++) {
+    const k = dx[i] / 3;
+    ctx.bezierCurveTo(pts[i].x + k, pts[i].y + m[i]*k, pts[i+1].x - k, pts[i+1].y - m[i+1]*k, pts[i+1].x, pts[i+1].y);
+  }
+}
+
 function animLineChart(canvasId, labels, datasets, legId) {
   const canvas = document.getElementById(canvasId);
   if(!canvas) return;
@@ -7353,7 +7738,8 @@ function animLineChart(canvasId, labels, datasets, legId) {
       // Area fill with stronger gradient
       ctx.beginPath();
       ctx.moveTo(pts[0].x, padT + H);
-      pts.forEach(p => ctx.lineTo(p.x, p.y));
+      ctx.lineTo(pts[0].x, pts[0].y);
+      _curveThrough(ctx, pts);
       ctx.lineTo(pts[pts.length-1].x, padT + H);
       ctx.closePath();
       const grad = ctx.createLinearGradient(0, padT, 0, padT + H);
@@ -7369,7 +7755,7 @@ function animLineChart(canvasId, labels, datasets, legId) {
       ctx.lineWidth   = 6;
       ctx.lineJoin    = 'round';
       ctx.lineCap     = 'round';
-      pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+      ctx.moveTo(pts[0].x, pts[0].y); _curveThrough(ctx, pts);
       ctx.stroke();
 
       // Main line
@@ -7378,7 +7764,7 @@ function animLineChart(canvasId, labels, datasets, legId) {
       ctx.lineWidth   = 2.5;
       ctx.lineJoin    = 'round';
       ctx.lineCap     = 'round';
-      pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+      ctx.moveTo(pts[0].x, pts[0].y); _curveThrough(ctx, pts);
       ctx.stroke();
 
       // Dots with glow
@@ -7451,6 +7837,12 @@ function renderDashVitalChart() {
     ? buildVitalByMonth(new Date().getFullYear())
     : buildVitalByYear();
 
+  const segEl = document.querySelector('#c-vital-card .b-seg');
+  if(segEl) segEl.dataset.active = VITAL_PERIOD;
+  document.querySelectorAll('#c-vital-card .b-seg button').forEach(btn => {
+    const on = btn.dataset.p === VITAL_PERIOD;
+    btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on);
+  });
   if(titleEl) {
     titleEl.textContent = VITAL_PERIOD === 'bulanan'
       ? `Tren Kelahiran & Kematian per Bulan \u2014 ${new Date().getFullYear()}`
@@ -7513,7 +7905,7 @@ function renderDashVitalChart() {
     const mVal = data.mati[i]  || 0;
     const lH   = Math.round((lVal/maxVal)*chartH);
     const mH   = Math.round((mVal/maxVal)*chartH);
-    return `<div class="vital-col" style="position:relative">
+    return `<div class="vital-col" style="position:relative;--k:${i}">
       <div class="vital-tip">${lbl}<br>
         <span style="color:#34c759">▲ ${lVal} lahir</span><br>
         <span style="color:#ff6b6b">▼ ${mVal} meninggal</span>
@@ -7539,6 +7931,281 @@ function renderDashVitalChart() {
     bars.forEach(b => { b.style.height = b._targetH; });
   }));
 }
+
+/* Pembantu tanggal & tanda +/− dipakai kartu Total Penduduk, Jenis Kelamin, dan KK */
+function _parseYMD(s) { const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? new Date(+m[1], +m[2]-1, +m[3]) : null; }
+const _sg = n => n > 0 ? `+${n}` : (n < 0 ? `\u2212${-n}` : '0');
+
+/** Pindah Tahun ↔ Bulan: konten lama keluar, tinggi kartu beranimasi, konten baru masuk bertahap. */
+let _vitalBusy = false, _vitalPending = null;
+window.setVitalPeriod = (p) => {
+  if(_vitalBusy) { _vitalPending = p; return; }
+  if(VITAL_PERIOD === p) return;
+  const chart = document.getElementById('c-vital-chart'), titleEl = document.getElementById('c-vital-title');
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce || !chart || getComputedStyle(chart).display === 'none') { VITAL_PERIOD = p; renderDashVitalChart(); return; }
+  _vitalBusy = true;
+  const seg = document.querySelector('#c-vital-card .b-seg'); if(seg) seg.dataset.active = p;
+  document.querySelectorAll('#c-vital-card .b-seg button').forEach(b => { const on = b.dataset.p === p; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  const h0 = chart.offsetHeight;
+  chart.style.height = h0 + 'px'; chart.classList.add('vt-hold', 'vt-out');
+  if(titleEl) titleEl.classList.add('vt-title-out');
+  setTimeout(() => {
+    VITAL_PERIOD = p;
+    renderDashVitalChart();
+    chart.classList.remove('vt-out');
+    chart.style.height = 'auto'; const h1 = chart.offsetHeight;   // tinggi alami konten baru
+    chart.style.height = h0 + 'px'; void chart.offsetHeight;
+    chart.style.transition = 'height .6s cubic-bezier(.16,1,.3,1)';
+    chart.style.height = h1 + 'px';
+    chart.classList.add('vt-in');
+    if(titleEl) { titleEl.classList.remove('vt-title-out'); titleEl.classList.add('vt-title-in'); }
+    setTimeout(() => {
+      chart.style.height = ''; chart.style.transition = ''; chart.classList.remove('vt-hold', 'vt-in');
+      if(titleEl) titleEl.classList.remove('vt-title-in');
+      _vitalBusy = false;
+      const q = _vitalPending; _vitalPending = null;
+      if(q && q !== VITAL_PERIOD) window.setVitalPeriod(q);
+    }, 700);
+  }, 280);
+};
+
+/* ════════════════════════════════
+   PERTUMBUHAN BERSIH PENDUDUK PER BULAN (kartu Total Penduduk Aktif)
+   Kuantitas asli, bukan persentase. Bersih = lahir + pindah masuk − meninggal − pindah keluar,
+   dihitung dari tanggal kejadian sungguhan; kejadian bertanggal setelah hari ini tidak dihitung.
+════════════════════════════════ */
+const POP_N = 12, _MON = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Ags','Sep','Okt','Nov','Des'];
+function buildMonthlyNet(n = POP_N) {
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const months = Array.from({ length: n }, (_, i) => { const d = new Date(today.getFullYear(), today.getMonth() - (n - 1 - i), 1); return { y: d.getFullYear(), m: d.getMonth() }; });
+  const z = () => Array(n).fill(0), r = { months, lahir: z(), mati: z(), masuk: z(), keluar: z(), netL: z(), netP: z() }; const gq = x => x === 'P' ? 'netP' : (x === 'L' ? 'netL' : null);
+  const slot = s => { const d = _parseYMD(s); if(!d || d > today) return -1; const i = (d.getFullYear() - months[0].y) * 12 + d.getMonth() - months[0].m; return (i >= 0 && i < n) ? i : -1; };
+  S.kelahiran.forEach(k => { const i = slot(k.tanggalLahir); if(i < 0) return; r.lahir[i]++; const q = gq(k.jenisKelamin); if(q) r[q][i]++; });
+  S.kematian.forEach(k => { const i = slot(k.tanggalMeninggal); if(i < 0) return; r.mati[i]++; const q = gq(k.jenisKelamin); if(q) r[q][i]--; });
+  S.mobilitas.forEach(k => { const i = slot(k.tanggalPindah); if(i < 0) return; const ms = k.jenis === 'masuk'; (ms ? r.masuk : r.keluar)[i]++; const q = gq(k.jenisKelamin); if(q) r[q][i] += ms ? 1 : -1; });
+  r.net = r.lahir.map((v, i) => v + r.masuk[i] - r.mati[i] - r.keluar[i]);
+  return r;
+}
+let _popDone = false, _popRO = null, _popW = 0, _popRAF = 0, _popBack = 0;
+window.renderPopGrowth = () => {
+  const box = document.getElementById('pop-chart'); if(!box) return;
+  const n = POP_N, L = n - 1, d = buildMonthlyNet(n), v = d.net, sum = v.reduce((a, b) => a + b, 0);
+  const sgn = x => x > 0 ? 'up' : x < 0 ? 'dn' : 'eq';
+  document.getElementById('pop-chip').className = 'pop-chip ' + sgn(sum);
+  document.getElementById('pop-chip').innerHTML = `<span class="pop-arrow" aria-hidden="true">${sum > 0 ? '▲' : sum < 0 ? '▼' : '='}</span><b>${_sg(sum)}</b><span class="pop-chip-sub">Pertumbuhan bersih penduduk</span>`;
+  document.getElementById('pop-sub').innerHTML = `<b class="${sgn(v[L])}">${_sg(v[L])}</b> bulan ini<i class="pop-sep" aria-hidden="true"></i><span>bulan lalu <b class="${sgn(v[L-1])}">${_sg(v[L-1])}</b></span>`;
+  box.setAttribute('aria-label', `Pertumbuhan bersih penduduk per bulan selama ${n} bulan terakhir: total ${_sg(sum)}, bulan ini ${_sg(v[L])}. Gunakan panah kiri dan kanan untuk melihat tiap bulan.`);
+  if(!_popRO && window.ResizeObserver) { _popRO = new ResizeObserver(() => { if(Math.abs(box.clientWidth - _popW) > 2) renderPopGrowth(); }); _popRO.observe(box); }
+  const W = Math.round(box.clientWidth); if(W < 80) return;       // dashboard belum tampil; observer memanggil ulang
+  _popW = W; cancelAnimationFrame(_popRAF); clearTimeout(_popBack);
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const H = 122, padX = 8, padT = 54, padB = 10, f = q => q.toFixed(1);
+  let lo = Math.min(0, ...v), hi = Math.max(0, ...v); if(hi - lo < 2) { hi += 1; lo -= 1; }
+  const sp = hi - lo; lo -= sp * .08; hi += sp * .08;
+  const X = i => padX + i / (n - 1) * (W - 2 * padX), Y = q => padT + (1 - (q - lo) / (hi - lo)) * (H - padT - padB), zy = Y(0);
+  const pts = v.map((q, i) => ({ x: X(i), y: Y(q) })), parts = [`M${f(pts[0].x)} ${f(pts[0].y)}`];
+  _curveThrough({ lineTo: (a, b) => parts.push(`L${f(a)} ${f(b)}`), bezierCurveTo: (a, b, c, e, g, k) => parts.push(`C${[a,b,c,e,g,k].map(f).join(' ')}`) }, pts);
+  const line = parts.join(' '), area = `${line} L${f(pts[L].x)} ${f(zy)} L${f(pts[0].x)} ${f(zy)}Z`, zr = Math.min(1, Math.max(0, zy / H));
+  const st = (c, o) => `<stop offset="${o[0]}" style="stop-color:var(--pop-${c});stop-opacity:${o[1]}"/>`;
+  box.classList.toggle('is-static', _popDone);
+  box.innerHTML = `<svg class="pop-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+    <defs>
+      <linearGradient id="popFU" gradientUnits="userSpaceOnUse" x1="0" y1="${padT}" x2="0" y2="${f(zy)}">${st('up',[0,.34])}${st('up',[1,0])}</linearGradient>
+      <linearGradient id="popFD" gradientUnits="userSpaceOnUse" x1="0" y1="${f(zy)}" x2="0" y2="${H - padB}">${st('dn',[0,0])}${st('dn',[1,.3])}</linearGradient>
+      <linearGradient id="popLG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${H}">${st('up',[0,1])}${st('up',[zr.toFixed(3),1])}${st('dn',[zr.toFixed(3),1])}${st('dn',[1,1])}</linearGradient>
+      <clipPath id="popCU"><rect x="0" y="0" width="${W}" height="${f(zy)}"/></clipPath><clipPath id="popCD"><rect x="0" y="${f(zy)}" width="${W}" height="${f(H - zy)}"/></clipPath>
+    </defs>
+    <line class="pop-zero" x1="${padX}" x2="${W - padX}" y1="${f(zy)}" y2="${f(zy)}"/>
+    <path class="pop-area" d="${area}" clip-path="url(#popCU)" fill="url(#popFU)"/><path class="pop-area" d="${area}" clip-path="url(#popCD)" fill="url(#popFD)"/>
+    <path class="pop-line" id="pop-line" pathLength="1" d="${line}" stroke="url(#popLG)"/><path class="pop-spark" pathLength="1" d="${line}"/>
+    <g transform="translate(${f(pts[L].x)} ${f(pts[L].y)})"><circle class="pop-halo ${sgn(v[L])}" r="5"/><circle class="pop-halo h2 ${sgn(v[L])}" r="5"/></g>
+    <line class="pop-cross" id="pop-cross" x1="0" x2="0" y1="${padT - 4}" y2="${H - padB}"/><circle class="pop-act" id="pop-act" cx="0" cy="0" r="5"/>
+  </svg>
+  <div class="pop-tip" id="pop-tip" aria-live="off"></div>
+  <div class="pop-axis" aria-hidden="true"><span>${_MON[d.months[0].m]} ${d.months[0].y}</span><span>${_MON[d.months[L].m]} ${d.months[L].y}</span></div>`;
+  const lineEl = box.querySelector('#pop-line'), cross = box.querySelector('#pop-cross'), act = box.querySelector('#pop-act'), tip = box.querySelector('#pop-tip'), areas = box.querySelectorAll('.pop-area');
+  let cur = -1;
+  const show = (i, px, py) => {
+    if(i !== cur) {
+      cur = i; const m = d.months[i];
+      tip.innerHTML = `<div class="pop-tip-h"><span>${_MON[m.m]} ${m.y}</span><b class="${sgn(v[i])}">${_sg(v[i])}</b></div><div class="pop-tip-b">Lahir <b>${d.lahir[i]}</b> · Masuk <b>${d.masuk[i]}</b> · Meninggal <b>${d.mati[i]}</b> · Keluar <b>${d.keluar[i]}</b></div>`;
+      act.setAttribute('class', 'pop-act ' + sgn(v[i]));
+    }
+    const x = px ?? pts[i].x, y = py ?? pts[i].y, tw = tip.offsetWidth;
+    cross.style.transform = `translateX(${f(x)}px)`; act.style.transform = `translate(${f(x)}px,${f(y)}px)`;
+    tip.style.transform = `translateX(${f(Math.max(0, Math.min(W - tw, x - tw / 2)))}px)`;
+  };
+  const idxAt = cx => Math.max(0, Math.min(L, Math.round((cx - box.getBoundingClientRect().left - padX) / (W - 2 * padX) * L)));
+  const finish = () => { cancelAnimationFrame(_popRAF); box.classList.remove('is-intro'); lineEl.style.strokeDashoffset = ''; areas.forEach(a => a.style.opacity = ''); _popDone = true; box.classList.add('is-static'); if(!reduce) box.classList.add('is-live'); show(L); };
+  box.onpointermove = e => { if(box.classList.contains('is-intro')) finish(); clearTimeout(_popBack); show(idxAt(e.clientX)); };
+  box.onpointerleave = () => { clearTimeout(_popBack); _popBack = setTimeout(() => show(L), 900); };
+  box.onkeydown = e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if(e.key === 'Home') show(0); else if(e.key === 'End') show(L); else if(k) { if(box.classList.contains('is-intro')) finish(); show(Math.max(0, Math.min(L, (cur < 0 ? L : cur) + k))); } else return; e.preventDefault(); };
+  box.onfocus = () => tip.setAttribute('aria-live', 'polite'); box.onblur = () => tip.setAttribute('aria-live', 'off');
+  if(_popDone || reduce) { _popDone = true; box.classList.remove('is-intro'); if(!reduce) box.classList.add('is-live'); show(L); return; }
+  // Intro: garis tergambar & penanda menyusuri bulan demi bulan, lalu berhenti di bulan ini
+  box.classList.add('is-intro'); const total = lineEl.getTotalLength(), t0 = performance.now(), DUR = 1700;
+  show(0, pts[0].x, pts[0].y);
+  const step = now => {
+    const t = Math.min(1, (now - t0) / DUR), p = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, pt = lineEl.getPointAtLength(total * p);
+    lineEl.style.strokeDashoffset = 1 - p; areas.forEach(a => a.style.opacity = Math.min(1, p * p * 1.4));
+    show(idxAt(box.getBoundingClientRect().left + pt.x), pt.x, pt.y);
+    if(t < 1) _popRAF = requestAnimationFrame(step); else finish();
+  };
+  _popRAF = requestAnimationFrame(step);
+};
+
+/* ── Kartu Keluarga: perubahan jumlah KK bulan ini, hanya dari pencatatan Mobilitas & Kematian ──
+   + : Pindah Masuk dengan alasan "Pembuatan KK Baru" (satu No. KK dihitung satu kali, berapa pun anggotanya).
+   − : KK yang anggota aktif terakhirnya Pindah Keluar / Meninggal pada bulan ini dan kini tak punya anggota aktif.
+   Tidak dihitung: KK yang dibuat/dihapus langsung lewat menu Kartu Keluarga. */
+function kkChangeMonth() {
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), y = today.getFullYear(), m = today.getMonth();
+  const inMonth = d => !!d && d <= today && d.getFullYear() === y && d.getMonth() === m;
+  const baru = new Set();
+  S.mobilitas.forEach(k => { if(k.jenis === 'masuk' && k.alasanMasuk === 'Pembuatan KK Baru' && k.kkTarget && inMonth(_parseYMD(k.tanggalPindah))) baru.add(k.kkTarget); });
+  const lastExit = {};
+  const note = (noKK, s) => { const d = _parseYMD(s); if(!noKK || !d || d > today) return; if(!lastExit[noKK] || d > lastExit[noKK]) lastExit[noKK] = d; };
+  S.mobilitas.forEach(k => { if(k.jenis === 'keluar') note(k.noKKLama, k.tanggalPindah); });
+  S.kematian.forEach(k => note(k.noKK, k.tanggalMeninggal));
+  let hilang = 0;
+  Object.keys(lastExit).forEach(no => { if(inMonth(lastExit[no]) && S.penduduk.some(p => p.noKK === no) && !kkHasActiveMember(no)) hilang++; });
+  return { baru: baru.size, hilang, net: baru.size - hilang, label: `${_MON[m]} ${y}` };
+}
+function kkGrowth() {
+  const c = kkChangeMonth(), cls = c.net > 0 ? 'up' : c.net < 0 ? 'dn' : 'eq';
+  const tip = `Perubahan jumlah KK bulan ini (${c.label}) berdasarkan catatan Mobilitas dan Kematian: +${c.baru} KK baru lewat pindah masuk, −${c.hilang} KK yang seluruh anggotanya pindah keluar atau meninggal. KK yang dibuat atau dihapus langsung di menu Kartu Keluarga tidak dihitung.`;
+  return { chip: `<div class="pop-chip ${cls}" title="${tip}" aria-label="${tip}"><span class="pop-arrow" aria-hidden="true">${c.net > 0 ? '▲' : c.net < 0 ? '▼' : '='}</span><b>${_sg(c.net)}</b><span class="pop-chip-sub">1 bulan terakhir</span></div>`, sub: '' };
+}
+function eventMonthChip(records, dateField, label, tone) {
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const periodStart = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 29);
+  const periodEnd = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+  const count = records.filter(record => {
+    const date = _parseYMD(record[dateField]);
+    return date && date >= periodStart && date < periodEnd;
+  }).length;
+  const cls = count ? tone : 'eq', marker = count ? '+' : '';
+  const tip = `${label} dalam 30 hari terakhir hingga hari ini: ${count}.`;
+  return `<div class="pop-chip ${cls}" title="${tip}" aria-label="${tip}"><span class="pop-arrow" aria-hidden="true">${marker}</span><b>${count}</b><span class="pop-chip-sub">30 hari terakhir</span></div>`;
+}
+
+/* ════════════════════════════════
+   JENIS KELAMIN — ikon laki-laki / perempuan dengan isi cair setinggi proporsinya.
+   Chip = pertumbuhan bersih bulan ini per jenis kelamin (kuantitas, bukan persen).
+════════════════════════════════ */
+let _gd = { lk: 0, pr: 0, tot: 0 }, _gdIO = null, _gdReady = false;
+function _gdCount(el, to, fmt) {
+  const from = parseFloat(el.dataset.v || '0'); el.dataset.v = to;
+  cancelAnimationFrame(+el.dataset.raf || 0);
+  if(from === to || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { el.textContent = fmt(to); return; }
+  const t0 = performance.now(), D = 900;
+  const tick = now => { const p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(from + (to - from) * e); if(p < 1) el.dataset.raf = requestAnimationFrame(tick); };
+  el.dataset.raf = requestAnimationFrame(tick);
+}
+
+/** Kecilkan font angka bila teks (mis. "51.2%") lebih lebar dari kolomnya, agar tak melewati kartu / garis tengah. */
+function _gdFit(el, text) {
+  const info = el.parentElement, col = info.parentElement;
+  const stacked = getComputedStyle(col).flexDirection === 'column';
+  const avail = (stacked ? col.clientWidth - 22 : info.clientWidth) - 1;
+  if(avail <= 0) return;
+  const prev = el.textContent, ps = el.style.cssText;       // ukur dengan offsetWidth: tidak terpengaruh skala animasi masuk
+  el.style.fontSize = ''; el.style.display = 'inline-block'; el.style.width = 'max-content'; el.textContent = text;
+  const base = parseFloat(getComputedStyle(el).fontSize), w = el.offsetWidth;
+  el.style.cssText = ps; el.textContent = prev;
+  el.style.fontSize = (w > avail ? Math.max(14, Math.floor(base * avail / w * 2) / 2) : base) + 'px';
+}
+let _gdRO = null;
+function _gdFitAll() { ['m', 'f'].forEach(k => { const el = document.getElementById(`gd-${k}-num`); if(el && el.dataset.final) _gdFit(el, el.dataset.final); }); }
+window.renderGenderIcons = (lk, pr, tot) => {
+  if(lk !== undefined) _gd = { lk, pr, tot };
+  const card = document.getElementById('card-gender'); if(!card) return;
+  if(!_gdReady) {                      // tunggu kartu benar-benar terlihat agar animasi isi-naik tampil
+    if(card.offsetParent === null || !window.IntersectionObserver) { if(card.offsetParent !== null) _gdReady = true; }
+    if(!_gdReady) { if(!_gdIO && window.IntersectionObserver) { _gdIO = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)) { _gdReady = true; _gdIO.disconnect(); renderGenderIcons(); } }); _gdIO.observe(card); } return; }
+  }
+  if(!_gdRO && window.ResizeObserver) { _gdRO = new ResizeObserver(_gdFitAll); _gdRO.observe(card); if(document.fonts && document.fonts.ready) document.fonts.ready.then(_gdFitAll); }
+  const T = _gd.tot || (_gd.lk + _gd.pr), pctMode = CHART_MODES['c-gender'] === 'percentage';
+  const d = buildMonthlyNet(), L = POP_N - 1, sgn = x => x > 0 ? 'up' : x < 0 ? 'dn' : 'eq';
+  [['m', _gd.lk, d.netL[L], 'Laki-laki'], ['f', _gd.pr, d.netP[L], 'Perempuan']].forEach(([k, n, net, lbl]) => {
+    const col = document.getElementById('gd-' + k), share = T ? n / T : 0;
+    col.querySelector('.gd-liquid').style.setProperty('--lvl', (n > 0 ? Math.max(share, .05) : 0).toFixed(3));
+    const numEl = document.getElementById(`gd-${k}-num`), finalTxt = pctMode ? (share * 100).toFixed(1) + '%' : String(n);
+    numEl.dataset.final = finalTxt; _gdFit(numEl, finalTxt);
+    _gdCount(numEl, pctMode ? share * 100 : n, pctMode ? v => v.toFixed(1) + '%' : v => String(Math.round(v)));
+    const chip = document.getElementById(`gd-${k}-chip`);
+    chip.className = 'pop-chip sm ' + sgn(net);
+    chip.innerHTML = `<span class="pop-arrow" aria-hidden="true">${net > 0 ? '▲' : net < 0 ? '▼' : '='}</span><b>${_sg(net)}</b>`;
+    chip.setAttribute('title', `Pertumbuhan bersih ${lbl.toLowerCase()} bulan ini: ${_sg(net)} (lahir + masuk − meninggal − keluar)`);
+    chip.setAttribute('aria-label', `${lbl} bulan ini ${_sg(net)}`);
+  });
+};
+
+/* ════════════════════════════════
+   STATUS PERKAWINAN — 4 tile bento dalam satu kartu.
+   Persentase = nilai / jumlah keempat kategori (sama dengan donat sebelumnya).
+════════════════════════════════ */
+const KS_LBL = ['Belum Kawin', 'Kawin', 'Cerai Hidup', 'Cerai Mati'];
+let _ks = [0, 0, 0, 0], _ksReady = false, _ksIO = null, _ksRO = null;
+function _ksFit(el, text) {
+  const tile = el.parentElement, cs = getComputedStyle(tile);
+  const avail = tile.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 1;
+  if(avail <= 0) return;
+  const prev = el.textContent, ps = el.style.cssText;       // ukur dengan offsetWidth: tidak terpengaruh skala animasi masuk
+  el.style.fontSize = ''; el.style.display = 'inline-block'; el.style.width = 'max-content'; el.textContent = text;
+  const base = parseFloat(getComputedStyle(el).fontSize), w = el.offsetWidth;
+  el.style.cssText = ps; el.textContent = prev;
+  el.style.fontSize = (w > avail ? Math.max(14, Math.floor(base * avail / w * 2) / 2) : base) + 'px';
+}
+function _ksFitAll() { for(let i = 0; i < 4; i++) { const el = document.getElementById(`ks-${i}-num`); if(el && el.dataset.final) _ksFit(el, el.dataset.final); } }
+window.renderKawinTiles = (vals) => {
+  if(vals) _ks = vals.slice();
+  const card = document.getElementById('card-kawin'), grid = document.getElementById('c-kawin'); if(!card || !grid) return;
+  if(!_ksReady) {            // tunggu kartu terlihat supaya animasi masuk benar-benar tampil
+    if(card.offsetParent !== null || !window.IntersectionObserver) _ksReady = true;
+    else { if(!_ksIO) { _ksIO = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)) { _ksReady = true; _ksIO.disconnect(); renderKawinTiles(); } }); _ksIO.observe(card); } return; }
+  }
+  if(grid.classList.contains('is-pre')) { grid.classList.remove('is-pre'); grid.classList.add('is-in'); }
+  if(!_ksRO && window.ResizeObserver) { _ksRO = new ResizeObserver(_ksFitAll); _ksRO.observe(card); if(document.fonts && document.fonts.ready) document.fonts.ready.then(_ksFitAll); }
+  const sum = _ks.reduce((a, b) => a + b, 0), pct = CHART_MODES['c-kawin'] === 'percentage';
+  _ks.forEach((n, i) => {
+    const el = document.getElementById(`ks-${i}-num`), share = sum ? n / sum : 0, txt = pct ? (share * 100).toFixed(1) + '%' : String(n);
+    el.dataset.final = txt; _ksFit(el, txt);
+    _gdCount(el, pct ? share * 100 : n, pct ? v => v.toFixed(1) + '%' : v => String(Math.round(v)));
+    el.parentElement.setAttribute('aria-label', `${KS_LBL[i]}: ${txt}`);
+  });
+};
+
+/* ════════════════════════════════
+   MOBILITAS — jumlah pindah masuk (▲ hijau) dan pindah keluar (▼ merah).
+════════════════════════════════ */
+let _mb = { masuk: 0, keluar: 0 }, _mbReady = false, _mbIO = null, _mbRO = null;
+function _mbFit(el, text) {
+  const avail = el.clientWidth - 1; if(avail <= 0) return;
+  const prev = el.textContent, ps = el.style.cssText;       // ukur dengan offsetWidth: tidak terpengaruh skala animasi masuk
+  el.style.fontSize = ''; el.style.display = 'inline-block'; el.style.width = 'max-content'; el.textContent = text;
+  const base = parseFloat(getComputedStyle(el).fontSize), w = el.offsetWidth;
+  el.style.cssText = ps; el.textContent = prev;
+  el.style.fontSize = (w > avail ? Math.max(13, Math.floor(base * avail / w * 2) / 2) : base) + 'px';
+}
+function _mbFitAll() { ['in', 'out'].forEach(k => { const el = document.getElementById(`mb-${k}-num`); if(el && el.dataset.final) _mbFit(el, el.dataset.final); }); }
+window.renderMobTiles = (masuk, keluar) => {
+  if(masuk !== undefined) _mb = { masuk, keluar };
+  const card = document.getElementById('card-mob'), grid = document.getElementById('c-mob'); if(!card || !grid) return;
+  if(!_mbReady) {            // tunggu kartu terlihat supaya animasi masuk benar-benar tampil
+    if(card.offsetParent !== null || !window.IntersectionObserver) _mbReady = true;
+    else { if(!_mbIO) { _mbIO = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)) { _mbReady = true; _mbIO.disconnect(); renderMobTiles(); } }); _mbIO.observe(card); } return; }
+  }
+  if(grid.classList.contains('is-pre')) { grid.classList.remove('is-pre'); grid.classList.add('is-in'); setTimeout(() => { grid.classList.remove('is-in'); grid.classList.add('is-set'); }, 1300); }
+  if(!_mbRO && window.ResizeObserver) { _mbRO = new ResizeObserver(_mbFitAll); _mbRO.observe(card); if(document.fonts && document.fonts.ready) document.fonts.ready.then(_mbFitAll); }
+  [['in', _mb.masuk, 'masuk'], ['out', _mb.keluar, 'keluar']].forEach(([k, n, lbl]) => {
+    const el = document.getElementById(`mb-${k}-num`), txt = String(n);
+    el.dataset.final = txt; _mbFit(el, txt);
+    _gdCount(el, n, v => String(Math.round(v)));
+    el.closest('.mb-tile').setAttribute('aria-label', `Pindah ${lbl}: ${txt}`);
+  });
+};
 
 /** Toggle kartu Tren antara tampilan per tahun ↔ per bulan */
 window.toggleVitalPeriod = (cardEl) => {
