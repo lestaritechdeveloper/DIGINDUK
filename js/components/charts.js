@@ -282,7 +282,7 @@ export function animAgeHistogram(containerId, items) {
 }
 window.animAgeHistogram = animAgeHistogram;
 
-export function animEducationHistogram(containerId, items) {
+export function animAgeHistogram(containerId, items) {
   const el = document.getElementById(containerId); if(!el) return;
   if(!items || items.length === 0) {
     el.innerHTML = '<div class="empty" style="padding:16px"><div class="empty-sub">Belum ada data</div></div>';
