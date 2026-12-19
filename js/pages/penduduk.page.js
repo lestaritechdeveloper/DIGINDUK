@@ -591,11 +591,30 @@ export function buildPddkDetailBody(p, opts = {}) {
   const a = p.tanggalLahir ? Math.floor((new Date()-new Date(p.tanggalLahir))/31557600000) : '-';
   const sts = p.statusPenduduk || 'Aktif';
   const stsCls = sts === 'Aktif' ? 'badge-green' : 'badge-red';
+  const gender = p.jenisKelamin === 'L'
+    ? {cls:'pd-m',label:'Laki-laki',ty:3.2,body:'<circle cx="10" cy="14" r="5"/><path d="M19 5l-5.5 5.5M19 5h-5M19 5v5"/>'}
+    : {cls:'pd-f',label:'Perempuan',ty:.8,body:'<circle cx="12" cy="9" r="5"/><line x1="12" y1="14" x2="12" y2="22"/><line x1="9" y1="19" x2="15" y2="19"/>'};
   const header = showHeader ? `
-    <div style="text-align:center;margin-bottom:14px">
-      <div style="width:52px;height:52px;border-radius:50%;background:${p.jenisKelamin==='L'?'var(--blue-xs)':'var(--purple-xs)'};display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 8px">${p.jenisKelamin==='L'?'👨':'👩'}</div>
-      <div style="font-size:16px;font-weight:900">${withCopy(`<span>${escapeHtml(p.namaLengkap||'')}</span>`, p.namaLengkap)}</div>
-      <div style="font-size:14.85px;font-weight: 500;color:var(--text3);font-family:'DM Mono',monospace">${withCopy(`<span>${escapeHtml(p.nik||'')}</span>`, p.nik)}</div>
+    <div class="pd-hero ${gender.cls}">
+      <svg class="pd-hero-ic" viewBox="0 0 64 64" role="img" aria-label="${gender.label}">
+        <defs>
+          <linearGradient id="pd-hero-g" gradientUnits="userSpaceOnUse" x1="3" y1="3" x2="21" y2="21">
+            <stop offset="0" style="stop-color:var(--g1);stop-opacity:1"/>
+            <stop offset=".6" style="stop-color:var(--g2);stop-opacity:.62"/>
+            <stop offset="1" style="stop-color:var(--g2);stop-opacity:.2"/>
+          </linearGradient>
+          <radialGradient id="pd-hero-h" cx=".5" cy=".5" r=".5">
+            <stop offset="0" style="stop-color:var(--g1);stop-opacity:.16"/>
+            <stop offset="1" style="stop-color:var(--g1);stop-opacity:0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="32" cy="32" r="31" fill="url(#pd-hero-h)"/>
+        <g transform="translate(3.2 ${gender.ty}) scale(2.4)" fill="none" stroke="url(#pd-hero-g)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${gender.body}</g>
+      </svg>
+      <div class="pd-hero-info">
+        <div class="pd-hero-name">${withCopy(`<span>${escapeHtml(p.namaLengkap||'')}</span>`, p.namaLengkap)}</div>
+        <div class="pd-hero-nik">${withCopy(`<span>${escapeHtml(p.nik||'')}</span>`, p.nik)}</div>
+      </div>
     </div>` : '';
   return `${header}
     ${dr('Jenis Kelamin',p.jenisKelamin==='L'?'Laki-laki':'Perempuan')}
