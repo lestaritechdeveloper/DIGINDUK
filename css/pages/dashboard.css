@@ -17,6 +17,11 @@
 @supports(bottom:env(safe-area-inset-bottom)){
   .dfab-wrap{bottom:calc(24px + env(safe-area-inset-bottom));}
 }
+@media(max-width:1180px){
+  .dfab-wrap{
+    bottom:calc(84px + 14px + env(safe-area-inset-bottom));
+  }
+}
 .dfab-main{
   position:relative;z-index:2;
   width:56px;height:56px;border-radius:50%;flex-shrink:0;
