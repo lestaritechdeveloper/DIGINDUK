@@ -147,10 +147,23 @@ export const detailKK = (id) => {
         </table>
       </div>`;
   document.getElementById('md-detail-body').innerHTML = `
-    <div style="text-align:center;margin-bottom:14px">
-      <div style="width:52px;height:52px;border-radius:50%;background:var(--indigo-xs);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 8px">🏠</div>
-      <div style="font-size:16px;font-weight:900">${getKepalaDisplay(k)}</div>
-      <div style="font-size:14px;font-weight:500;color:var(--text3);font-family:'DM Mono',monospace">${withCopy(`<span>${escapeHtml(k.noKK||'-')}</span>`, k.noKK)}</div>
+    <div class="kk-hero">
+      <svg class="kk-hero-ic" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="kk-hero-g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" style="stop-color:var(--indigo);stop-opacity:1"/>
+            <stop offset=".55" style="stop-color:var(--indigo);stop-opacity:.5"/>
+            <stop offset="1" style="stop-color:var(--indigo);stop-opacity:.12"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 8L55 28V52a4 4 0 01-4 4H13a4 4 0 01-4-4V28Z" fill="url(#kk-hero-g)" stroke="url(#kk-hero-g)" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="32" cy="27" r="3.4" fill="var(--bg2)" opacity=".9"/>
+        <rect x="26" y="38" width="12" height="20" rx="3" fill="var(--bg2)"/>
+      </svg>
+      <div class="kk-hero-info">
+        <div class="kk-hero-no">${withCopy(`<span>${escapeHtml(k.noKK||'-')}</span>`, k.noKK)}</div>
+        <div class="kk-hero-name">${getKepalaDisplay(k)}</div>
+      </div>
     </div>
     ${dr('Status', `<span class="badge ${k.status==='Aktif'?'badge-green':'badge-gray'}">${k.status||'-'}</span>`)}
     ${dr('Alamat', escapeHtml(k.alamat||'-'))}
