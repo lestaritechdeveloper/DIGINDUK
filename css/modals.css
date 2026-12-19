@@ -1,0 +1,87 @@
+/* === MODALS: Base modal styles === */
+.mo{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.55);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;
+  opacity:0;pointer-events:none;
+  transition:opacity .25s ease;
+  padding-bottom:max(16px,env(safe-area-inset-bottom));
+  will-change:opacity;
+}
+.mo.open{opacity:1;pointer-events:all}
+.md{
+  background:var(--bg2);border-radius:var(--r);box-shadow:var(--sh2);
+  width:100%;max-width:540px;
+  max-height:90vh;max-height:90dvh;
+  overflow-y:auto;
+  border:1px solid var(--bg3);
+  transform:translate3d(0,20px,0) scale(.98);
+  transition:transform .3s cubic-bezier(.4,0,.2,1);
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  will-change:transform;
+}
+.mo.open .md{transform:translate3d(0,0,0)}
+.md-head{
+  padding:15px 16px 11px;border-bottom:1px solid var(--bg3);
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;background:var(--bg2);z-index:1;
+}
+.md-title{font-size:14px;font-weight:900;color:var(--text)}
+.md-x{
+  background:var(--bg3);border:none;
+  /* 36px touch target */
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  color:var(--text3);font-size:14px;
+  transition:background .12s ease;
+  touch-action:manipulation;
+  flex-shrink:0;
+}
+.md-x:active{background:var(--red-xs);color:var(--red)}
+@media(hover:hover){.md-x:hover{background:var(--red-xs);color:var(--red)}}
+.md-body{padding:16px}
+.md-foot{
+  padding:11px 16px;border-top:1px solid var(--bg3);
+  display:flex;justify-content:flex-end;gap:8px;
+  position:sticky;bottom:0;background:var(--bg2);
+  padding-bottom:max(11px,env(safe-area-inset-bottom));
+}
+
+/* TOAST */
+
+/* === MODALS: Mobile Bottom Sheet & Responsive Dialogs === */
+
+@media(max-width:480px){
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .tb-search{display:none}
+  .tb-logout{width:36px;height:36px}
+  #content{
+    padding:12px;
+    padding-bottom:calc(70px + env(safe-area-inset-bottom));
+    overflow-x:hidden;
+  }
+  /* Full-screen bottom sheet modal on mobile */
+  .mo{
+    padding:0;
+    align-items:flex-end;
+    /* Remove backdrop-filter on small mobile — too heavy */
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+    background:rgba(0,0,0,.5);
+  }
+  .md{
+    max-width:100%;
+    border-radius:20px 20px 0 0;
+    max-height:92dvh;
+    /* Add bottom safe area padding */
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .md-foot{
+    padding-bottom:max(12px,env(safe-area-inset-bottom));
+  }
+  /* Stack filters in 2 columns (not 1) on small mobile — saves vertical space */
+  .filters{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .filters .fc{min-width:140px}
+  .filters .fsel{min-width:120px}
+}
