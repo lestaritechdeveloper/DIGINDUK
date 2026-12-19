@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="DigiNduk"/>
 <link rel="manifest" href="manifest.webmanifest"/>
-<link rel="apple-touch-icon" href="assets/icon-192.png"/>
+<link rel="apple-touch-icon" href="favicon.svg"/>
 <meta name="theme-color" content="#007aff" media="(prefers-color-scheme: light)"/>
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)"/>
 <meta name="description" content="DigiNduk — Sistem Informasi Kependudukan Desa. Kelola data penduduk, kartu keluarga, dan peristiwa kependudukan secara digital."/>
@@ -1312,8 +1312,18 @@
 <!-- DETAIL MODAL (Penduduk / Kelahiran / Kematian / Sementara / Mobilitas) -->
 <div class="mo" id="md-detail">
   <div class="md" id="md-detail-box" style="max-width:460px">
-    <div class="md-head"><div class="md-title" id="md-detail-title">Detail</div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px"><button class="md-x" onclick="closeMd('md-detail')">✕</button><div id="md-detail-tag"></div></div></div>
+    <div class="md-head">
+      <div class="dn-titlebox">
+        <button type="button" class="dn-back" id="md-detail-back" hidden aria-label="Kembali" onclick="detailNavBack()">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="md-title" id="md-detail-title">Detail</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px"><button class="md-x" onclick="closeMd('md-detail')">✕</button><div id="md-detail-tag"></div></div>
+      <nav class="dn-crumbs" id="md-detail-nav" aria-label="Riwayat detail yang dibuka" hidden></nav>
+    </div>
     <div class="md-body" id="md-detail-body"></div>
+    <div class="md-foot" id="md-detail-foot" hidden></div>
   </div>
 </div>
 
