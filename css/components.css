@@ -58,6 +58,9 @@
 @supports(bottom:env(safe-area-inset-bottom)){
   .fab{bottom:calc(24px + env(safe-area-inset-bottom));}
 }
+@media(max-width:1180px){
+  .fab{bottom:calc(84px + 14px + env(safe-area-inset-bottom));}
+}
 /* Hide label text on FAB by default — icon-only is the convention;
    label appears only via title tooltip on hover (desktop) */
 .fab-label{
