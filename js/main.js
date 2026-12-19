@@ -33,6 +33,7 @@ import * as lahirPage from './pages/kelahiran.page.js';
 import * as matiPage from './pages/kematian.page.js';
 import * as mobPage from './pages/mobilitas.page.js';
 import * as usersPage from './pages/users.page.js';
+import { initDetailStack } from './components/detail-stack.js';
 
 /* ── Bind all public methods to window for inline HTML attributes ── */
 const moduleMap = [
@@ -48,6 +49,7 @@ moduleMap.forEach(mod => {
     }
   });
 });
+initDetailStack();
 
 // Explicit key assignments
 window.S = store.S;
