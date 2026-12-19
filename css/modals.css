@@ -49,6 +49,32 @@
   padding-bottom:max(11px,env(safe-area-inset-bottom));
 }
 
+/* Detail modal navigation stack */
+#md-detail-box{transition:transform .3s cubic-bezier(.4,0,.2,1),max-width .25s ease}
+#md-detail .md-head{flex-wrap:wrap;row-gap:0}
+.dn-titlebox{display:flex;align-items:center;gap:9px;min-width:0}
+.dn-back{width:32px;height:32px;flex:0 0 32px;border:none;border-radius:50%;background:var(--blue-xs);color:var(--blue);display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;transition:background .12s ease,transform .12s ease}
+.dn-back[hidden]{display:none}
+.dn-back svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.dn-back:active{transform:scale(.92)}
+@media(hover:hover){.dn-back:hover{background:var(--blue);color:#fff}}
+.dn-crumbs{flex:0 0 100%;display:flex;align-items:center;gap:4px;margin-top:10px;padding-bottom:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dn-crumbs[hidden]{display:none}
+.dn-crumbs::-webkit-scrollbar{display:none}
+.dn-sep{width:12px;height:12px;flex:0 0 12px;stroke:var(--text4);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.dn-chip{flex:0 0 auto;max-width:176px;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:none;border-radius:99px;font:inherit;font-size:12px;font-weight:700;white-space:nowrap;touch-action:manipulation;background:var(--bg3);color:var(--text2);cursor:pointer;overflow:hidden;text-overflow:ellipsis}
+.dn-chip b{font-size:9px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);flex:0 0 auto}
+button.dn-chip{transition:background .12s ease,color .12s ease}
+@media(hover:hover){button.dn-chip:hover{background:var(--blue-xs);color:var(--blue)}}
+.dn-chip.dn-cur{background:var(--blue-xs);color:var(--blue);cursor:default;font-weight:900}
+.dn-chip.dn-cur b{color:inherit;opacity:.7}
+#md-detail-foot[hidden]{display:none}
+#md-detail-foot{align-items:center}
+.dn-note{font-size:12px;color:var(--text3);line-height:1.35}
+.dn-foot-note{margin-right:auto}
+.dn-edit svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-right:6px;vertical-align:-2px}
+.mo.open.dn-under{opacity:0;pointer-events:none;transition:none}
+
 /* TOAST */
 
 /* === MODALS: Mobile Bottom Sheet & Responsive Dialogs === */
