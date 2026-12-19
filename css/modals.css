@@ -1,4 +1,7 @@
 /* === MODALS: Base modal styles === */
+#md-detail{z-index:1000}
+#md-kk,#md-pddk,#md-sem,#md-lahir,#md-mati,#md-mob,#md-user{z-index:1010}
+#md-confirm,#md-dup{z-index:1020}
 .mo{
   position:fixed;inset:0;
   background:rgba(0,0,0,.55);
@@ -74,6 +77,52 @@ button.dn-chip{transition:background .12s ease,color .12s ease}
 .dn-foot-note{margin-right:auto}
 .dn-edit svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-right:6px;vertical-align:-2px}
 .mo.open.dn-under{opacity:0;pointer-events:none;transition:none}
+
+/* Detail Penduduk and KK headers — aligned with the legacy detail identity */
+.kk-hero{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.kk-hero-ic{width:72px;height:72px;flex:0 0 72px;display:block}
+.kk-hero-info{min-width:0;display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right}
+.kk-hero-no{display:inline-flex;align-items:center;max-width:100%;padding:5px 7px 5px 16px;border-radius:99px;background:var(--indigo-xs);border:1px solid color-mix(in srgb,var(--indigo) 26%,transparent);font-family:'DM Mono',monospace;font-size:21px;font-weight:600;line-height:1.2;letter-spacing:.01em;color:var(--ink)}
+.kk-hero-no .cp-wrap{gap:6px}
+.kk-hero-name{font-size:17px;font-weight:900;line-height:1.25;letter-spacing:-.005em;color:var(--ink);overflow-wrap:anywhere}
+.kk-hero .copy-btn{width:30px;height:30px;border-radius:50%;color:var(--ink);opacity:.62}
+.kk-hero .copy-btn:hover{background:color-mix(in srgb,var(--indigo) 18%,transparent);color:var(--indigo);opacity:1}
+.kk-hero .copy-btn.copied{opacity:1}
+
+.pd-m{--g1:#0047ab;--g2:#2f80ff}
+.pd-f{--g1:#c01060;--g2:#ff5c9a}
+[data-theme=dark] .pd-m{--g1:#5b9bff;--g2:#9cc4ff}
+[data-theme=dark] .pd-f{--g1:#ff6aa5;--g2:#ffa8c9}
+.pd-hero{--nm:20px;--ic:60px;position:relative;isolation:isolate;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-bottom:10px}
+.pd-hero-ic{width:var(--ic);height:var(--ic);flex:0 0 var(--ic);display:block}
+.pd-hero::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-14px -16px;background:radial-gradient(ellipse 120px 42px at calc(16px + var(--ic)/2) 50%,color-mix(in srgb,var(--g1) 24%,transparent) 0%,color-mix(in srgb,var(--g1) 9%,transparent) 50%,transparent 100%),radial-gradient(ellipse 70% 50% at 72% 55%,color-mix(in srgb,var(--g2) 10%,transparent) 0%,transparent 100%)}
+.pd-hero-info{flex:1 1 150px;min-width:0;display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right}
+.pd-hero-name{font-size:var(--nm);font-weight:900;line-height:1.2;letter-spacing:-.01em;color:var(--ink);overflow-wrap:anywhere;max-width:100%}
+.pd-hero-nik{font-family:'DM Mono',monospace;font-size:calc(var(--nm) * .6);font-weight:500;line-height:1.3;letter-spacing:.02em;color:var(--ink);max-width:100%}
+.pd-hero-name .cp-wrap{white-space:normal;align-items:flex-start;justify-content:flex-end;gap:4px}
+.pd-hero-name .cp-wrap>*:first-child{overflow:visible;text-overflow:clip}
+.pd-hero-name .nama-link{text-align:right}
+.pd-hero-nik .cp-wrap{gap:3px}
+.pd-hero .copy-btn{border-radius:50%;color:var(--ink);opacity:.62}
+.pd-hero-name .copy-btn{width:24px;height:24px;margin-top:-1px}
+.pd-hero-name .copy-btn svg{width:14px;height:14px}
+.pd-hero-nik .copy-btn{width:20px;height:20px}
+.pd-hero-nik .copy-btn svg{width:12px;height:12px}
+.pd-hero .copy-btn:hover{background:color-mix(in srgb,var(--g1) 18%,transparent);color:var(--g1);opacity:1}
+.pd-hero .copy-btn.copied{opacity:1}
+
+@media(max-width:420px){
+  .kk-hero-no{font-size:18px;padding-left:14px}
+  .pd-hero{--nm:19px}
+}
+@media(max-width:340px){
+  .kk-hero{gap:12px}
+  .kk-hero-ic{width:58px;height:58px;flex-basis:58px}
+  .kk-hero-no{font-size:15.5px;padding-left:12px}
+  .kk-hero-name{font-size:15.5px}
+  .kk-hero .copy-btn{width:26px;height:26px}
+  .pd-hero{--nm:17px;--ic:52px;gap:6px 10px}
+}
 
 /* TOAST */
 
